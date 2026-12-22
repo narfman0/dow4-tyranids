@@ -1,0 +1,241 @@
+"""Blender script: DoW1 .whm (via amorgun/blender_dow) -> GLB with all animations.
+
+Run (see notes/ua-tyranids.md for the exact env):
+  blender -b --python tools/ua_convert.py -- MOD_FOLDER WHM OUT_GLB [--teamcolour F] [--bake-size N]
+
+Writes OUT_GLB (meshes visible in the idle animation), OUT_GLB with
+_allparts suffix when some meshes are hidden by default (every mesh), and a
+sidecar OUT.json with bones, triangles, animations, per-animation mesh
+visibility and loader warnings.
+"""
+import json
+import pathlib
+import sys
+import time
+
+import addon_utils
+import bpy
+import numpy as np
+
+argv = sys.argv[sys.argv.index('--') + 1:]
+mod_folder, whm_path, out_glb = map(pathlib.Path, argv[:3])
+opts = dict(zip(argv[3::2], argv[4::2]))
+teamcolour = opts.get('--teamcolour')
+max_bake = int(opts.get('--bake-size', '1024'))
+
+addon_utils.enable('bl_ext.user_default.blender_dow', default_set=True)
+from bl_ext.user_default.blender_dow import importer  # noqa: E402
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+addon_utils.enable('bl_ext.user_default.blender_dow', default_set=True)
+scene = bpy.context.scene
+t0 = time.time()
+
+with whm_path.open('rb') as f:
+    reader = importer.ChunkReader(f)
+    loader = importer.WhmLoader(mod_folder, load_wtp=bool(teamcolour), context=bpy.context)
+    loader.load(reader)
+    if teamcolour:
+        loader.apply_teamcolor(loader.load_teamcolor(teamcolour))
+messages = [f'{lvl}: {msg}' for lvl, msg in loader.messages]
+
+arm = loader.armature_obj
+arm.hide_set(False)
+meshes = [o for o in scene.objects if o.type == 'MESH']
+
+
+def tri_count(objs):
+    return sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in objs)
+
+
+# ---- per-animation info and mesh visibility -------------------------------
+def fcurve_value(action, slot, data_path, frame, index=0):
+    from bpy_extras import anim_utils
+    cb = anim_utils.action_get_channelbag_for_slot(action, slot)
+    if cb is None:
+        return None
+    for fc in cb.fcurves:
+        if fc.data_path == data_path and fc.array_index == index:
+            return fc.evaluate(frame)
+    return None
+
+
+anims = []
+for act in bpy.data.actions:
+    fs, fe = act.frame_range
+    fps = float(act.get('fps', 30.0))
+    vis = {}
+    for slot in act.slots:
+        if slot.target_id_type != 'OBJECT' or slot.name_display == 'Skeleton':
+            continue
+        name = slot.name_display
+        inv = fcurve_value(act, slot, '["force_invisible"]', 0)
+        alpha = fcurve_value(act, slot, 'color', 0, 3)
+        vis[name] = {'force_invisible': bool(inv) if inv is not None else None,
+                     'alpha0': None if alpha is None else round(alpha, 3)}
+    anims.append({'name': act.name, 'frames': int(round(fe - fs)) + 1, 'fps': round(fps, 3),
+                  'seconds': round((fe - fs + 1) / fps, 3) if fps else None, 'mesh_visibility': vis})
+
+idle = None
+names = [a['name'] for a in anims]
+for cand in names:
+    if cand.lower() == 'idle':
+        idle = cand
+if idle is None:
+    idle = next((n for n in names if 'idle' in n.lower() and 'combat' not in n.lower()), None) \
+        or next((n for n in names if 'idle' in n.lower()), None)
+
+
+def hidden_in(anim_name):
+    a = next(x for x in anims if x['name'] == anim_name)
+    out = set()
+    for mname, v in a['mesh_visibility'].items():
+        if v['force_invisible'] or (v['alpha0'] is not None and v['alpha0'] <= 0.01):
+            out.add(mname.lower())
+    return out
+
+
+hidden_default = hidden_in(idle) if idle else set()
+
+# ---- bake each material's final colour into one image (glTF base colour) --
+scene.render.engine = 'CYCLES'
+scene.cycles.device = 'CPU'
+scene.cycles.samples = 1
+scene.render.bake.use_pass_direct = False
+scene.render.bake.use_pass_indirect = False
+scene.render.bake.use_pass_color = True
+scene.render.bake.margin = 4
+
+mat_users = {}
+for o in meshes:
+    for s in o.material_slots:
+        if s.material:
+            mat_users.setdefault(s.material.name, []).append(o)
+
+baked = {}
+for mname, users in mat_users.items():
+    mat = bpy.data.materials[mname]
+    nt = mat.node_tree
+    if nt is None:
+        continue
+    diffuse = next((n for n in nt.nodes if n.bl_idname == 'ShaderNodeTexImage' and n.label == 'diffuse' and n.image), None)
+    w, h = (diffuse.image.size if diffuse else (256, 256))
+    if not w or not h:
+        w, h = 256, 256
+    scale = min(1.0, max_bake / max(w, h))
+    w, h = max(8, int(w * scale)), max(8, int(h * scale))
+    img = bpy.data.images.new(f'bake_{mname}', w, h, alpha=True)
+    node = nt.nodes.new('ShaderNodeTexImage')
+    node.image = img
+    for n in nt.nodes:
+        n.select = False
+    node.select = True
+    nt.nodes.active = node
+    # Bake needs a principled colour without alpha cut; DIFFUSE colour pass reads Base Color.
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in users:
+        o.hide_set(False)
+        o.hide_render = False
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = users[0]
+    try:
+        bpy.ops.object.bake(type='DIFFUSE', pass_filter={'COLOR'}, use_clear=True, margin=4)
+    except RuntimeError as e:
+        messages.append(f'BAKE ERROR {mname}: {e}')
+        nt.nodes.remove(node)
+        continue
+    px = np.empty(w * h * 4, dtype=np.float32)
+    img.pixels.foreach_get(px)
+    px = px.reshape(h, w, 4)
+    has_alpha = False
+    if diffuse is not None and diffuse.image.size[0] == w and diffuse.image.size[1] == h:
+        dpx = np.empty(w * h * 4, dtype=np.float32)
+        diffuse.image.pixels.foreach_get(dpx)
+        a = dpx.reshape(h, w, 4)[:, :, 3]
+        # DoW uses diffuse alpha as opacity only when the alpha link is live
+        if a.min() < 0.5:
+            px[:, :, 3] = a
+            has_alpha = True
+    else:
+        px[:, :, 3] = 1.0
+    img.pixels.foreach_set(px.ravel())
+    img.pack()
+    nt.nodes.remove(node)
+    baked[mname] = (img, has_alpha)
+
+# ---- replace materials with plain Principled + baked texture ---------------
+for mname, (img, has_alpha) in baked.items():
+    mat = bpy.data.materials[mname]
+    nt = mat.node_tree
+    for n in list(nt.nodes):
+        if n.bl_idname == 'ShaderNodeGroup' or n.bl_idname != 'ShaderNodeOutputMaterial':
+            nt.nodes.remove(n)
+    out = next(n for n in nt.nodes if n.bl_idname == 'ShaderNodeOutputMaterial')
+    bsdf = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    tex = nt.nodes.new('ShaderNodeTexImage')
+    tex.image = img
+    nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+    if has_alpha:
+        nt.links.new(tex.outputs['Alpha'], bsdf.inputs['Alpha'])
+        mat.blend_method = 'CLIP' if hasattr(mat, 'blend_method') else None
+    bsdf.inputs['Roughness'].default_value = 0.8
+    bsdf.inputs['Metallic'].default_value = 0.0
+    nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
+
+# ---- scene fps from the animations ------------------------------------------
+fps_vals = sorted({a['fps'] for a in anims})
+if fps_vals:
+    fps = max(set(a['fps'] for a in anims), key=lambda v: sum(1 for a in anims if a['fps'] == v))
+    scene.render.fps = int(round(fps))
+    scene.render.fps_base = scene.render.fps / fps
+# rest pose for the static parts of the export
+for b in arm.pose.bones:
+    b.matrix_basis.identity()
+if arm.animation_data:
+    arm.animation_data.action = None
+
+# make sure every action's skeleton slot exports onto the armature
+for act in bpy.data.actions:
+    act.use_fake_user = True
+
+
+def export(path, objs):
+    bpy.ops.object.select_all(action='DESELECT')
+    arm.select_set(True)
+    for o in objs:
+        o.hide_set(False)
+        o.select_set(True)
+    for o in meshes:
+        if o.animation_data:
+            o.animation_data.action = None
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.export_scene.gltf(
+        filepath=str(path), export_format='GLB', use_selection=True,
+        export_animations=True, export_animation_mode='ACTIONS',
+        export_force_sampling=True, export_anim_single_armature=True,
+        export_optimize_animation_size=False, export_skins=True,
+        export_def_bones=False, export_image_format='AUTO', export_extras=True,
+        export_yup=True, export_apply=False)
+
+
+out_glb.parent.mkdir(parents=True, exist_ok=True)
+visible = [o for o in meshes if o.name.lower() not in hidden_default and o.data.name.lower() not in hidden_default]
+export(out_glb, visible)
+allparts = None
+if len(visible) != len(meshes):
+    allparts = out_glb.with_name(out_glb.stem + '_allparts.glb')
+    export(allparts, meshes)
+
+report = {
+    'whm': str(whm_path), 'glb': str(out_glb), 'allparts_glb': str(allparts) if allparts else None,
+    'teamcolour': teamcolour,
+    'bones': len(arm.data.bones), 'bone_names': [b.name for b in arm.data.bones],
+    'meshes': {o.name: {'tris': tri_count([o]), 'hidden_in_idle': o not in visible,
+                        'materials': [s.material.name for s in o.material_slots if s.material]} for o in meshes},
+    'tris_total': tri_count(meshes), 'tris_visible': tri_count(visible),
+    'idle_anim': idle, 'anim_count': len(anims), 'animations': anims,
+    'materials_baked': {k: {'size': list(v[0].size), 'alpha': v[1]} for k, v in baked.items()},
+    'messages': messages, 'seconds': round(time.time() - t0, 1),
+}
+out_glb.with_suffix('.json').write_text(json.dumps(report, indent=1))
+print('UA_CONVERT_OK', out_glb, report['bones'], report['tris_visible'], len(anims))
