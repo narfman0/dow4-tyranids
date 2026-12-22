@@ -31,13 +31,26 @@ addon_utils.enable('bl_ext.user_default.blender_dow', default_set=True)
 scene = bpy.context.scene
 t0 = time.time()
 
-with whm_path.open('rb') as f:
-    reader = importer.ChunkReader(f)
-    loader = importer.WhmLoader(mod_folder, load_wtp=bool(teamcolour), context=bpy.context)
-    loader.load(reader)
-    if teamcolour:
-        loader.apply_teamcolor(loader.load_teamcolor(teamcolour))
-messages = [f'{lvl}: {msg}' for lvl, msg in loader.messages]
+def load_model(strict):
+    with whm_path.open('rb') as f:
+        reader = importer.ChunkReader(f)
+        ld = importer.WhmLoader(mod_folder, load_wtp=bool(teamcolour), stric_mode=strict, context=bpy.context)
+        ld.load(reader)
+        if teamcolour:
+            ld.apply_teamcolor(ld.load_teamcolor(teamcolour))
+    return ld
+
+
+strict_note = []
+try:
+    loader = load_model(True)
+except AssertionError as e:  # e.g. THB gargoyle: non-zero reserved field in a mesh chunk
+    strict_note.append(f'NOTE: strict load failed ({e}); reloaded with stric_mode=False')
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    addon_utils.enable('bl_ext.user_default.blender_dow', default_set=True)
+    loader = load_model(False)
+    scene = bpy.context.scene
+messages = strict_note + [f'{lvl}: {msg}' for lvl, msg in loader.messages]
 
 arm = loader.armature_obj
 arm.hide_set(False)
@@ -96,6 +109,87 @@ def hidden_in(anim_name):
 
 
 hidden_default = hidden_in(idle) if idle else set()
+
+
+# ---- .whe (Object Editor events file): motions, clauses, conditions, events --
+def read_whe(path):
+    import re
+    import struct
+    res = {'motions': {}, 'clauses': {}, 'conditions': {}, 'events': [], 'actions': []}
+    if path is None or not path.exists():
+        return None
+    data = path.read_bytes()
+    pos = data.find(b'Relic Chunky')
+    pos = pos + 24 if pos >= 0 else 0  # magic(16) + version(4) + platform(4)
+
+    def strings(b):
+        return [s.decode('latin1') for s in re.findall(rb'[\x20-\x7e]{2,}', b)]
+
+    def walk(start, end):
+        p = start
+        while p + 20 <= end:
+            kind, cid = data[p:p + 4], data[p + 4:p + 8]
+            if kind not in (b'FOLD', b'DATA'):
+                break
+            _ver, size, nlen = struct.unpack_from('<3I', data, p + 8)
+            name = data[p + 20:p + 20 + nlen].rstrip(b'\0').decode('latin1')
+            body = p + 20 + nlen
+            if kind == b'FOLD':
+                walk(body, body + size)
+            else:
+                payload = data[body:body + size]
+                toks = strings(payload)
+                if cid == b'MTON':
+                    res['motions'][name] = toks
+                elif cid == b'CLAS':
+                    res['clauses'][name] = toks
+                elif cid == b'COND':
+                    res['conditions'][name] = toks
+                elif cid == b'EVNT':
+                    res['events'].append(name)
+                elif cid == b'ACTS':
+                    res['actions'] = toks
+            p = body + size
+    walk(pos, len(data))
+    return res
+
+
+whe_path = next((p for p in whm_path.parent.iterdir()
+                 if p.stem.lower() == whm_path.stem.lower() and p.suffix.lower() == '.whe'), None)
+whe = read_whe(whe_path)
+anim_names = {a['name'] for a in anims}
+if whe:
+    whe['motion_anims'] = {m: [t for t in toks if t in anim_names] for m, toks in whe['motions'].items()}
+
+vis_anims = sorted(n for n in anim_names if n.lower().startswith('vis_'))
+default_vis = opts.get('--vis')
+if default_vis is None and vis_anims and whe:
+    # Clause "vis_x | hardpoint | weapon | default weapon": the one where weapon == default is the stock look.
+    for cname, toks in whe['clauses'].items():
+        if cname.lower().startswith('vis_') and len(toks) >= 2 and toks[-1] == toks[-2]:
+            cand = whe['motion_anims'].get(cname) or ([cname] if cname in anim_names else [])
+            if cand:
+                default_vis = cand[0]
+                break
+if default_vis is None and vis_anims:
+    default_vis = vis_anims[0]
+if not opts.get('--vis'):
+    # base-body vis anims (DoW2-style rigs) always belong to the default look
+    base = [n for n in vis_anims if n.lower() in ('vis_normal', 'vis_base', 'vis_body')]
+    default_vis = ','.join(dict.fromkeys(([default_vis] if default_vis else []) + base)) or None
+if default_vis:
+    for v in default_vis.split(','):
+        a = next((x for x in anims if x['name'] == v), None)
+        if a:
+            for mname, vv in a['mesh_visibility'].items():
+                if vv['force_invisible'] is False:
+                    hidden_default.discard(mname.lower())
+# Guard: if the heuristic would hide most of the model, show everything instead.
+_vis_tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in meshes
+                if o.name.lower() not in hidden_default and o.data.name.lower() not in hidden_default)
+if meshes and _vis_tris < 0.25 * tri_count(meshes):
+    messages.append(f'NOTE: default-visibility heuristic kept only {_vis_tris} tris; exporting all meshes')
+    hidden_default = set()
 
 # ---- bake each material's final colour into one image (glTF base colour) --
 scene.render.engine = 'CYCLES'
@@ -233,7 +327,8 @@ report = {
     'meshes': {o.name: {'tris': tri_count([o]), 'hidden_in_idle': o not in visible,
                         'materials': [s.material.name for s in o.material_slots if s.material]} for o in meshes},
     'tris_total': tri_count(meshes), 'tris_visible': tri_count(visible),
-    'idle_anim': idle, 'anim_count': len(anims), 'animations': anims,
+    'idle_anim': idle, 'default_vis_anim': default_vis, 'anim_count': len(anims), 'animations': anims,
+    'whe': str(whe_path) if whe_path else None, 'whe_data': whe,
     'materials_baked': {k: {'size': list(v[0].size), 'alpha': v[1]} for k, v in baked.items()},
     'messages': messages, 'seconds': round(time.time() - t0, 1),
 }
