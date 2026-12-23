@@ -3,3 +3,6 @@ out/
 *.glb
 *.blend
 *.sga
+build/
+plugin/bin/
+plugin/obj/

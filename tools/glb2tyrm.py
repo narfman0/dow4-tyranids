@@ -1,0 +1,327 @@
+"""Convert a skinned, animated GLB (from tools/ua_convert.py) to the plugin's runtime format (.tyrm).
+
+    glb2tyrm.py <in.glb> <out.tyrm> [--clips idle1,move1,...] [--fps 30] [--maxtex 1024]
+
+Format (little endian, whole file gzip-compressed):
+  b"TYRM" u32 version(1)
+  u32 nJoints; per joint: str name, i32 parent, f32[3] pos, f32[4] rot(xyzw), f32[3] scale   (rest local TRS)
+  u32 nTex;    per texture: str name, u32 nbytes, png bytes
+  u32 nVerts;  f32[3n] pos, f32[3n] normal, f32[2n] uv, u16[4n] joint index, f32[4n] weight
+  f32[16 * nJoints] bindposes (Unity Matrix4x4 order m00,m10,m20,m30,m01,... i.e. column-major)
+  u32 nSub;    per submesh: i32 texture index, u32 nIdx, u32[nIdx] indices
+  f32[3] boundsMin, f32[3] boundsMax (bind pose, Unity space)
+  u32 nClips;  per clip: str name, f32 fps, u32 nFrames, u8 loop,
+               then nFrames * nJoints * (f32[3] pos, f32[4] rot, f32[3] scale)
+str = u16 length + utf8.
+
+Everything is converted from glTF (right-handed) to Unity (left-handed) by mirroring X:
+position/normal x -> -x, quaternion (x,y,z,w) -> (x,-y,-z,w), matrix M -> S M S with S = diag(-1,1,1,1),
+triangle winding reversed, uv v -> 1 - v.
+"""
+import argparse, gzip, io, json, struct, sys
+import numpy as np
+
+CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
+NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
+
+
+def load_glb(path):
+    data = open(path, "rb").read()
+    magic, ver, length = struct.unpack_from("<III", data, 0)
+    assert magic == 0x46546C67, "not a glb"
+    off = 12
+    js = bin_ = None
+    while off < length:
+        clen, ctype = struct.unpack_from("<II", data, off)
+        chunk = data[off + 8: off + 8 + clen]
+        if ctype == 0x4E4F534A:
+            js = json.loads(chunk)
+        elif ctype == 0x004E4942:
+            bin_ = chunk
+        off += 8 + clen
+    return js, bin_
+
+
+class Glb:
+    def __init__(self, path):
+        self.j, self.bin = load_glb(path)
+
+    def acc(self, i):
+        a = self.j["accessors"][i]
+        bv = self.j["bufferViews"][a["bufferView"]]
+        dt = np.dtype(CT[a["componentType"]])
+        n = NC[a["type"]]
+        start = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+        stride = bv.get("byteStride", 0)
+        cnt = a["count"]
+        if stride and stride != dt.itemsize * n:
+            raw = np.frombuffer(self.bin, dtype=np.uint8, count=stride * (cnt - 1) + dt.itemsize * n, offset=start)
+            out = np.empty((cnt, n), dt)
+            for k in range(cnt):
+                out[k] = np.frombuffer(raw[k * stride: k * stride + dt.itemsize * n].tobytes(), dt)
+            arr = out
+        else:
+            arr = np.frombuffer(self.bin, dtype=dt, count=cnt * n, offset=start).reshape(cnt, n)
+        if a.get("normalized"):
+            arr = arr.astype(np.float32) / np.iinfo(dt).max
+        return arr
+
+    def image_bytes(self, img_index):
+        im = self.j["images"][img_index]
+        bv = self.j["bufferViews"][im["bufferView"]]
+        o = bv.get("byteOffset", 0)
+        return self.bin[o: o + bv["byteLength"]], im.get("name", f"img{img_index}"), im.get("mimeType")
+
+
+def quat_mul(a, b):
+    ax, ay, az, aw = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    bx, by, bz, bw = b[..., 0], b[..., 1], b[..., 2], b[..., 3]
+    return np.stack([aw * bx + ax * bw + ay * bz - az * by,
+                     aw * by - ax * bz + ay * bw + az * bx,
+                     aw * bz + ax * by - ay * bx + az * bw,
+                     aw * bw - ax * bx - ay * by - az * bz], -1)
+
+
+def slerp(q0, q1, t):
+    d = np.sum(q0 * q1, -1, keepdims=True)
+    q1 = np.where(d < 0, -q1, q1)
+    d = np.abs(d)
+    res = q0 + (q1 - q0) * t
+    lin = d > 0.9995
+    th = np.arccos(np.clip(d, -1, 1))
+    s = np.sin(th)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        sl = (np.sin((1 - t) * th) * q0 + np.sin(t * th) * q1) / s
+    out = np.where(lin, res, sl)
+    return out / np.linalg.norm(out, axis=-1, keepdims=True)
+
+
+def sample(times, values, t, interp, is_rot):
+    if len(times) == 1 or t <= times[0]:
+        return values[0]
+    if t >= times[-1]:
+        return values[-1]
+    k = int(np.searchsorted(times, t, side="right")) - 1
+    if interp == "STEP":
+        return values[k]
+    t0, t1 = times[k], times[k + 1]
+    f = (t - t0) / (t1 - t0) if t1 > t0 else 0.0
+    if is_rot:
+        return slerp(values[k], values[k + 1], f)
+    return values[k] * (1 - f) + values[k + 1] * f
+
+
+def wstr(f, s):
+    b = s.encode("utf-8")
+    f.write(struct.pack("<H", len(b)))
+    f.write(b)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("inp")
+    ap.add_argument("out")
+    ap.add_argument("--clips", default="")
+    ap.add_argument("--fps", type=float, default=30.0)
+    ap.add_argument("--maxtex", type=int, default=1024)
+    a = ap.parse_args()
+    g = Glb(a.inp)
+    j = g.j
+    nodes = j["nodes"]
+    skins = j.get("skins", [])
+    assert skins, "no skin"
+    skin = skins[0]
+    joints = skin["joints"]
+    jindex = {n: i for i, n in enumerate(joints)}
+    parent_of = {}
+    for i, n in enumerate(nodes):
+        for c in n.get("children", []):
+            parent_of[c] = i
+    # rest TRS
+    def trs(n):
+        if "matrix" in n:
+            raise SystemExit("matrix nodes not supported")
+        return (np.array(n.get("translation", [0, 0, 0]), np.float32),
+                np.array(n.get("rotation", [0, 0, 0, 1]), np.float32),
+                np.array(n.get("scale", [1, 1, 1]), np.float32))
+    jt = []
+    for ji, ni in enumerate(joints):
+        p = parent_of.get(ni)
+        # walk up to the nearest joint ancestor; non-joint ancestors must be identity
+        pj = -1
+        while p is not None:
+            if p in jindex:
+                pj = jindex[p]
+                break
+            t, r, s = trs(nodes[p])
+            if np.abs(t).max() > 1e-5 or np.abs(r - [0, 0, 0, 1]).max() > 1e-5 or np.abs(s - 1).max() > 1e-5:
+                print(f"warn: non-joint ancestor {nodes[p].get('name')} of {nodes[ni].get('name')} has a transform",
+                      file=sys.stderr)
+            p = parent_of.get(p)
+        jt.append((nodes[ni].get("name", f"j{ji}"), pj) + trs(nodes[ni]))
+    # parents must come before children for the runtime; reorder if needed
+    order = []
+    seen = set()
+    def visit(i):
+        if i in seen:
+            return
+        if jt[i][1] >= 0:
+            visit(jt[i][1])
+        seen.add(i)
+        order.append(i)
+    for i in range(len(jt)):
+        visit(i)
+    remap = {old: new for new, old in enumerate(order)}
+    jt = [jt[i] for i in order]
+    jt = [(n, remap[p] if p >= 0 else -1, t, r, s) for (n, p, t, r, s) in jt]
+    ibm = g.acc(skin["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1)  # glTF column-major -> row-major
+    ibm = ibm[order]
+
+    # meshes: every primitive of every mesh node bound to this skin
+    pos, nrm, uv, jn, wt, subs = [], [], [], [], [], []
+    tex_of_mat = {}
+    textures = []
+    base = 0
+    for ni, n in enumerate(nodes):
+        if "mesh" not in n:
+            continue
+        if n.get("skin", 0) != 0:
+            continue
+        for prim in j["meshes"][n["mesh"]]["primitives"]:
+            at = prim["attributes"]
+            if "JOINTS_0" not in at:
+                print(f"skip unskinned primitive on {n.get('name')}", file=sys.stderr)
+                continue
+            p = g.acc(at["POSITION"]).astype(np.float32)
+            nn = g.acc(at["NORMAL"]).astype(np.float32) if "NORMAL" in at else np.zeros_like(p)
+            t = g.acc(at["TEXCOORD_0"]).astype(np.float32) if "TEXCOORD_0" in at else np.zeros((len(p), 2), np.float32)
+            jj = g.acc(at["JOINTS_0"]).astype(np.int64)
+            ww = g.acc(at["WEIGHTS_0"]).astype(np.float32)
+            jj = np.vectorize(lambda x: remap[x])(jj) if len(jj) else jj
+            idx = g.acc(prim["indices"]).astype(np.uint32).reshape(-1) if "indices" in prim else np.arange(len(p), dtype=np.uint32)
+            mat = prim.get("material", -1)
+            if mat not in tex_of_mat:
+                ti = -1
+                if mat >= 0:
+                    pbr = j["materials"][mat].get("pbrMetallicRoughness", {})
+                    bct = pbr.get("baseColorTexture")
+                    if bct is not None:
+                        img = j["textures"][bct["index"]]["source"]
+                        b, name, mime = g.image_bytes(img)
+                        b = shrink(b, a.maxtex)
+                        textures.append((name, b))
+                        ti = len(textures) - 1
+                tex_of_mat[mat] = ti
+            pos.append(p); nrm.append(nn); uv.append(t); jn.append(jj); wt.append(ww)
+            subs.append((tex_of_mat[mat], idx + base))
+            base += len(p)
+    P = np.concatenate(pos); N = np.concatenate(nrm); UV = np.concatenate(uv)
+    J = np.concatenate(jn); W = np.concatenate(wt)
+    s = W.sum(1, keepdims=True); s[s == 0] = 1; W = W / s
+    # merge submeshes by texture
+    merged = {}
+    for ti, idx in subs:
+        merged.setdefault(ti, []).append(idx)
+    subs = [(ti, np.concatenate(v)) for ti, v in merged.items()]
+
+    # to Unity
+    P[:, 0] *= -1
+    N[:, 0] *= -1
+    UV[:, 1] = 1 - UV[:, 1]
+    subs = [(ti, idx.reshape(-1, 3)[:, ::-1].reshape(-1)) for ti, idx in subs]
+    S = np.diag([-1, 1, 1, 1]).astype(np.float64)
+    ibm_u = np.array([S @ m @ S for m in ibm])
+
+    def to_u_t(t):
+        return np.array([-t[0], t[1], t[2]], np.float32)
+
+    def to_u_q(q):
+        return np.array([q[0], -q[1], -q[2], q[3]], np.float32)
+
+    # clips
+    wanted = [c for c in a.clips.split(",") if c] if a.clips else None
+    anims = {an.get("name", f"anim{i}"): an for i, an in enumerate(j.get("animations", []))}
+    names = wanted if wanted else list(anims)
+    clips = []
+    nodeidx_to_joint = {ni: remap[jindex[ni]] for ni in joints}
+    for cname in names:
+        if cname not in anims:
+            print(f"warn: clip {cname} missing", file=sys.stderr)
+            continue
+        an = anims[cname]
+        chans = {}
+        tmax = 0.0
+        for ch in an["channels"]:
+            tgt = ch["target"]
+            if tgt["node"] not in nodeidx_to_joint:
+                continue
+            smp = an["samplers"][ch["sampler"]]
+            times = g.acc(smp["input"]).reshape(-1).astype(np.float64)
+            vals = g.acc(smp["output"]).astype(np.float32)
+            interp = smp.get("interpolation", "LINEAR")
+            if interp == "CUBICSPLINE":
+                vals = vals.reshape(len(times), 3, -1)[:, 1]
+            tmax = max(tmax, float(times[-1]))
+            chans[(nodeidx_to_joint[tgt["node"]], tgt["path"])] = (times, vals, interp)
+        nf = max(1, int(round(tmax * a.fps)) + 1)
+        frames = np.zeros((nf, len(jt), 10), np.float32)
+        for fi in range(nf):
+            t = fi / a.fps
+            for ji, (nm, pj, rt, rr, rs) in enumerate(jt):
+                tt = chans.get((ji, "translation"))
+                rq = chans.get((ji, "rotation"))
+                sc = chans.get((ji, "scale"))
+                tv = sample(tt[0], tt[1], t, tt[2], False) if tt else rt
+                rv = sample(rq[0], rq[1], t, rq[2], True) if rq else rr
+                sv = sample(sc[0], sc[1], t, sc[2], False) if sc else rs
+                frames[fi, ji, 0:3] = to_u_t(tv)
+                frames[fi, ji, 3:7] = to_u_q(rv)
+                frames[fi, ji, 7:10] = sv
+        loop = 1 if any(k in cname for k in ("idle", "move", "run", "walk")) else 0
+        clips.append((cname, a.fps, nf, loop, frames))
+
+    bmin = P.min(0); bmax = P.max(0)
+    f = io.BytesIO()
+    f.write(b"TYRM"); f.write(struct.pack("<I", 1))
+    f.write(struct.pack("<I", len(jt)))
+    for nm, pj, t, r, s_ in jt:
+        wstr(f, nm); f.write(struct.pack("<i", pj))
+        f.write(to_u_t(t).tobytes()); f.write(to_u_q(r).tobytes()); f.write(np.asarray(s_, np.float32).tobytes())
+    f.write(struct.pack("<I", len(textures)))
+    for name, b in textures:
+        wstr(f, name); f.write(struct.pack("<I", len(b))); f.write(b)
+    f.write(struct.pack("<I", len(P)))
+    f.write(P.astype(np.float32).tobytes()); f.write(N.astype(np.float32).tobytes()); f.write(UV.astype(np.float32).tobytes())
+    f.write(J.astype(np.uint16).tobytes()); f.write(W.astype(np.float32).tobytes())
+    for m in ibm_u:
+        f.write(m.T.astype(np.float32).tobytes())  # column-major
+    f.write(struct.pack("<I", len(subs)))
+    for ti, idx in subs:
+        f.write(struct.pack("<iI", ti, len(idx))); f.write(idx.astype(np.uint32).tobytes())
+    f.write(bmin.astype(np.float32).tobytes()); f.write(bmax.astype(np.float32).tobytes())
+    f.write(struct.pack("<I", len(clips)))
+    for cname, fps, nf, loop, frames in clips:
+        wstr(f, cname); f.write(struct.pack("<fIB", fps, nf, loop)); f.write(frames.tobytes())
+    raw = f.getvalue()
+    with gzip.open(a.out, "wb", compresslevel=6) as fo:
+        fo.write(raw)
+    print(json.dumps({"out": a.out, "joints": len(jt), "verts": int(len(P)), "tris": int(sum(len(i) for _, i in subs) // 3),
+                      "textures": [(n, len(b)) for n, b in textures], "clips": [(c[0], c[2]) for c in clips],
+                      "bounds": [bmin.round(3).tolist(), bmax.round(3).tolist()], "raw_bytes": len(raw)}))
+
+
+def shrink(png, maxsize):
+    try:
+        from PIL import Image
+    except ImportError:
+        return png
+    im = Image.open(io.BytesIO(png))
+    if max(im.size) <= maxsize:
+        return png
+    im.thumbnail((maxsize, maxsize))
+    o = io.BytesIO(); im.save(o, "PNG")
+    return o.getvalue()
+
+
+if __name__ == "__main__":
+    main()
