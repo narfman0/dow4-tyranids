@@ -50,6 +50,12 @@ namespace DoW4Tyranids
                     _keys.WriteLine(key + "\t" + (__result ?? "").Replace("\n", "\\n").Replace("\t", " "));
                 }
 
+                if (key == Faction7.NameKey)
+                {
+                    __result = "Tyranids";
+                    return;
+                }
+
                 if (Table.Count > 0 && (key.StartsWith("unit_tyr_", StringComparison.Ordinal) || Plugin.RenameActive) && Table.TryGetValue(key, out var v))
                 {
                     __result = v;

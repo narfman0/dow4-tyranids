@@ -85,8 +85,13 @@ namespace DoW4Tyranids
             Names.Load(Dir);
             Units.Load(Dir);
             Units.Install(h);
+            Faction7.Install(h);
             Cards.Init();
             Hook(h, typeof(KingArt.Ui.Public.MVVM.ImageBinding), "OnPropertyChanged", prefix: nameof(Cards.OnPropertyChanged), cls: typeof(Cards));
+            Hook(h, typeof(KingArt.Ui.Public.MVVM.ImageBinding), "TryLoadSynchronously", prefix: nameof(Cards.TryLoad), cls: typeof(Cards));
+            Hook(h, typeof(KingArt.Ui.Public.MVVM.ImageBinding), "AsyncLoadImage", prefix: nameof(Cards.AsyncLoad), cls: typeof(Cards));
+            Hook(h, typeof(KingArt.Ui.Public.MVVM.DropdownImageBinding), "AsyncLoadCaptionImage", prefix: nameof(Cards.DropCaption), cls: typeof(Cards));
+            Hook(h, typeof(KingArt.Ui.Public.MVVM.DropdownImageBinding), "AsyncLoadImage", prefix: nameof(Cards.DropItem), cls: typeof(Cards));
             Hook(h, typeof(KingArt.GameLib.Game), "SetupBattle", prefix: nameof(Lobby.SetupBattle), cls: typeof(Lobby));
             Hook(h, typeof(KingArt.GameLib.Game), "UnloadBattle", prefix: nameof(Lobby.UnloadBattle), cls: typeof(Lobby));
             Hook(h, typeof(Assets.Code.UI.com.kingart.dow.ui.Party.PlayerSlotViewModel), "RefreshFactionHeroes", postfix: nameof(Lobby.RefreshFactionHeroes), cls: typeof(Lobby));
@@ -171,7 +176,7 @@ namespace DoW4Tyranids
                 if (UnityEngine.Time.realtimeSinceStartup > _nextStatus)
                 {
                     _nextStatus = UnityEngine.Time.realtimeSinceStartup + 20f;
-                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame ({Overlay.ProfReport(_ticks - _lastTicks)}), units swapped {Units.Swapped} kept {Units.Kept} ai {Units.AiMapped}/{Units.BbMapped} tags {Units.TagMapped}, model hooks {Overlay.Hooked}, links {Overlay.LinkedCount}, scan finds {Overlay.ScanFound}, local slot {Lobby.LocalSlot} renaming {Plugin.RenameActive}, names {Names.Replaced}, cards {Cards.Replaced}");
+                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame ({Overlay.ProfReport(_ticks - _lastTicks)}), faction7 listed {Faction7.Listed} asked {Faction7.Asked}, units swapped {Units.Swapped} kept {Units.Kept} ai {Units.AiMapped}/{Units.BbMapped} tags {Units.TagMapped}, model hooks {Overlay.Hooked}, links {Overlay.LinkedCount}, scan finds {Overlay.ScanFound}, local slot {Lobby.LocalSlot} renaming {Plugin.RenameActive}, names {Names.Replaced}, cards {Cards.Replaced}/{Cards.SyncLoads}/{Cards.AsyncLoads}");
                     _ms = 0;
                     _lastTicks = _ticks;
                 }

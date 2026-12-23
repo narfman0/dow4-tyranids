@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using KingArt.Ui.Public.MVVM;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace DoW4Tyranids
 {
@@ -50,6 +51,7 @@ namespace DoW4Tyranids
         static string ModelFor(string key)
         {
             if (key.StartsWith(Prefix, StringComparison.Ordinal)) return key.Substring(Prefix.Length);
+            if (key == "CampaignSpriteAtlas$$Icon_Campaign_7") return "faction";
             if (!Plugin.RenameActive) return null;
             if (KeyModel.TryGetValue(key, out var m)) return m;
             m = null;
@@ -61,6 +63,108 @@ namespace DoW4Tyranids
 
             KeyModel[key] = m;
             return m;
+        }
+
+        /// <summary>ImageBinding.TryLoadSynchronously prefix: our keys never reach the asset system.</summary>
+        public static bool TryLoad(ImageBinding __instance, string __0, ref bool __result)
+        {
+            if (string.IsNullOrEmpty(__0)) return true;
+            try
+            {
+                var model = ModelFor(__0);
+                var sprite = model == null ? null : Get(model);
+                if (sprite == null) return true;
+                __instance._imageDirty = false;
+                __instance.AssignSprite(sprite);
+                __result = true;
+                SyncLoads++;
+                return false;
+            }
+            catch
+            {
+                return true;
+            }
+        }
+
+        /// <summary>ImageBinding.AsyncLoadImage prefix: same for the asynchronous path.</summary>
+        public static bool AsyncLoad(ImageBinding __instance, string __0, ref Il2CppSystem.Threading.Tasks.Task __result)
+        {
+            if (string.IsNullOrEmpty(__0)) return true;
+            try
+            {
+                var model = ModelFor(__0);
+                var sprite = model == null ? null : Get(model);
+                if (sprite == null) return true;
+                __instance._imageDirty = false;
+                __instance.AssignSprite(sprite);
+                __result = Il2CppSystem.Threading.Tasks.Task.CompletedTask;
+                AsyncLoads++;
+                return false;
+            }
+            catch
+            {
+                return true;
+            }
+        }
+
+        internal static int SyncLoads, AsyncLoads, DropLoads;
+
+        static void SetSprite(Image img, Sprite sprite)
+        {
+            if (img == null) return;
+            img.sprite = sprite;
+            img.enabled = true;
+            var c = img.color;
+            if (c.a < 0.99f) img.color = new Color(c.r, c.g, c.b, 1f);
+        }
+
+        /// <summary>DropdownImageBinding.AsyncLoadCaptionImage prefix: the closed dropdown's picture (lobby faction / commander).</summary>
+        public static bool DropCaption(DropdownImageBinding __instance, string __0, ref Il2CppSystem.Threading.Tasks.Task __result)
+        {
+            if (string.IsNullOrEmpty(__0)) return true;
+            try
+            {
+                var model = ModelFor(__0);
+                var sprite = model == null ? null : Get(model);
+                if (sprite == null) return true;
+                var dd = __instance.Dropdown;
+                if (dd != null)
+                {
+                    SetSprite(dd.captionImage, sprite);
+                    SetSprite(dd.OpenStateCaptionImage, sprite);
+                    SetSprite(dd.DisabledStateCaptionImage, sprite);
+                }
+
+                __result = Il2CppSystem.Threading.Tasks.Task.CompletedTask;
+                DropLoads++;
+                return false;
+            }
+            catch (Exception e)
+            {
+                Plugin.Note("dropdown caption " + __0 + ": " + e.Message);
+                return true;
+            }
+        }
+
+        /// <summary>DropdownImageBinding.AsyncLoadImage prefix: a dropdown entry's picture.</summary>
+        public static bool DropItem(string __0, KingArt.Ui.Public.Components.SingleSelectDropdown.OptionData __1, ref Il2CppSystem.Threading.Tasks.Task __result)
+        {
+            if (string.IsNullOrEmpty(__0) || __1 == null) return true;
+            try
+            {
+                var model = ModelFor(__0);
+                var sprite = model == null ? null : Get(model);
+                if (sprite == null) return true;
+                __1.image = sprite;
+                __result = Il2CppSystem.Threading.Tasks.Task.CompletedTask;
+                DropLoads++;
+                return false;
+            }
+            catch (Exception e)
+            {
+                Plugin.Note("dropdown item " + __0 + ": " + e.Message);
+                return true;
+            }
         }
 
         /// <summary>ImageBinding.OnPropertyChanged prefix.</summary>
@@ -80,6 +184,13 @@ namespace DoW4Tyranids
                 __instance._imageDirty = false;
                 __instance.AssignSprite(sprite);
                 Replaced++;
+                if (Logged.Add("assigned:" + key))
+                {
+                    var img = __instance._image;
+                    string state = img == null ? "no image" :
+                        $"enabled {img.enabled}, active {img.gameObject.activeInHierarchy}, sprite {(img.sprite == null ? "-" : img.sprite.name)}, colour {img.color}, size {img.rectTransform.rect.width:0}x{img.rectTransform.rect.height:0}, go {img.gameObject.name}";
+                    Plugin.Note($"card {key}: {state}");
+                }
                 return false;
             }
             catch (Exception e)

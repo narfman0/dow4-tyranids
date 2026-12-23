@@ -24,7 +24,8 @@ namespace DoW4Tyranids
 
         static readonly HashSet<int> BattleSlots = new HashSet<int>();
         internal static Game CurrentGame;
-        internal static readonly HashSet<int> ForceInLobby = new HashSet<int>(); // test: pick a Tyranid commander for these slots
+        internal static readonly HashSet<int> ForceInLobby = new HashSet<int>();
+        static readonly HashSet<int> SwitchedFaction = new HashSet<int>(); // test: pick a Tyranid commander for these slots
         static readonly HashSet<IntPtr> Forced = new HashSet<IntPtr>();
 
         internal static bool IsBattleSlot(int slot) => BattleSlots.Contains(slot);
@@ -68,22 +69,35 @@ namespace DoW4Tyranids
                     int id = (int)s.BattleSlotId;
                     bool tyr = false;
                     var heroes = s.ChosenHeroIdentifiers;
+                    bool keepsOrkHero = s.ChosenFaction == Faction7.Tyranids || s.ChosenFaction == Faction.Ork;
                     if (heroes != null)
                     {
-                        for (int i = 0; i < heroes.Count; i++)
+                        for (int i = heroes.Count - 1; i >= 0; i--)
                         {
+                            if (!keepsOrkHero && heroes[i] != null && Heroes.ContainsKey(heroes[i]))
+                            {
+                                heroes.RemoveAt(i);
+                                continue;
+                            }
+
                             var h = heroes[i];
                             if (h != null && Heroes.TryGetValue(h, out var twin))
                             {
+                                // a Tyranid commander left over after switching the slot back to another faction is just its Ork twin
                                 heroes[i] = twin.ork;
-                                tyr = true;
                             }
                         }
                     }
 
+                    if (s.ChosenFaction == Faction7.Tyranids)
+                    {
+                        tyr = true;
+                        if (heroes != null && heroes.Count == 0) heroes.Add("unit_ork_warbossuniq_default");
+                    }
+
                     if (tyr && s.ChosenFaction != Faction.Ork)
                     {
-                        Plugin.Note($"slot {id} picked a Tyranid commander but plays {s.ChosenFaction}; setting Orks");
+                        Plugin.Note($"slot {id} plays Tyranids ({s.ChosenFaction} in the lobby): Ork rules underneath");
                         s.ChosenFaction = Faction.Ork;
                     }
 
@@ -141,13 +155,25 @@ namespace DoW4Tyranids
                 catch
                 {
                 }
-                bool ork = false;
+                var bsetup = __instance.AssignedSetupSlot?.BattleSetup;
+                bool tyrFaction = bsetup != null && bsetup.ChosenFaction == Faction7.Tyranids;
+                int fsid = bsetup == null ? -1 : (int)bsetup.BattleSlotId;
+                if (!tyrFaction && fsid >= 0 && ForceInLobby.Contains(fsid) && SwitchedFaction.Add(fsid))
+                {
+                    // test: pick "Tyranids" in the faction list the way a player would
+                    __instance.AssignedSetupSlot.SwitchFaction(Faction7.Tyranids);
+                    Plugin.Note($"lobby: slot {fsid} switched to faction Tyranids");
+                    return;
+                }
+
+                bool ork = tyrFaction;
                 string icon = null;
                 for (int i = 0; i < entries.Count; i++)
                 {
                     var t = entries[i]?.Text;
                     if (t == null) continue;
                     if (Heroes.ContainsKey(t)) return; // already there
+                    if (tyrFaction) continue;
                     if (t.StartsWith("unit_ork_", StringComparison.OrdinalIgnoreCase))
                     {
                         ork = true;
@@ -155,7 +181,8 @@ namespace DoW4Tyranids
                     }
                 }
 
-                if (!ork) return;
+                // Tyranid commanders belong to the Tyranid faction entry only (Ork slots keep their own list)
+                if (!tyrFaction) return;
                 foreach (var kv in Heroes)
                 {
                     string ic = icon;
@@ -185,8 +212,20 @@ namespace DoW4Tyranids
                 var slot = __instance.AssignedSetupSlot;
                 int sid = slot?.BattleSetup == null ? -1 : (int)slot.BattleSetup.BattleSlotId;
                 ShowChosen(__instance);
-                Plugin.Note($"lobby: Tyranid commanders added to slot {sid}");
-                if (sid >= 0 && ForceInLobby.Contains(sid) && Forced.Add(__instance.Pointer))
+                Plugin.Note($"lobby: Tyranid commanders added to slot {sid} (dropdown pictures so far {Cards.DropLoads}, image loads {Cards.SyncLoads}/{Cards.AsyncLoads})");
+                if (tyrFaction)
+                {
+                    // Tyranids have no Ork commanders: the Tyranid ones are the whole list
+                    for (int i = entries.Count - 1; i >= 0; i--)
+                    {
+                        var t = entries[i]?.Text;
+                        if (t == null || !Heroes.ContainsKey(t)) entries.RemoveAt(i);
+                    }
+
+                    var chosen = bsetup.ChosenHeroIdentifiers;
+                    if (chosen == null || chosen.Count == 0 || chosen[0] == null || !Heroes.ContainsKey(chosen[0])) Select(__instance, "unit_tyr_hivetyrant");
+                }
+                else if (sid >= 0 && ForceInLobby.Contains(sid) && Forced.Add(__instance.Pointer))
                 {
                     Select(__instance, "unit_tyr_hivetyrant");
                 }
