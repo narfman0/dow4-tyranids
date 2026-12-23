@@ -70,10 +70,23 @@ namespace DoW4Tyranids
             return l.ToArray();
         }
 
+        /// <summary>Model whose donor name appears in a (lower-case) text such as an image key; longest match wins.</summary>
+        public static string ModelForText(string lower)
+        {
+            foreach (var (p, m) in Prefixes)
+            {
+                var core = p.StartsWith("ork_", StringComparison.Ordinal) ? p.Substring(4) : p;
+                if (core.Length >= 4 && lower.Contains(core)) return m;
+            }
+
+            return null;
+        }
+
         /// <summary>The spec for a donor identifier, with its model loaded; null when unmapped or broken.</summary>
         public static ModelSpec For(string identifier)
         {
             if (identifier == null) return null;
+            if (identifier.StartsWith("md_", StringComparison.OrdinalIgnoreCase)) identifier = identifier.Substring(3);
             if (!Exact.TryGetValue(identifier, out var name))
             {
                 name = null;

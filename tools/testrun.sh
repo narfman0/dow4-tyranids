@@ -15,6 +15,7 @@ $SSH "rm -rf ~/$P; mkdir -p ~/$P/models ~/$P/debug"
 scp -q "$ROOT/build/DoW4Tyranids/DoW4Tyranids.dll" "$DOW4_HOST:$P/"
 scp -q "$ROOT/data/mapping.json" "$DOW4_HOST:$P/"; [ -f "$ROOT/data/names.json" ] && scp -q "$ROOT/data/names.json" "$DOW4_HOST:$P/"
 rsync -a "$ROOT/out/tyrm/" "$DOW4_HOST:$P/models/"
+[ -d "$ROOT/out/cards" ] && rsync -a "$ROOT/out/cards/" "$DOW4_HOST:$P/cards/"
 CFG=$(mktemp)
 { echo "[General]"; echo "Enabled = true"; echo "[Test]"; for kv in "$@"; do echo "${kv%%=*} = ${kv#*=}"; done; } > "$CFG"
 scp -q "$CFG" "$DOW4_HOST:$G/config/local.dow4.tyranids.cfg"; rm -f "$CFG"

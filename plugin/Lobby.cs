@@ -111,6 +111,15 @@ namespace DoW4Tyranids
             {
                 var entries = __instance?.FactionHeroSetting?.AvailableEntries;
                 if (entries == null) return;
+                try
+                {
+                    // never in multiplayer: the other clients would get a commander id they do not know
+                    var setup = KingArt.GameCore.ServiceLocator.GetService<Assets.Code.GameSetupService>()?.CurrentSetup;
+                    if (setup != null && setup.IsMultiplayer) return;
+                }
+                catch
+                {
+                }
                 bool ork = false;
                 string icon = null;
                 for (int i = 0; i < entries.Count; i++)
@@ -138,7 +147,8 @@ namespace DoW4Tyranids
                         }
                     }
 
-                    var e = new DropDownImageEntry(kv.Key, ic);
+                    var model = kv.Key == "unit_tyr_broodlord" ? "broodlord" : "hive_tyrant";
+                    var e = new DropDownImageEntry(kv.Key, System.IO.File.Exists(System.IO.Path.Combine(Plugin.Dir, "cards", model + ".png")) ? Cards.Prefix + model : ic);
                     try
                     {
                         e.TooltipTitle = kv.Value.name;

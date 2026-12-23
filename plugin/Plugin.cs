@@ -71,6 +71,8 @@ namespace DoW4Tyranids
             Hook(h, typeof(Assets.Code.Gameplay.Puppet.VisualPuppetController), "Play", postfix: nameof(Hooks.Played));
             Hook(h, typeof(KingArt.Localization.Internal.Text.LocalizationTextManager), "LocalizeString", postfix: nameof(Names.Localize));
             Names.Load(Dir);
+            Cards.Init();
+            Hook(h, typeof(KingArt.Ui.Public.MVVM.ImageBinding), "OnPropertyChanged", prefix: nameof(Cards.OnPropertyChanged), cls: typeof(Cards));
             Hook(h, typeof(KingArt.GameLib.Game), "SetupBattle", prefix: nameof(Lobby.SetupBattle), cls: typeof(Lobby));
             Hook(h, typeof(Assets.Code.UI.com.kingart.dow.ui.Party.PlayerSlotViewModel), "RefreshFactionHeroes", postfix: nameof(Lobby.RefreshFactionHeroes), cls: typeof(Lobby));
             Hook(h, typeof(Assets.Code.UI.com.kingart.dow.ui.Party.PlayerSlotViewModel), "OnFactionHeroChanged", prefix: nameof(Lobby.OnFactionHeroChanged), cls: typeof(Lobby));
@@ -137,7 +139,7 @@ namespace DoW4Tyranids
                 if (UnityEngine.Time.realtimeSinceStartup > _nextStatus)
                 {
                     _nextStatus = UnityEngine.Time.realtimeSinceStartup + 20f;
-                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame");
+                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame, local slot {Lobby.LocalSlot} renaming {Plugin.RenameActive}, names {Names.Replaced}, cards {Cards.Replaced}");
                     _ms = 0;
                     _lastTicks = _ticks;
                 }

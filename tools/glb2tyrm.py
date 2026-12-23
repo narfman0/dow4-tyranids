@@ -124,6 +124,7 @@ def main():
     ap.add_argument("--clips", default="")
     ap.add_argument("--fps", type=float, default=30.0)
     ap.add_argument("--maxtex", type=int, default=1024)
+    ap.add_argument("--keepall", action="store_true", help="keep joints that move no vertex")
     a = ap.parse_args()
     g = Glb(a.inp)
     j = g.j
@@ -218,6 +219,27 @@ def main():
     P = np.concatenate(pos); N = np.concatenate(nrm); UV = np.concatenate(uv)
     J = np.concatenate(jn); W = np.concatenate(wt)
     s = W.sum(1, keepdims=True); s[s == 0] = 1; W = W / s
+
+    # prune joints that move no vertex and are no ancestor of one (markers, IK controls): fewer transforms per frame
+    used = set(np.unique(J[W > 1e-4]).tolist())
+    keep = set()
+    for ju in used:
+        while ju >= 0 and ju not in keep:
+            keep.add(ju)
+            ju = jt[ju][1]
+    if not a.keepall and len(keep) < len(jt):
+        order2 = [ji for ji in range(len(jt)) if ji in keep]
+        rm = {old: new for new, old in enumerate(order2)}
+        jt = [(n, rm[p] if p >= 0 else -1, t, r, s_) for (n, p, t, r, s_) in (jt[ji] for ji in order2)]
+        ibm = ibm[order2]
+        Jn = np.zeros_like(J)
+        for old, new in rm.items():
+            Jn[J == old] = new
+        J = np.where(W > 1e-4, Jn, 0)
+        old_to_new = rm
+        print(f"pruned joints {len(order)} -> {len(jt)}", file=sys.stderr)
+    else:
+        old_to_new = {ji: ji for ji in range(len(jt))}
     # merge submeshes by texture
     merged = {}
     for ti, idx in subs:
@@ -243,7 +265,7 @@ def main():
     anims = {an.get("name", f"anim{i}"): an for i, an in enumerate(j.get("animations", []))}
     names = wanted if wanted else list(anims)
     clips = []
-    nodeidx_to_joint = {ni: remap[jindex[ni]] for ni in joints}
+    nodeidx_to_joint = {ni: old_to_new[remap[jindex[ni]]] for ni in joints if remap[jindex[ni]] in old_to_new}
     for cname in names:
         if cname not in anims:
             print(f"warn: clip {cname} missing", file=sys.stderr)

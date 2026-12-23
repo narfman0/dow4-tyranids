@@ -42,6 +42,9 @@ namespace DoW4Tyranids
         public float LastAttack = -99f;
         public Anim LastAttackKind;
         public bool Ghost;
+        public float NextVis;
+        public int Skip;
+        public float Acc;
         public float GhostT;
     }
 
@@ -148,9 +151,20 @@ namespace DoW4Tyranids
             if (inst != null) Instances[ptr] = inst;
         }
 
+        static Vector3 _camPos;
+
         public static void Tick(float dt)
         {
             _now += dt;
+            try
+            {
+                var cam = Camera.main;
+                if (cam != null) _camPos = cam.transform.position;
+            }
+            catch
+            {
+            }
+
             if (_now >= _nextScan)
             {
                 _nextScan = _now + 0.5f;
@@ -465,9 +479,9 @@ namespace DoW4Tyranids
                         var w = cl.GetAppliedWeights();
                         if (w != null && w.Length >= 11)
                         {
-                            melee = Math.Max(w[1], Math.Max(w[2], w[9]));
-                            for (int k = 3; k <= 8; k++) ranged = Math.Max(ranged, w[k]);
-                            ranged = Math.Max(ranged, w[10]);
+                            melee = Max0(Max0(w[1], w[2]), w[9]);
+                            for (int k = 3; k <= 8; k++) ranged = Max0(ranged, w[k]);
+                            ranged = Max0(ranged, w[10]);
                         }
                     }
                 }
@@ -505,6 +519,14 @@ namespace DoW4Tyranids
             return Anim.Idle;
         }
 
+        /// <summary>Max that ignores NaN (unused combat layer inputs report NaN weights).</summary>
+        static float Max0(float a, float b)
+        {
+            if (float.IsNaN(a)) a = 0f;
+            if (float.IsNaN(b)) b = 0f;
+            return a > b ? a : b;
+        }
+
         static string[] ClipsFor(ModelSpec s, Anim a)
         {
             switch (a)
@@ -529,7 +551,13 @@ namespace DoW4Tyranids
 
         static void Update(Instance inst, float dt)
         {
-            bool vis = !Hidden(inst);
+            bool vis = inst.Shown;
+            if (_now >= inst.NextVis)
+            {
+                inst.NextVis = _now + 0.2f;
+                vis = !Hidden(inst);
+            }
+
             if (vis != inst.Shown)
             {
                 inst.Holder.SetActive(vis);
@@ -584,8 +612,24 @@ namespace DoW4Tyranids
                 }
             }
 
+            // level of detail for the pose update: every frame up close, less often far away, off screen or in crowds
+            inst.Skip++;
+            inst.Acc += dt;
+            int every = 1;
+            if (!inst.Smr.isVisible) every = 4;
+            else
+            {
+                var d2 = (inst.Root.position - _camPos).sqrMagnitude;
+                if (d2 > 90f * 90f) every = 3;
+                else if (d2 > 45f * 45f || Instances.Count > 60) every = 2;
+            }
+
+            if (inst.BlendT < Blend) every = 1;
+            if (every > 1 && (inst.Skip % every) != 0) return;
+            float step = inst.Acc;
+            inst.Acc = 0f;
             Sample(inst, clip, a == Anim.Die ? Math.Min(inst.T, clip.Length) : inst.T);
-            Apply(inst, dt);
+            Apply(inst, step);
         }
 
         static int Cycle(Instance inst)

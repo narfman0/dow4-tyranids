@@ -11,6 +11,7 @@ namespace DoW4Tyranids
         static readonly Dictionary<string, string> Table = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         static readonly HashSet<string> Logged = new HashSet<string>();
         static StreamWriter _keys;
+        internal static int Replaced;
 
         public static void Load(string dir)
         {
@@ -43,7 +44,11 @@ namespace DoW4Tyranids
                     _keys.WriteLine(key + "\t" + (__result ?? "").Replace("\n", "\\n").Replace("\t", " "));
                 }
 
-                if (Table.Count > 0 && (key.StartsWith("unit_tyr_", StringComparison.Ordinal) || Plugin.RenameActive) && Table.TryGetValue(key, out var v)) __result = v;
+                if (Table.Count > 0 && (key.StartsWith("unit_tyr_", StringComparison.Ordinal) || Plugin.RenameActive) && Table.TryGetValue(key, out var v))
+                {
+                    __result = v;
+                    Replaced++;
+                }
             }
             catch
             {
