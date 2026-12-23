@@ -1,5 +1,5 @@
 {
- "_comment": "Tyranid models and the Ork puppets they replace. Clip names are UA animation names (out/ua/<model>.json). height = metres tall in bind pose; moveSpeed = puppet speed (m/s) at which the move clip plays at normal rate. units: donor puppet identifier -> model; a trailing * matches by prefix (longest wins).",
+ "_comment": "Tyranid models and the Ork puppets they replace. Clip names are UA animation names (out/ua/<model>.json). height = metres tall in bind pose; moveSpeed = puppet speed (m/s) at which the move clip plays at normal rate. units: donor puppet identifier -> model; a trailing * matches by prefix (longest wins). lift = metres above the donor's origin (flyers hover).",
  "models": {
   "termagant": {
    "height": 1.25,
@@ -170,7 +170,8 @@
    "die": [
     "die_1",
     "die_2"
-   ]
+   ],
+   "lift": 2.5
   },
   "ripper_swarm": {
    "height": 0.7,
@@ -201,7 +202,8 @@
    ],
    "die": [
     "die_1"
-   ]
+   ],
+   "lift": 0.8
   },
   "ravener": {
    "height": 2.4,
@@ -227,7 +229,7 @@
    ]
   },
   "biovore": {
-   "height": 2.2,
+   "height": 3.0,
    "moveSpeed": 3.0,
    "idle": [
     "idle1",
@@ -248,7 +250,7 @@
    ]
   },
   "carnifex": {
-   "height": 4.2,
+   "height": 5.0,
    "moveSpeed": 3.5,
    "idle": [
     "idle_all_1",
@@ -291,7 +293,7 @@
    ]
   },
   "trygon": {
-   "height": 6.5,
+   "height": 9.0,
    "moveSpeed": 4.0,
    "idle": [
     "idle_1",

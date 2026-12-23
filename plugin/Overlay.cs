@@ -79,6 +79,21 @@ namespace DoW4Tyranids
         static readonly List<GameObject> PendingNow = new List<GameObject>();
         internal static int Hooked, ScanFound;
 
+        internal static int LinkedCount;
+
+        /// <summary>EntityInfoComponent.LinkEntity postfix: any model (units, heroes, vehicles) got its entity.</summary>
+        public static void Linked(EntityInfoComponent __instance)
+        {
+            try
+            {
+                LinkedCount++;
+                if (__instance != null && Pending.Count < 4000) Pending.Add(__instance.gameObject);
+            }
+            catch
+            {
+            }
+        }
+
         /// <summary>ModelInstance.RefreshID / OnRetrieveInstance postfix: a pooled model was handed to an entity.</summary>
         public static void ModelReady(KingArt.Dow.Pool.ModelInstance __instance)
         {
@@ -217,7 +232,7 @@ namespace DoW4Tyranids
 
             if (_now >= _nextScan)
             {
-                _nextScan = _now + (Hooked > 0 ? 6f : 0.5f);
+                _nextScan = _now + (Hooked > 0 ? 3f : 0.5f);
                 Scan();
             }
 
@@ -274,15 +289,16 @@ namespace DoW4Tyranids
         {
             try
             {
-                var all = UnityEngine.Object.FindObjectsByType<VisualPuppetController>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-                foreach (var vpc in all)
+                // heroes and vehicles have no VisualPuppetController: look for entity infos
+                var all = UnityEngine.Object.FindObjectsByType<EntityInfoComponent>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                foreach (var info in all)
                 {
-                    var go = vpc.gameObject;
+                    var go = info.gameObject;
                     if (Instances.ContainsKey(go.Pointer)) continue;
                     int before = Instances.Count;
-                    var info = go.GetComponent<EntityInfoComponent>();
-                    if (info == null) continue;
-                    Try(go, info, vpc);
+                    var id = info.Identifier;
+                    if (id == null || id.StartsWith("bdg_", StringComparison.Ordinal) || info.EntityId < 0) continue;
+                    Try(go, info, null);
                     if (Instances.Count > before) ScanFound++;
                 }
             }
@@ -312,7 +328,7 @@ namespace DoW4Tyranids
             var holder = new GameObject("tyr_overlay_" + spec.Name);
             holder.transform.SetParent(root, false);
             float s = m.Height > 0.01f ? spec.Height / m.Height : 1f;
-            holder.transform.localPosition = Vector3.zero;
+            holder.transform.localPosition = new Vector3(0f, spec.Lift, 0f);
             holder.transform.localRotation = Quaternion.Euler(0f, spec.Yaw, 0f);
             holder.transform.localScale = new Vector3(s, s, s);
             inst.Holder = holder;
@@ -507,7 +523,7 @@ namespace DoW4Tyranids
                     foreach (var c in hits)
                     {
                         var root = c.transform.root;
-                        if (root.name.IndexOf("corpse", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        if (root.name.IndexOf("corpse", StringComparison.OrdinalIgnoreCase) < 0 && root.name.IndexOf("wreck", StringComparison.OrdinalIgnoreCase) < 0) continue;
                         foreach (var rr in root.GetComponentsInChildren<Renderer>(true)) rr.forceRenderingOff = true;
                     }
                 }
@@ -519,7 +535,7 @@ namespace DoW4Tyranids
                 {
                     if (r.forceRenderingOff) continue;
                     var root = r.transform.root;
-                    if (root.name.IndexOf("corpse", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    if (root.name.IndexOf("corpse", StringComparison.OrdinalIgnoreCase) < 0 && root.name.IndexOf("wreck", StringComparison.OrdinalIgnoreCase) < 0) continue;
                     var p = r.bounds.center;
                     foreach (var d in RecentDeaths)
                     {

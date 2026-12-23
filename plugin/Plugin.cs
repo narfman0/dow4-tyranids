@@ -86,6 +86,7 @@ namespace DoW4Tyranids
             Cards.Init();
             Hook(h, typeof(KingArt.Ui.Public.MVVM.ImageBinding), "OnPropertyChanged", prefix: nameof(Cards.OnPropertyChanged), cls: typeof(Cards));
             Hook(h, typeof(KingArt.GameLib.Game), "SetupBattle", prefix: nameof(Lobby.SetupBattle), cls: typeof(Lobby));
+            Hook(h, typeof(KingArt.GameLib.Game), "UnloadBattle", prefix: nameof(Lobby.UnloadBattle), cls: typeof(Lobby));
             Hook(h, typeof(Assets.Code.UI.com.kingart.dow.ui.Party.PlayerSlotViewModel), "RefreshFactionHeroes", postfix: nameof(Lobby.RefreshFactionHeroes), cls: typeof(Lobby));
             Hook(h, typeof(Assets.Code.UI.com.kingart.dow.ui.Party.PlayerSlotViewModel), "OnFactionHeroChanged", prefix: nameof(Lobby.OnFactionHeroChanged), cls: typeof(Lobby));
         }
@@ -130,8 +131,9 @@ namespace DoW4Tyranids
         {
             get
             {
+                if (Lobby.CurrentGame == null) return false;
                 int l = Lobby.LocalSlot;
-                return l >= 0 ? IsTyranidSlot(l) : false;
+                return l >= 0 && IsTyranidSlot(l);
             }
         }
 
@@ -167,7 +169,7 @@ namespace DoW4Tyranids
                 if (UnityEngine.Time.realtimeSinceStartup > _nextStatus)
                 {
                     _nextStatus = UnityEngine.Time.realtimeSinceStartup + 20f;
-                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame ({Overlay.ProfReport(_ticks - _lastTicks)}), model hooks {Overlay.Hooked}, scan finds {Overlay.ScanFound}, local slot {Lobby.LocalSlot} renaming {Plugin.RenameActive}, names {Names.Replaced}, cards {Cards.Replaced}");
+                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame ({Overlay.ProfReport(_ticks - _lastTicks)}), model hooks {Overlay.Hooked}, links {Overlay.LinkedCount}, scan finds {Overlay.ScanFound}, local slot {Lobby.LocalSlot} renaming {Plugin.RenameActive}, names {Names.Replaced}, cards {Cards.Replaced}");
                     _ms = 0;
                     _lastTicks = _ticks;
                 }

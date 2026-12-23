@@ -105,6 +105,22 @@ namespace DoW4Tyranids
             return r;
         }
 
+        /// <summary>Game.UnloadBattle prefix: forget the battle (menus show Ork texts again).</summary>
+        public static void UnloadBattle()
+        {
+            try
+            {
+                Overlay.ReleaseAll();
+            }
+            catch
+            {
+            }
+
+            BattleSlots.Clear();
+            CurrentGame = null;
+            Plugin.Note("battle unloaded");
+        }
+
         /// <summary>PlayerSlotViewModel.RefreshFactionHeroes postfix: add the Tyranid commanders after the Ork ones.</summary>
         public static void RefreshFactionHeroes(PlayerSlotViewModel __instance)
         {

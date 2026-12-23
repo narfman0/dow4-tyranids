@@ -12,6 +12,7 @@ namespace DoW4Tyranids
         public string File;
         public float Height = 1.5f;   // metres, scales the model to this bind-pose height
         public float Yaw;             // degrees, extra turn so the model faces the puppet's forward
+        public float Lift;            // metres above the donor's origin (flyers)
         public float MoveSpeed = 3f;  // puppet speed (m/s) at which the move clip plays at 1x
         public string[] Idle = Array.Empty<string>();
         public string[] Move = Array.Empty<string>();
@@ -44,6 +45,7 @@ namespace DoW4Tyranids
                 if (v.TryGetProperty("file", out var f)) s.File = f.GetString();
                 if (v.TryGetProperty("height", out var h)) s.Height = h.GetSingle();
                 if (v.TryGetProperty("yaw", out var y)) s.Yaw = y.GetSingle();
+                if (v.TryGetProperty("lift", out var lf)) s.Lift = lf.GetSingle();
                 if (v.TryGetProperty("moveSpeed", out var ms)) s.MoveSpeed = ms.GetSingle();
                 s.Idle = Arr(v, "idle");
                 s.Move = Arr(v, "move");
@@ -98,6 +100,7 @@ namespace DoW4Tyranids
         {
             if (identifier == null) return null;
             if (identifier.StartsWith("md_", StringComparison.OrdinalIgnoreCase)) identifier = identifier.Substring(3);
+            if (identifier.StartsWith("vehicle_", StringComparison.OrdinalIgnoreCase)) identifier = identifier.Substring(8);
             if (!Exact.TryGetValue(identifier, out var name))
             {
                 name = null;
