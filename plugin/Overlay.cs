@@ -1,23 +1,26 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Text;
-using Assets.Code.Gameplay.Vehicles;
-using Code.Gameplay.Weapons;
+using Assets.Code.Gameplay.Puppet;
+using KingArt.Entities.Components;
 using UnityEngine;
 
 namespace DoW4Tyranids
 {
     internal enum Anim { Idle, Move, Melee, Fire, Die }
 
-    /// <summary>A Tyranid model drawn over one donor puppet (the donor keeps running the game, hidden).</summary>
+    /// <summary>A Tyranid model drawn over one unit model (the donor keeps running the game, hidden).</summary>
     internal sealed class Instance
     {
-        public VehicleVisualPuppet Puppet;
+        public GameObject Donor;
         public IntPtr Ptr;
+        public EntityInfoComponent Info;
+        public VisualPuppetController Vpc;
+        public int Entity;
+        public int Slot;
+        public string Id;
         public ModelSpec Spec;
         public TyrModel M;
-        public IntPtr RootPtr;
         public Transform Root;
         public GameObject Holder;
         public Transform[] Joints;
@@ -31,113 +34,192 @@ namespace DoW4Tyranids
         public float BlendT = 1f;
         public float[] From, Pose;
         public bool[] ScaleSet;
-        public float LastShot = -99f;
         public int Seed;
         public bool Shown = true;
-        public string Id;
-        public int Slot;
         public int Logged;
+        public Vector3 LastPos;
+        public float Speed;
+        public float LastAttack = -99f;
+        public Anim LastAttackKind;
+        public bool Ghost;
+        public float GhostT;
     }
 
+    /// <summary>
+    /// Finds unit models (GameObjects with EntityInfoComponent + VisualPuppetController) of Tyranid players, hides them
+    /// and draws a Tyranid model in their place, animated from the donor's own animation state
+    /// (VisualPuppetController.WalkCycle / CombatLayer weights).
+    /// </summary>
     internal static class Overlay
     {
         const float Blend = 0.2f;
         static readonly Dictionary<IntPtr, Instance> Instances = new Dictionary<IntPtr, Instance>();
-        static readonly HashSet<IntPtr> Seen = new HashSet<IntPtr>();
+        static readonly List<Instance> Ghosts = new List<Instance>();
+        static readonly Dictionary<IntPtr, (int entity, float until)> Rejected = new Dictionary<IntPtr, (int, float)>();
         static readonly HashSet<string> Censused = new HashSet<string>();
         static readonly List<IntPtr> Drop = new List<IntPtr>();
-        static float _now;
+        static float _now, _nextScan;
         static int _seed = 12345;
         static float _nextPhoto = -1f;
         static int _photoN;
+        static readonly List<Vector3> RecentDeaths = new List<Vector3>();
+        static readonly Dictionary<int, float> DeadEntities = new Dictionary<int, float>();
+        static float _nextCorpseScan;
+        static float _corpseScanUntil;
+        static int _weightLogs;
 
         public static int Count => Instances.Count;
+        public static int GhostCount => Ghosts.Count;
 
-        public static void Tick(VehicleSystem vs, float dt)
+        static int SlotOf(int entity)
         {
-            if (vs == null) return;
-            _now += dt;
-            Seen.Clear();
-            // VehicleSystem.Interpolate walks _puppets (a TypedList, i.e. a List with null holes); _puppetsByEntityId stays empty
-            Il2CppSystem.Collections.Generic.List<VehicleVisualPuppet> list = vs._puppets;
-            if (list == null) return;
-            int count = list.Count;
-            for (int pi = 0; pi < count; pi++)
+            try
             {
-                var p = list[pi];
-                if (p == null) continue;
-                int slot;
-                string id;
+                return (int)KingArt.Entities.PuppetFactory.Instance.EntityService.GetBattleSlotId(entity);
+            }
+            catch
+            {
+                return -100;
+            }
+        }
+
+        /// <summary>A dead entity's id no longer resolves to a battle slot (corpses report -100).</summary>
+        static bool EntityAlive(Instance inst) => SlotOf(inst.Entity) == inst.Slot;
+
+        /// <summary>Hidden by fog of war (game API, when it knows the entity) or by the game turning the donor's renderers off.</summary>
+        static bool Hidden(Instance inst)
+        {
+            try
+            {
+                if (KingArt.Entities.PuppetFactory.Instance.EntityService.IsVisibleInFogOfWar(inst.Entity, out bool fog))
+                {
+                    if (fog) return true;
+                }
+            }
+            catch
+            {
+            }
+
+            int on = 0;
+            foreach (var r in inst.Hidden)
+            {
+                if (r != null && r.enabled && r.gameObject.activeInHierarchy) on++;
+            }
+
+            return inst.Hidden.Count > 0 && on == 0;
+        }
+
+        /// <summary>Called for a puppet controller the game just started playing (VisualPuppetController.Play hook).</summary>
+        public static void Consider(VisualPuppetController vpc)
+        {
+            if (vpc == null) return;
+            try
+            {
+                var go = vpc.gameObject;
+                if (go == null || Instances.ContainsKey(go.Pointer)) return;
+                var info = go.GetComponent<EntityInfoComponent>();
+                if (info == null) return;
+                Try(go, info, vpc);
+            }
+            catch (Exception e)
+            {
+                Plugin.Note("consider failed: " + e.Message);
+            }
+        }
+
+        static void Try(GameObject go, EntityInfoComponent info, VisualPuppetController vpc)
+        {
+            var ptr = go.Pointer;
+            int entity = info.EntityId;
+            if (entity < 0) return;
+            if (Rejected.TryGetValue(ptr, out var rej) && rej.entity == entity && _now < rej.until) return;
+            var id = info.Identifier;
+            int slot = SlotOf(entity);
+            Census(go, id, slot, entity);
+            var spec = Plugin.IsTyranidSlot(slot) ? Mapping.For(id) : null;
+            if (spec == null)
+            {
+                Rejected[ptr] = (entity, _now + 2f);
+                return;
+            }
+
+            if (vpc == null) vpc = go.GetComponent<VisualPuppetController>();
+            var inst = Create(go, info, vpc, spec, id, slot, entity);
+            if (inst != null) Instances[ptr] = inst;
+        }
+
+        public static void Tick(float dt)
+        {
+            _now += dt;
+            if (_now >= _nextScan)
+            {
+                _nextScan = _now + 0.5f;
+                Scan();
+            }
+
+            Drop.Clear();
+            foreach (var kv in Instances)
+            {
+                var inst = kv.Value;
                 try
                 {
-                    slot = (int)p._visualBattleSlot;
-                    id = p.Identifier;
-                }
-                catch
-                {
-                    continue;
-                }
-
-                Census(p, id, slot);
-                var ptr = p.Pointer;
-                if (!Plugin.IsTyranidSlot(slot))
-                {
-                    continue;
-                }
-
-                var spec = Mapping.For(id);
-                if (spec == null) continue;
-                Seen.Add(ptr);
-                try
-                {
-                    Instances.TryGetValue(ptr, out var inst);
-                    var model = p.Model;
-                    if (model == null)
+                    if (!Valid(inst))
                     {
-                        if (inst != null) Release(ptr);
+                        Drop.Add(kv.Key);
                         continue;
-                    }
-
-                    var root = model.transform;
-                    if (inst != null && (inst.RootPtr != root.Pointer || inst.Holder == null || inst.Spec != spec))
-                    {
-                        Release(ptr);
-                        inst = null;
-                    }
-
-                    if (inst == null)
-                    {
-                        inst = Create(p, spec, root, id, slot);
-                        if (inst == null) continue;
-                        Instances[ptr] = inst;
                     }
 
                     Update(inst, dt);
                 }
                 catch (Exception e)
                 {
-                    Plugin.Note("overlay error on " + id + ": " + e);
-                    Release(ptr);
+                    Plugin.Note("overlay error on " + inst.Id + ": " + e.Message);
+                    Drop.Add(kv.Key);
                 }
             }
 
-            Drop.Clear();
-            foreach (var k in Instances.Keys)
-            {
-                if (!Seen.Contains(k)) Drop.Add(k);
-            }
-
-            foreach (var k in Drop) Release(k);
+            foreach (var k in Drop) Release(k, true);
+            TickGhosts(dt);
+            HideCorpses();
             Photo();
         }
 
-        static Instance Create(VehicleVisualPuppet p, ModelSpec spec, Transform root, string id, int slot)
+        static void Scan()
+        {
+            try
+            {
+                var all = UnityEngine.Object.FindObjectsOfType<VisualPuppetController>(false);
+                foreach (var vpc in all)
+                {
+                    var go = vpc.gameObject;
+                    if (Instances.ContainsKey(go.Pointer)) continue;
+                    var info = go.GetComponent<EntityInfoComponent>();
+                    if (info == null) continue;
+                    Try(go, info, vpc);
+                }
+            }
+            catch (Exception e)
+            {
+                Plugin.Note("scan failed: " + e.Message);
+            }
+        }
+
+        static bool Valid(Instance inst)
+        {
+            if (inst.Donor == null || inst.Holder == null) return false;
+            if (!inst.Donor.activeInHierarchy) return false;
+            if (inst.Info == null || inst.Info.EntityId != inst.Entity) return false;
+            return true;
+        }
+
+        static Instance Create(GameObject go, EntityInfoComponent info, VisualPuppetController vpc, ModelSpec spec, string id, int slot, int entity)
         {
             var m = spec.Model;
+            var root = go.transform;
             var inst = new Instance
             {
-                Puppet = p, Ptr = p.Pointer, Spec = spec, M = m, Root = root, RootPtr = root.Pointer, Id = id, Slot = slot,
-                Seed = _seed = _seed * 1103515245 + 12345,
+                Donor = go, Ptr = go.Pointer, Info = info, Vpc = vpc, Entity = entity, Slot = slot, Id = id, Spec = spec, M = m, Root = root,
+                Seed = _seed = _seed * 1103515245 + 12345, LastPos = root.position,
             };
             var holder = new GameObject("tyr_overlay_" + spec.Name);
             holder.transform.SetParent(root, false);
@@ -150,8 +232,8 @@ namespace DoW4Tyranids
             inst.Joints = new Transform[nj];
             for (int j = 0; j < nj; j++)
             {
-                var go = new GameObject(m.JointNames[j]);
-                var t = go.transform;
+                var jgo = new GameObject(m.JointNames[j]);
+                var t = jgo.transform;
                 t.SetParent(m.Parents[j] >= 0 ? inst.Joints[m.Parents[j]] : holder.transform, false);
                 int o = j * 10;
                 t.localPosition = new Vector3(m.Rest[o], m.Rest[o + 1], m.Rest[o + 2]);
@@ -172,7 +254,6 @@ namespace DoW4Tyranids
             smr.receiveShadows = true;
             inst.Smr = smr;
             inst.SmrPtr = smr.Pointer;
-            // copy layer and rendering layers from a donor renderer so lighting/outline passes treat it like the unit
             var rs = root.GetComponentsInChildren<Renderer>(true);
             foreach (var r in rs)
             {
@@ -188,6 +269,7 @@ namespace DoW4Tyranids
             inst.ScaleSet = new bool[nj];
             Array.Copy(m.Rest, inst.Pose, inst.Pose.Length);
             HideDonor(inst);
+            if (Plugin.CensusOn && Instances.Count < 3) Plugin.Note($"overlay {spec.Name} on {id} entity {entity} slot {slot}");
             return inst;
         }
 
@@ -205,15 +287,47 @@ namespace DoW4Tyranids
             }
         }
 
-        public static void Release(IntPtr ptr)
+        static void RestoreDonor(Instance inst)
         {
-            if (!Instances.TryGetValue(ptr, out var inst)) return;
-            Instances.Remove(ptr);
             foreach (var r in inst.Hidden)
             {
                 try
                 {
                     if (r != null) r.forceRenderingOff = false;
+                }
+                catch
+                {
+                }
+            }
+
+            inst.Hidden.Clear();
+        }
+
+        /// <summary>Stops drawing over a donor. If its entity died, the model stays behind as a dying ghost.</summary>
+        static void Release(IntPtr ptr, bool mayDie)
+        {
+            if (!Instances.TryGetValue(ptr, out var inst)) return;
+            Instances.Remove(ptr);
+            RestoreDonor(inst);
+            bool died = mayDie && inst.Holder != null && inst.Shown && !EntityAlive(inst);
+            if (died && inst.Spec.Die.Length > 0 && Ghosts.Count < 300)
+            {
+                try
+                {
+                    inst.Holder.transform.SetParent(null, true);
+                    inst.Ghost = true;
+                    inst.GhostT = 0f;
+                    Array.Copy(inst.Pose, inst.From, inst.Pose.Length);
+                    inst.BlendT = 0f;
+                    inst.State = Anim.Die;
+                    inst.Clip = Pick(inst, Anim.Die);
+                    inst.T = 0f;
+                    if (!inst.Holder.activeSelf) inst.Holder.SetActive(true);
+                    Ghosts.Add(inst);
+                    RecentDeaths.Add(inst.Holder.transform.position);
+                    DeadEntities[inst.Entity] = _now + 3f;
+                    _corpseScanUntil = _now + 3f;
+                    return;
                 }
                 catch
                 {
@@ -232,44 +346,129 @@ namespace DoW4Tyranids
         public static void ReleaseAll()
         {
             var keys = new List<IntPtr>(Instances.Keys);
-            foreach (var k in keys) Release(k);
+            foreach (var k in keys) Release(k, false);
+            foreach (var g in Ghosts)
+            {
+                try
+                {
+                    if (g.Holder != null) UnityEngine.Object.Destroy(g.Holder);
+                }
+                catch
+                {
+                }
+            }
+
+            Ghosts.Clear();
+            Rejected.Clear();
+            RecentDeaths.Clear();
         }
 
-        static Anim Decide(Instance inst, VehicleVisualPuppet p)
+        static void TickGhosts(float dt)
         {
-            bool dead = false;
+            for (int i = Ghosts.Count - 1; i >= 0; i--)
+            {
+                var g = Ghosts[i];
+                g.GhostT += dt;
+                try
+                {
+                    if (g.Holder == null || g.GhostT > 14f)
+                    {
+                        if (g.Holder != null) UnityEngine.Object.Destroy(g.Holder);
+                        Ghosts.RemoveAt(i);
+                        continue;
+                    }
+
+                    if (g.Clip != null)
+                    {
+                        g.T += dt;
+                        Sample(g, g.Clip, Math.Min(g.T, g.Clip.Length));
+                        Apply(g, dt);
+                    }
+
+                    if (g.GhostT > 9f)
+                    {
+                        g.Holder.transform.position += Vector3.down * (dt * 0.35f * Math.Max(1f, g.Spec.Height));
+                    }
+                }
+                catch
+                {
+                    Ghosts.RemoveAt(i);
+                }
+            }
+        }
+
+        /// <summary>The game drops an Ork corpse/ragdoll where a donor died: hide those next to our dying Tyranids.</summary>
+        static void HideCorpses()
+        {
+            if (RecentDeaths.Count == 0 && DeadEntities.Count == 0) return;
+            if (_now > _corpseScanUntil)
+            {
+                RecentDeaths.Clear();
+                DeadEntities.Clear();
+                return;
+            }
+
+            if (_now < _nextCorpseScan) return;
+            _nextCorpseScan = _now + 0.2f;
             try
             {
-                dead = p.DestructionInfo.State != DestructionState.None || p._health <= 0f;
+                // corpses carry an EntityInfoComponent with the dead member's entity id
+                var infos = UnityEngine.Object.FindObjectsOfType<EntityInfoComponent>(false);
+                foreach (var e in infos)
+                {
+                    if (!DeadEntities.ContainsKey(e.EntityId)) continue;
+                    var go = e.gameObject;
+                    if (Instances.ContainsKey(go.Pointer)) continue;
+                    foreach (var rr in go.GetComponentsInChildren<Renderer>(true)) rr.forceRenderingOff = true;
+                }
+
+                // ragdoll pieces may not: hide skinned corpses next to a fresh death
+                var all = UnityEngine.Object.FindObjectsOfType<SkinnedMeshRenderer>(false);
+                foreach (var r in all)
+                {
+                    if (r.forceRenderingOff) continue;
+                    var root = r.transform.root;
+                    if (root.name.IndexOf("corpse", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    var p = r.bounds.center;
+                    foreach (var d in RecentDeaths)
+                    {
+                        var dx = p.x - d.x;
+                        var dz = p.z - d.z;
+                        if (dx * dx + dz * dz < 4f)
+                        {
+                            foreach (var rr in root.GetComponentsInChildren<Renderer>(true)) rr.forceRenderingOff = true;
+                            break;
+                        }
+                    }
+                }
             }
             catch
             {
             }
+        }
 
-            if (dead) return Anim.Die;
-            bool melee = p._inCoDi || p._isCharging;
-            bool aiming = false;
+        static Anim Decide(Instance inst, float dt)
+        {
+            // locomotion from the donor's walk cycle, attacks from its combat layer
+            int cycle = -1;
+            float melee = 0f, ranged = 0f;
             try
             {
-                var ws = p._weapons;
-                var vw = ws == null ? null : ws._visualWeapons;
-                if (vw != null)
+                var vpc = inst.Vpc;
+                if (vpc != null)
                 {
-                    foreach (var kv in vw)
+                    var wc = vpc.WalkCycle;
+                    if (wc != null) cycle = wc.Current;
+                    var cl = vpc.CombatLayer;
+                    if (cl != null)
                     {
-                        var w = kv.Value;
-                        if (w == null) continue;
-                        var rw = w.TryCast<RangedVisualPuppetWeapon>();
-                        if (rw != null)
+                        var w = cl.GetAppliedWeights();
+                        if (w != null && w.Length >= 11)
                         {
-                            var st = (int)rw._visualState;
-                            if ((st & 2) != 0) inst.LastShot = _now;
-                            if ((st & 1) != 0) aiming = true;
-                            continue;
+                            melee = Math.Max(w[1], Math.Max(w[2], w[9]));
+                            for (int k = 3; k <= 8; k++) ranged = Math.Max(ranged, w[k]);
+                            ranged = Math.Max(ranged, w[10]);
                         }
-
-                        var mw = w.TryCast<MeleeVisualPuppetWeapon>();
-                        if (mw != null && p._inCombat && (mw.AttackStarted || mw._targetEntityId > 0)) melee = true;
                     }
                 }
             }
@@ -277,9 +476,32 @@ namespace DoW4Tyranids
             {
             }
 
-            if (melee) return Anim.Melee;
-            if (p._isMoving) return Anim.Move;
-            if (_now - inst.LastShot < 1.5f || aiming) return Anim.Fire;
+            if (Plugin.CensusOn && cycle == 2 && (melee > 0.01f || ranged > 0.01f) && _weightLogs < 40)
+            {
+                _weightLogs++;
+                Plugin.Note($"weights {inst.Id} e{inst.Entity}: melee {melee:0.00} ranged {ranged:0.00}");
+            }
+
+            var pos = inst.Root.position;
+            float sp = dt > 1e-4f ? (pos - inst.LastPos).magnitude / dt : 0f;
+            inst.LastPos = pos;
+            inst.Speed = inst.Speed * 0.85f + Math.Min(sp, 30f) * 0.15f;
+            if (melee > 0.2f)
+            {
+                inst.LastAttack = _now;
+                inst.LastAttackKind = Anim.Melee;
+            }
+            else if (ranged > 0.2f)
+            {
+                inst.LastAttack = _now;
+                inst.LastAttackKind = Anim.Fire;
+            }
+
+            bool moving = cycle == 3 || cycle == 4 || cycle == 5 || (cycle < 0 && inst.Speed > 0.6f) || inst.Speed > 1.2f;
+            if (_now - inst.LastAttack < 0.6f && inst.LastAttackKind == Anim.Melee) return Anim.Melee;
+            if (moving) return Anim.Move;
+            if (_now - inst.LastAttack < 1.2f && inst.LastAttackKind == Anim.Fire) return Anim.Fire;
+            if (cycle == 2 && inst.Spec.Fire.Length > 0 && _now - inst.LastAttack < 4f) return Anim.Fire;
             return Anim.Idle;
         }
 
@@ -307,22 +529,14 @@ namespace DoW4Tyranids
 
         static void Update(Instance inst, float dt)
         {
-            var p = inst.Puppet;
-            bool vis = true;
-            try
-            {
-                vis = p.IsVisible;
-            }
-            catch
-            {
-            }
-
+            bool vis = !Hidden(inst);
             if (vis != inst.Shown)
             {
                 inst.Holder.SetActive(vis);
                 inst.Shown = vis;
             }
 
+            var a = Decide(inst, dt);
             if (!vis) return;
             if (_now >= inst.NextScan)
             {
@@ -330,13 +544,12 @@ namespace DoW4Tyranids
                 HideDonor(inst);
             }
 
-            var a = Decide(inst, p);
             if (a != inst.State)
             {
-                if (inst.Logged < 12 && Plugin.CensusOn)
+                if (inst.Logged < 8 && Plugin.CensusOn && Instances.Count <= 40)
                 {
                     inst.Logged++;
-                    Plugin.Note($"state {inst.Id} slot {inst.Slot} #{inst.Ptr.ToInt64() & 0xffff:x}: {inst.State} -> {a} (moving {p._isMoving}, combat {p._inCombat}, codi {p._inCoDi}, charging {p._isCharging}, health {p._health:0.0}, speed {p._motionSpeed:0.0})");
+                    Plugin.Note($"state {inst.Id} e{inst.Entity} slot {inst.Slot}: {inst.State} -> {a} (cycle {Cycle(inst)}, speed {inst.Speed:0.0})");
                 }
 
                 Array.Copy(inst.Pose, inst.From, inst.Pose.Length);
@@ -351,49 +564,40 @@ namespace DoW4Tyranids
             float rate = 1f;
             if (a == Anim.Move && inst.Spec.MoveSpeed > 0.01f)
             {
-                float sp = 0f;
-                try
-                {
-                    sp = p._motionSpeed;
-                }
-                catch
-                {
-                }
-
-                rate = sp > 0.1f ? Mathf.Clamp(sp / inst.Spec.MoveSpeed, 0.5f, 2.5f) : 1f;
+                rate = inst.Speed > 0.3f ? Mathf.Clamp(inst.Speed / inst.Spec.MoveSpeed, 0.6f, 2.2f) : 1f;
             }
 
             inst.T += dt * rate;
-            if (clip.Loop || a == Anim.Idle || a == Anim.Move || a == Anim.Fire)
+            if (clip.Length > 0 && inst.T > clip.Length)
             {
-                if (clip.Length > 0 && inst.T > clip.Length)
+                if (a == Anim.Idle || a == Anim.Melee)
+                {
+                    var next = Pick(inst, a) ?? clip;
+                    Array.Copy(inst.Pose, inst.From, inst.Pose.Length);
+                    inst.BlendT = 0f;
+                    inst.Clip = clip = next;
+                    inst.T = 0f;
+                }
+                else if (a != Anim.Die)
                 {
                     inst.T %= clip.Length;
-                    if (a == Anim.Idle || a == Anim.Melee)
-                    {
-                        // vary idles and strikes between loops
-                        var next = Pick(inst, a);
-                        if (next != null && next != clip)
-                        {
-                            Array.Copy(inst.Pose, inst.From, inst.Pose.Length);
-                            inst.BlendT = 0f;
-                            inst.Clip = clip = next;
-                            inst.T = 0f;
-                        }
-                    }
                 }
             }
-            else if (a == Anim.Melee && clip.Length > 0 && inst.T > clip.Length)
-            {
-                var next = Pick(inst, a) ?? clip;
-                Array.Copy(inst.Pose, inst.From, inst.Pose.Length);
-                inst.BlendT = 0f;
-                inst.Clip = clip = next;
-                inst.T = 0f;
-            }
 
-            Sample(inst, clip, inst.T);
+            Sample(inst, clip, a == Anim.Die ? Math.Min(inst.T, clip.Length) : inst.T);
             Apply(inst, dt);
+        }
+
+        static int Cycle(Instance inst)
+        {
+            try
+            {
+                return inst.Vpc?.WalkCycle?.Current ?? -1;
+            }
+            catch
+            {
+                return -2;
+            }
         }
 
         static void Sample(Instance inst, Clip c, float t)
@@ -404,7 +608,8 @@ namespace DoW4Tyranids
             float w = f - i0;
             int last = c.Frames - 1;
             int i1;
-            if (c.Loop)
+            bool loop = c.Loop && inst.State != Anim.Die;
+            if (loop)
             {
                 i0 = ((i0 % c.Frames) + c.Frames) % c.Frames;
                 i1 = (i0 + 1) % c.Frames;
@@ -501,7 +706,7 @@ namespace DoW4Tyranids
 
         // ---------- diagnostics ----------
 
-        static void Census(VehicleVisualPuppet p, string id, int slot)
+        static void Census(GameObject go, string id, int slot, int entity)
         {
             if (!Plugin.CensusOn) return;
             var key = id + "|" + slot;
@@ -509,33 +714,22 @@ namespace DoW4Tyranids
             Censused.Add(key);
             try
             {
-                var sb = new StringBuilder();
-                sb.Append("census ").Append(id).Append(" slot ").Append(slot);
-                var model = p.Model;
-                if (model != null)
+                var rs = go.GetComponentsInChildren<Renderer>(true);
+                var b = new Bounds();
+                bool any = false;
+                foreach (var r in rs)
                 {
-                    var root = model.transform;
-                    var rs = root.GetComponentsInChildren<Renderer>(true);
-                    var b = new Bounds();
-                    bool any = false;
-                    foreach (var r in rs)
+                    if (!any)
                     {
-                        if (!any)
-                        {
-                            b = r.bounds;
-                            any = true;
-                        }
-                        else b.Encapsulate(r.bounds);
+                        b = r.bounds;
+                        any = true;
                     }
-
-                    sb.Append($" root '{root.name}' scale {root.lossyScale.x:0.00} renderers {rs.Length} size {b.size.x:0.00}x{b.size.y:0.00}x{b.size.z:0.00} lod {model.LODLevel}");
-                    sb.Append(" forward ").Append(root.forward.ToString("F2"));
+                    else b.Encapsulate(r.bounds);
                 }
-                else sb.Append(" (no model)");
 
-                sb.Append(" tyranid-slot ").Append(Plugin.IsTyranidSlot(slot) ? "yes" : "no");
-                sb.Append(" mapped ").Append(Mapping.For(id) != null ? Mapping.For(id).Name : "-");
-                Plugin.Note(sb.ToString());
+                var spec = Plugin.IsTyranidSlot(slot) ? Mapping.For(id) : null;
+                Plugin.Note($"census {id} slot {slot} entity {entity} '{go.name}' renderers {rs.Length} size {b.size.x:0.00}x{b.size.y:0.00}x{b.size.z:0.00} " +
+                            $"forward {go.transform.forward.ToString("F2")} tyranid-slot {(Plugin.IsTyranidSlot(slot) ? "yes" : "no")} model {(spec == null ? "-" : spec.Name)}");
             }
             catch (Exception e)
             {
@@ -550,17 +744,18 @@ namespace DoW4Tyranids
         /// <summary>Close-up pictures of overlays for checking (config PhotoEvery seconds, 0 = off).</summary>
         static void Photo()
         {
-            if (Plugin.PhotoEvery <= 0f) return;
+            if (Plugin.PhotoEvery <= 0f || Instances.Count == 0) return;
             if (_nextPhoto < 0f) _nextPhoto = _now + Plugin.PhotoFirst;
             if (_now < _nextPhoto || _photoN >= Plugin.PhotoMax) return;
             _nextPhoto = _now + Plugin.PhotoEvery;
             Instance best = null;
-            int k = 0;
+            int k = 0, want = _photoN * 7;
+            var models = new HashSet<string>();
             foreach (var inst in Instances.Values)
             {
                 if (!inst.Shown || inst.Holder == null) continue;
-                // rotate through models and states so each picture shows something new
-                if (best == null || ((k + _photoN) % 3 == 0)) best = inst;
+                if (best == null || (k % 5 == want % 5 && !models.Contains(inst.Spec.Name))) best = inst;
+                models.Add(inst.Spec.Name);
                 k++;
             }
 
@@ -586,9 +781,9 @@ namespace DoW4Tyranids
                 var fwd = best.Root.forward;
                 var side = best.Root.right;
                 var dir = (fwd * 0.8f + side * 0.6f).normalized;
-                if ((_photoN & 1) == 1) dir = (side * 1f - fwd * 0.2f).normalized; // side view every other shot
-                float dist = 4.5f * h + 3f;
-                _camGo.transform.position = target + dir * dist + Vector3.up * (1.6f * h + 1.5f);
+                if ((_photoN & 1) == 1) dir = (side * 1f - fwd * 0.2f).normalized;
+                float dist = 3.5f * h + 4f;
+                _camGo.transform.position = target + dir * dist + Vector3.up * (1.2f * h + 2f);
                 _camGo.transform.LookAt(target + Vector3.up * (0.45f * h));
                 _cam.Render();
                 var prev = RenderTexture.active;
@@ -602,7 +797,7 @@ namespace DoW4Tyranids
                 _photoN++;
                 var file = Path.Combine(Plugin.DebugDir, $"photo_{_photoN:00}_{best.Spec.Name}_{best.State}.png");
                 File.WriteAllBytes(file, png);
-                Plugin.Note($"photo {file} ({best.Id}, slot {best.Slot}, state {best.State}, at {target}, {Instances.Count} overlays)");
+                Plugin.Note($"photo {file} ({best.Id}, slot {best.Slot}, state {best.State}, at {target}, {Instances.Count} overlays, {Ghosts.Count} ghosts)");
             }
             catch (Exception e)
             {

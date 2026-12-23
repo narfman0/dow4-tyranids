@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Assets.Code.Gameplay.Vehicles;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
@@ -69,9 +68,7 @@ namespace DoW4Tyranids
             var upd = Type.GetType("KingArt.GameCore.Internal.ApplicationUpdater.ApplicationUpdateBehaviour, KingArt.GameCore.Internal", false);
             if (upd != null) Hook(h, upd, "Update", postfix: nameof(Hooks.Update));
             else Note("no ApplicationUpdateBehaviour: no tick");
-            Hook(h, typeof(VehicleSystem), "Interpolate", postfix: nameof(Hooks.Interpolate));
-            Hook(h, typeof(VehicleSystem), "CreateVisualPuppet", postfix: nameof(Hooks.Created));
-            Hook(h, typeof(VehicleVisualPuppet), "Reset", prefix: nameof(Hooks.PuppetReset));
+            Hook(h, typeof(Assets.Code.Gameplay.Puppet.VisualPuppetController), "Play", postfix: nameof(Hooks.Played));
             Hook(h, typeof(KingArt.Localization.Internal.Text.LocalizationTextManager), "LocalizeString", postfix: nameof(Names.Localize));
             Names.Load(Dir);
             Hook(h, typeof(KingArt.GameLib.Game), "SetupBattle", prefix: nameof(Lobby.SetupBattle), cls: typeof(Lobby));
@@ -96,6 +93,7 @@ namespace DoW4Tyranids
         }
 
         internal static bool IsConfigSlot(int slot) => ConfigSlots.Contains(slot);
+        internal static bool AnyConfigSlot => ConfigSlots.Count > 0;
         internal static bool IsTyranidSlot(int slot) => Lobby.IsBattleSlot(slot) || ConfigSlots.Contains(slot);
 
         /// <summary>Ork texts read as Tyranid ones while the local player plays Tyranids.</summary>
@@ -122,62 +120,26 @@ namespace DoW4Tyranids
 
     internal static class Hooks
     {
-        static int _errors, _interp, _created, _ticks;
+        static int _errors, _ticks, _played, _lastTicks;
+        static double _ms;
         static float _nextStatus;
-        internal static VehicleSystem Captured;
 
-        public static void Interpolate(VehicleSystem __instance)
-        {
-            if (_interp++ == 0) Plugin.Note("VehicleSystem.Interpolate is called");
-            Captured = __instance;
-        }
-
-        public static void Created(VehicleSystem __instance, VehicleVisualPuppet __result)
-        {
-            Captured = __instance;
-            if (_created++ < 3 && __result != null) Plugin.Note("CreateVisualPuppet: " + __result.Identifier);
-        }
-
+        /// <summary>Per-frame tick (application update).</summary>
         public static void Update()
         {
-            VehicleSystem vs = Captured, bvs = null;
+            if (Lobby.CurrentGame == null || (Lobby.BattleSlotCount == 0 && !Plugin.AnyConfigSlot)) return;
             try
             {
-                var iv = KingArt.BattleLib.Battle.VehicleSystem;
-                if (iv != null) bvs = iv.TryCast<VehicleSystem>();
-            }
-            catch
-            {
-            }
-
-            if (vs == null) vs = bvs;
-            if (vs == null)
-            {
-                return;
-            }
-
-            try
-            {
-                float dt = UnityEngine.Time.deltaTime;
-                Overlay.Tick(vs, dt);
+                var t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+                Overlay.Tick(UnityEngine.Time.deltaTime);
+                _ms += (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
                 _ticks++;
                 if (UnityEngine.Time.realtimeSinceStartup > _nextStatus)
                 {
                     _nextStatus = UnityEngine.Time.realtimeSinceStartup + 20f;
-                    int n = -1, n2 = -1, n3 = -1, n4 = -1;
-                    try
-                    {
-                        n = vs._puppets.Count;
-                        n3 = vs._vehicleStateIdByEntityId.Count;
-                        n2 = bvs == null ? -2 : bvs._puppets.Count;
-                        n4 = vs._unitPuppets == null ? -2 : 0;
-                    }
-                    catch (Exception e)
-                    {
-                        Plugin.Note("status read failed: " + e.Message);
-                    }
-
-                    Plugin.Note($"status: ticks {_ticks}, puppets {n} (battle's system {n2}, same {(bvs != null && bvs.Pointer == vs.Pointer)}), vehicle states {n3}, overlays {Overlay.Count}, interpolate calls {_interp}, created {_created}");
+                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame");
+                    _ms = 0;
+                    _lastTicks = _ticks;
                 }
             }
             catch (Exception e)
@@ -186,15 +148,12 @@ namespace DoW4Tyranids
             }
         }
 
-        public static void PuppetReset(VehicleVisualPuppet __instance)
+        /// <summary>VisualPuppetController.Play postfix: a unit model was (re)activated.</summary>
+        public static void Played(Assets.Code.Gameplay.Puppet.VisualPuppetController __instance)
         {
-            try
-            {
-                Overlay.Release(__instance.Pointer);
-            }
-            catch
-            {
-            }
+            _played++;
+            if (Lobby.CurrentGame == null || (Lobby.BattleSlotCount == 0 && !Plugin.AnyConfigSlot)) return;
+            Overlay.Consider(__instance);
         }
     }
 }
