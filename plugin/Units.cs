@@ -84,14 +84,22 @@ namespace DoW4Tyranids
                     Patch(h, m, nameof(AgentAlias));
             }
 
+            // the AI plans in Ork ids: every blackboard question about a unit id is asked in the slot's own ids
             var bb = typeof(KingArt.BattleLib.AI.Skirmish.Blackboard);
+            var first = new HashSet<string> { "AllowedToProduceUnit", "FindAnyProductionOption", "FindAnyReserveProductionOption", "FindProductionOptions",
+                "OwnsUnit", "PostConsideredUnitProduction", "PostPlannedUnitProduction" };
+            var second = new HashSet<string> { "CanStructureProduceUnit", "CanUpgradedBuildingProduceUnit" };
             foreach (var m in AccessTools.GetDeclaredMethods(bb))
             {
                 if (m.IsStatic) continue;
                 var ps = m.GetParameters();
-                if (m.Name == "AllowedToProduceUnit" && ps.Length == 1 && ps[0].ParameterType == typeof(string)) Patch(h, m, nameof(BlackboardAlias1));
-                if (m.Name == "CanStructureProduceUnit" && ps.Length == 2) Patch(h, m, nameof(BlackboardAlias2));
+                if (first.Contains(m.Name) && ps.Length >= 1 && ps[0].ParameterType == typeof(string)) Patch(h, m, nameof(BlackboardAlias1));
+                if (second.Contains(m.Name) && ps.Length >= 2 && ps[1].ParameterType == typeof(string)) Patch(h, m, nameof(BlackboardAlias2));
             }
+
+            var cua = typeof(KingArt.BattleLib.AI.Skirmish.Purchase.CombatUnitAgent);
+            var sc = AccessTools.Method(cua, "ShouldConsiderUnit");
+            if (sc != null) Patch(h, sc, nameof(AgentAlias));
 
             var util = AccessTools.TypeByName("KingArt.BattleLib.Util.BattlePlanUtil");
             var tagList = util == null ? null : AccessTools.Method(util, "GetSpawnUnitByTagIdentifierList");
@@ -431,12 +439,16 @@ namespace DoW4Tyranids
             }
         }
 
+        internal static int BbMapped;
+
         public static void BlackboardAlias1(KingArt.BattleLib.AI.Skirmish.Blackboard __instance, ref string __0)
         {
             try
             {
                 if (Added.Count == 0 || __0 == null) return;
-                __0 = Translate((int)__instance.BattleSlotId, __0);
+                var n = Translate((int)__instance.BattleSlotId, __0);
+                if (!ReferenceEquals(n, __0)) BbMapped++;
+                __0 = n;
             }
             catch
             {
