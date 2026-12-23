@@ -1,48 +1,43 @@
 # Roadmap: from reskin MVP to a real Tyranid faction
 
-## MVP (now): "Tyranids on Ork rules"
+## Now: "Tyranids" lobby faction, own units, Ork rules underneath
 
 How it works (plugin `plugin/`, data `data/`, art `out/tyrm`, `out/cards`):
 
-- Lobby: set a slot to Orks, open its commander list, pick **Hive Tyrant / Broodlord / Swarmlord (Tyranids)**
-  (`Lobby.RefreshFactionHeroes` adds them; hidden in multiplayer lobbies). `Game.SetupBattle` prefix swaps the
-  commander back to its Ork twin and remembers the slot as Tyranid.
-- Battle: every unit model of a Tyranid slot (GameObject with `VisualPuppetController` + `EntityInfoComponent`) gets
-  its renderers switched off and a Tyranid model (own skeleton, UA clips) drawn in its place (`Overlay.cs`).
-  Animation state comes from the donor: `WalkCycle.Current` (move) and `CombatLayer` weights (melee / ranged).
-  Deaths leave a dying "ghost" that plays a death clip and sinks; the Ork corpse is hidden.
-- Text: `LocalizeString` answers Ork unit/building keys with Tyranid names while the local player is Tyranid
-  (`data/names.json`); unit cards likewise (`ImageBinding.OnPropertyChanged`, `out/cards`).
-- Units: Termagants (Shoota Boyz), Hormagaunts (Slugga Boyz), Genestealers (Beast Snagga), Tyranid Warriors
-  (Nobz/Meganobz/Flash Gitz), Rippers (Gretchin), Gargoyles (Stormboyz/Deffkoptas), Zoanthropes (Weirdboyz),
-  Lictor (Mek), Spore Mines (Bomb Squigs), Raveners (Squighogs), Carnifex (Deff Dread), Trygon (Gorkanaut),
-  Biovore (Gunwagon), Hive Tyrant / Broodlord (Warboss / Beastboss). Buildings stay Ork (renamed only).
+- Lobby (`Faction7.cs`, `Lobby.cs`): the faction list of any slot that may play Orks gets **Tyranids** (enum value 7,
+  name + icon ours; hidden in multiplayer). Its commander list is Hive Tyrant / Broodlord. `Game.SetupBattle`
+  prefix turns 7 into Orks, the commander into its Ork twin, and remembers the slot as Tyranid.
+- Units (`Units.cs`, `data/units.json`): 10 Tyranid units are clones of Ork units with own ids (`unit_tyr_*`,
+  models `md_tyr_*`) and own numbers (squad size, HP, speed, damage, cost, build time as multipliers). Tyranid
+  slots get the clone in every production building, Ork slots the original (`RegisterProducer` prefix). The
+  skirmish AI keeps planning in Ork ids; its questions are translated per slot. Starting units by tag likewise.
+  Unchanged donors (builder Mekboy, Nobz, Weirdboyz, Bomb Squigs, heroes ...) are still Ork units, drawn as
+  Tyranids.
+- Battle visuals (`Overlay.cs`): every unit model of a Tyranid slot gets its renderers switched off and a Tyranid
+  model (own skeleton, UA clips) drawn in its place. Animation state from the donor (`WalkCycle`, `CombatLayer`).
+  Deaths leave a dying "ghost"; the Ork corpse is hidden.
+- Text and pictures: `unit_tyr_*` keys and (while the local player is Tyranid) Ork unit/building keys answer with
+  Tyranid names (`data/names.json`); unit cards and lobby pictures from `out/cards` (`Cards.cs`, ImageBinding and
+  DropdownImageBinding prefixes).
 
-Limits: same stats, weapons, abilities, research and Waaagh! as Orks; Ork buildings; no team colours on Tyranid
-models (UA Leviathan paint); VFX/sounds are Ork; single-player only.
+Verified by AI-vs-AI runs (f01, u04, f05): Tyranid slots chosen in the lobby, build `unit_tyr_*` with a mix like a
+vanilla Ork AI, Ork slot in the same match unaffected.
 
-## Toward a real faction (user wants this)
+Limits: Ork buildings, research, abilities, Waaagh! and heroes; weapons are Ork weapons with scaled damage; no team
+colours on Tyranid models (UA Leviathan paint); VFX/sounds are Ork; single-player skirmish only.
 
-Order chosen so each step is playable on its own:
+## Next steps toward a real faction
 
-1. **Own units, still on the Ork slot.** Clone donor `UnitData` + `VehicleData` to `unit_tyr_*` in a
-   `Game.SetupBattle` prefix (`Object.Instantiate`, deep-copy checks, `Register()`), with own stats, squad sizes,
-   weapons (`WeaponSharedData` clones), abilities; production lists per slot through a
-   `ProductionSystem.RegisterProducer` postfix (Lion Commander, MIT) so Tyranid HQs build `unit_tyr_*` and Ork HQs
-   stay vanilla. AI: clone `SkirmishAI/Compositions/comp_ork_*` to Tyranid ones. Then Orks and Tyranids can differ
-   in rules, and names/cards no longer need the "local player" trick (own keys).
-2. **Own buildings.** Same clone for `StructureData` (`bdg_tyr_*`) + `ConstructionOptions`; base templates'
-   `StartingStructures` need a Tyranid HQ per plot (CustomMaps already edits templates). Models: UA `bld_hq`,
-   `bld_troophive` are converted; the rest from SM2/hand-made, upscaled per the user's plan.
-3. **Own faction slot (value 7).** Lobby lists factions from `Enum.GetValues(Faction)` filtered by
-   `AvailableFactions` flags (`1 << value`; 6 is taken by Destructibles' flag). Needs: postfix
-   `BattleSlotConfig.GetAvailableFactionsAsList`, name/icon keys, `FactionExtensions` prefixes
-   (`AsFlag`, colours, HUD atlas prefix, default subfaction), `StatsSystem.ResolveFactionTagType` (gives > 5 the
-   Neutral tag: map 7 to an existing tag), skirmish AI whitelist ("Faction {0} is not supported for skirmish AI"),
-   and every `Dictionary<Faction, ...>` lookup that throws for 7 (found by test runs). Spike packs:
-   `dow4-mods/packs/HiveCity_Manufactorum_Custom_FactionTest7_6P`. Several such factions can exist at once
-   (8, 9, ...), each with its own data; this is the route for Guard + Tyranids + more side by side.
-4. **Own resource mechanic** (synapse / biomass) via a custom `AbstractFactionResourceBroker` chosen in a
-   `ResourceSystem.CreateFactionBroker` prefix. Hardest: broker classes are compiled IL2CPP types, so it must be
-   built from existing ones or emulated with buffs.
-5. **Art upgrade:** SM2 sculpts (`notes/sm2-extraction.md`), team colour via Army Painter baking, own VFX/sounds.
+1. **More own units / heroes.** Clone the rest of the roster (builder, Nobz, Weirdboyz, Bomb Squigs) and the heroes
+   (`unit_tyr_hivetyrant` as a real UnitData; hero respawn options use `IsHeroUnspawnedConditionData`, AI
+   `HeroAgent`). Own abilities: clone `AbilityData` from donors and swap in `UnitySystemData`.
+2. **Own buildings.** Clone `StructureData` (`bdg_tyr_*`) + `ConstructionOptions` for the Tyranid builder; base
+   templates' `StartingStructures` need a Tyranid HQ (or swap the HQ at spawn for Tyranid slots). Production
+   then needs no per-slot filtering. Models: UA `bld_hq`, `bld_troophive` are converted; the rest from SM2 or
+   hand-made, upscaled per the user's plan. AI: building ids need the same translation as units.
+3. **Own research/upgrades** that name unit ids (clone or translate).
+4. **Own resource mechanic** (synapse / biomass) via a `ResourceSystem.CreateFactionBroker` prefix; broker classes
+   are compiled IL2CPP types, so build from existing ones or emulate with buffs.
+5. **More factions side by side:** the Faction7 pattern takes any value >= 7 (8, 9 ...), each riding a donor
+   faction's rules with its own clones; Imperial Guard can use its own enum value 5 the same way.
+6. **Art upgrade:** SM2 sculpts (`notes/sm2-extraction.md`), team colour via Army Painter baking, own VFX/sounds.

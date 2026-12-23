@@ -12,10 +12,11 @@ Tyranid faction for Dawn of War IV. Prototype art from Ultimate Apocalypse
 ## Playing (MVP)
 
 1. `tools/build.sh` then `tools/install.sh` (copies plugin, models, cards to 9900x; `--remove` uninstalls).
-2. Skirmish lobby: set a slot (yours or an AI's) to **Orks**, open its commander list and pick a
-   Tyranid commander (Hive Tyrant / Broodlord / Swarmlord, the creature portraits). That slot plays Tyranids.
-3. Rules are the Ork ones (HQ, buildings, research, Waaagh!, AI); units look, move, fight and die as Tyranids,
-   and names/unit cards read Tyranid while you play them. Buildings stay Ork for now. Single-player only.
+2. Skirmish lobby: set a slot (yours or an AI's) to **Tyranids** in the faction list; commanders are Hive Tyrant
+   or Broodlord.
+3. Tyranid units are their own (`data/units.json`: bigger, frailer, faster swarms ...) but the rest is Ork rules
+   (HQ, buildings, research, Waaagh!, AI); units look, move, fight and die as Tyranids, names/cards read Tyranid.
+   Buildings stay Ork for now. Single-player only. See `notes/roadmap.md`.
 
 ## Art pipeline
 
