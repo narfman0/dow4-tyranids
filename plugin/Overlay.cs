@@ -67,6 +67,7 @@ namespace DoW4Tyranids
         static int _seed = 12345;
         static float _nextPhoto = -1f;
         static int _photoN;
+        static readonly Dictionary<string, int> Photographed = new Dictionary<string, int>();
         static readonly List<Vector3> RecentDeaths = new List<Vector3>();
         static readonly Dictionary<int, float> DeadEntities = new Dictionary<int, float>();
         static float _nextCorpseScan, _nextCorpseSweep;
@@ -576,15 +577,17 @@ namespace DoW4Tyranids
             float sp = dt > 1e-4f ? (pos - inst.LastPos).magnitude / dt : 0f;
             inst.LastPos = pos;
             inst.Speed = inst.Speed * 0.85f + Math.Min(sp, 30f) * 0.15f;
-            if (melee > 0.2f)
+            // shooters report melee weight too while firing: a ranged weight wins when the model has a firing clip
+            bool hasFire = inst.Spec.Fire.Length > 0;
+            if (ranged > 0.2f && (hasFire || melee <= 0.2f))
+            {
+                inst.LastAttack = _now;
+                inst.LastAttackKind = hasFire ? Anim.Fire : Anim.Melee;
+            }
+            else if (melee > 0.2f)
             {
                 inst.LastAttack = _now;
                 inst.LastAttackKind = Anim.Melee;
-            }
-            else if (ranged > 0.2f)
-            {
-                inst.LastAttack = _now;
-                inst.LastAttackKind = Anim.Fire;
             }
 
             bool moving = cycle == 3 || cycle == 4 || cycle == 5 || (cycle < 0 && inst.Speed > 0.6f) || inst.Speed > 1.2f;
@@ -874,17 +877,21 @@ namespace DoW4Tyranids
             if (_nextPhoto < 0f) _nextPhoto = _now + Plugin.PhotoFirst;
             if (_now < _nextPhoto || _photoN >= Plugin.PhotoMax) return;
             _nextPhoto = _now + Plugin.PhotoEvery;
+            // prefer the model with the fewest pictures so far
             Instance best = null;
-            int k = 0, want = _photoN * 7;
-            var models = new HashSet<string>();
+            int bestN = int.MaxValue;
             foreach (var inst in Instances.Values)
             {
                 if (!inst.Shown || inst.Holder == null) continue;
-                if (best == null || (k % 5 == want % 5 && !models.Contains(inst.Spec.Name))) best = inst;
-                models.Add(inst.Spec.Name);
-                k++;
+                Photographed.TryGetValue(inst.Spec.Name, out var n);
+                if (n < bestN)
+                {
+                    bestN = n;
+                    best = inst;
+                }
             }
 
+            if (best != null) Photographed[best.Spec.Name] = bestN + 1;
             if (best == null) return;
             try
             {

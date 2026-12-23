@@ -50,6 +50,17 @@ namespace DoW4Tyranids
                 if (int.TryParse(s, out var n)) ConfigSlots.Add(n);
             }
 
+            SpawnTest.Units = Config.Bind("Test", "SpawnUnits", "", "Test: unit ids to spawn (comma-separated).").Value
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            SpawnTest.Slot = Config.Bind("Test", "SpawnSlot", 1, "Test: slot that gets them.").Value;
+            SpawnTest.At = Config.Bind("Test", "SpawnAt", 30f, "Test: seconds into the battle.").Value;
+            var sp = Config.Bind("Test", "SpawnPos", "0;0", "Test: x;y map position.").Value.Split(';');
+            if (sp.Length == 2)
+            {
+                float.TryParse(sp[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out SpawnTest.X);
+                float.TryParse(sp[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out SpawnTest.Y);
+            }
+
             Note($"DoW4 Tyranids 0.0.1, enabled {enabled}, test slots [{string.Join(",", ConfigSlots)}]");
             if (!enabled) return;
             try
@@ -150,6 +161,7 @@ namespace DoW4Tyranids
             {
                 var t0 = System.Diagnostics.Stopwatch.GetTimestamp();
                 Overlay.Tick(UnityEngine.Time.deltaTime);
+                SpawnTest.Tick(UnityEngine.Time.deltaTime);
                 _ms += (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
                 _ticks++;
                 if (UnityEngine.Time.realtimeSinceStartup > _nextStatus)

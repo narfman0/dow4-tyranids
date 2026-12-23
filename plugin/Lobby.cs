@@ -50,6 +50,7 @@ namespace DoW4Tyranids
         {
             CurrentGame = __instance;
             BattleSlots.Clear();
+            SpawnTest.Reset();
             Overlay.ReleaseAll();
             if (__5)
             {
