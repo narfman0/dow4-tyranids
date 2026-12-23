@@ -13,7 +13,7 @@ SSH="ssh -o BatchMode=yes $DOW4_HOST"
 P=$G/plugins/DoW4Tyranids
 $SSH "rm -rf ~/$P; mkdir -p ~/$P/models ~/$P/debug"
 scp -q "$ROOT/build/DoW4Tyranids/DoW4Tyranids.dll" "$DOW4_HOST:$P/"
-scp -q "$ROOT/data/mapping.json" "$DOW4_HOST:$P/"; [ -f "$ROOT/data/names.json" ] && scp -q "$ROOT/data/names.json" "$DOW4_HOST:$P/"
+scp -q "$ROOT/data/mapping.json" "$DOW4_HOST:$P/"; scp -q "$ROOT/data/names.json" "$ROOT/data/units.json" "$DOW4_HOST:$P/"
 rsync -a "$ROOT/out/tyrm/" "$DOW4_HOST:$P/models/"
 [ -d "$ROOT/out/cards" ] && rsync -a "$ROOT/out/cards/" "$DOW4_HOST:$P/cards/"
 CFG=$(mktemp)

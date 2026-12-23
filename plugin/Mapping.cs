@@ -99,6 +99,7 @@ namespace DoW4Tyranids
         public static ModelSpec For(string identifier)
         {
             if (identifier == null) return null;
+            if (Units.ModelAlias.TryGetValue(identifier, out var donorModel) || Units.ModelAlias.TryGetValue("md_" + identifier, out donorModel)) identifier = donorModel;
             if (identifier.StartsWith("md_", StringComparison.OrdinalIgnoreCase)) identifier = identifier.Substring(3);
             if (identifier.StartsWith("vehicle_", StringComparison.OrdinalIgnoreCase)) identifier = identifier.Substring(8);
             if (!Exact.TryGetValue(identifier, out var name))

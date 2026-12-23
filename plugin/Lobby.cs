@@ -96,6 +96,9 @@ namespace DoW4Tyranids
             {
                 Plugin.Note("SetupBattle hook failed: " + e);
             }
+
+            if (BattleSlots.Count > 0) Units.Prepare();
+            else Units.Remove();
         }
 
         static List<string> ToList(Il2CppSystem.Collections.Generic.List<string> l)
@@ -118,6 +121,7 @@ namespace DoW4Tyranids
 
             BattleSlots.Clear();
             CurrentGame = null;
+            Units.Remove();
             Plugin.Note("battle unloaded");
         }
 

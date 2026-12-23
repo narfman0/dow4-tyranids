@@ -33,6 +33,12 @@ namespace DoW4Tyranids
             if (Plugin.CensusOn) _keys = new StreamWriter(Path.Combine(Plugin.DebugDir, "lockeys.tsv"), false) { AutoFlush = true };
         }
 
+        /// <summary>Give a new key the same text as an existing one (Tyranid unit clones reuse the Ork unit's Tyranid name).</summary>
+        internal static void Alias(string from, string to)
+        {
+            if (Table.TryGetValue(from, out var v) && !Table.ContainsKey(to)) Table[to] = v;
+        }
+
         public static void Localize(string key, ref string __result)
         {
             if (key == null) return;
