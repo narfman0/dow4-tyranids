@@ -1,8 +1,10 @@
 """Blender script: contact sheet of GLBs (front / side / animated pose), Workbench flat light.
 
-usage: blender -b --python tools/render_sheet.py -- OUT.png TILE_PX a.glb b.glb ...
+usage: blender -b --python tools/render_sheet.py -- OUT.png TILE_PX [--buildings] a.glb b.glb ...
 Per model one row: front (rest/idle frame 0), side, and a mid-frame of an attack/move action,
 proving textures and skinned animation came through the GLB round trip.
+--buildings: 3/4 views from above instead: bind pose (what a clip-less .tyrm shows), the idle clip
+at mid-length (what the runtime loops), and the build/construction clip at 45 %.
 """
 import math
 import pathlib
@@ -14,7 +16,8 @@ import mathutils
 argv = sys.argv[sys.argv.index('--') + 1:]
 out_png = pathlib.Path(argv[0])
 tile = int(argv[1])
-glbs = [pathlib.Path(p) for p in argv[2:]]
+buildings = '--buildings' in argv[2:]
+glbs = [pathlib.Path(p) for p in argv[2:] if p != '--buildings']
 tmp = out_png.parent / '_tiles'
 tmp.mkdir(parents=True, exist_ok=True)
 
@@ -51,13 +54,13 @@ def world_bbox(objs):
     return (mn + mx) / 2, max(max(mx - mn), 1e-3)
 
 
-def render_view(sc, cam, center, size, yaw, path):
+def render_view(sc, cam, center, size, yaw, path, elev=0.3, fit=1.1):
     d = size * 3.0
-    direction = mathutils.Vector((math.sin(yaw), -math.cos(yaw), 0.3)).normalized()
+    direction = mathutils.Vector((math.sin(yaw), -math.cos(yaw), elev)).normalized()
     cam.location = center + direction * d
     cam.rotation_euler = (center - cam.location).to_track_quat('-Z', 'Y').to_euler()
     cam.data.type = 'ORTHO'
-    cam.data.ortho_scale = size * 1.1
+    cam.data.ortho_scale = size * fit
     cam.data.clip_end = d * 4
     sc.render.filepath = str(path)
     bpy.ops.render.render(write_still=True)
@@ -99,10 +102,34 @@ for glb in glbs:
         sc.frame_set(f)
         return f
 
-    use(rest, 0.0)
-    center, size = world_bbox(meshes)
     stem = glb.stem
     paths = []
+    if buildings:
+        if arm is not None and arm.animation_data:
+            arm.animation_data.action = None
+        for b in (arm.pose.bones if arm else []):
+            b.matrix_basis.identity()
+        sc.frame_set(0)
+        center, size = world_bbox(meshes)
+        p = tmp / f'{stem}_bind.png'
+        render_view(sc, cam, center, size, math.pi / 4, p, 0.7, 1.6)
+        paths.append(('bind pose', p))
+        idle = pick('idle_1', 'idle1', 'idle')
+        build = pick('build', 'construct', 'drop')
+        for label, act, frac, yaw in [('idle', idle, 0.5, -3 * math.pi / 4), ('build', build, 0.45, math.pi / 4)]:
+            p = tmp / f'{stem}_{label}.png'
+            if act is None:
+                render_view(sc, cam, center, size, yaw, p, 0.7, 1.6)  # same bind pose, other side
+                paths.append((f'(no {label} clip) bind, other side', p))
+                continue
+            f = use(act, frac)
+            c2, s2 = world_bbox(meshes)
+            render_view(sc, cam, c2, max(size, s2), yaw, p, 0.7, 1.6)
+            paths.append((f'{act.name} f{f}', p))
+        rows.append((stem, len(actions), paths))
+        continue
+    use(rest, 0.0)
+    center, size = world_bbox(meshes)
     for label, yaw in [('front', 0.0), ('side', math.pi / 2)]:
         p = tmp / f'{stem}_{label}.png'
         render_view(sc, cam, center, size, yaw, p)

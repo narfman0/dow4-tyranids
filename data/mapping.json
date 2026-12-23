@@ -1,5 +1,5 @@
 {
- "_comment": "Tyranid models and the Ork puppets they replace. Clip names are UA animation names (out/ua/<model>.json). height = metres tall in bind pose; moveSpeed = puppet speed (m/s) at which the move clip plays at normal rate. units: donor puppet identifier -> model; a trailing * matches by prefix (longest wins). lift = metres above the donor's origin (flyers hover).",
+ "_comment": "Tyranid models and the Ork puppets they replace. Clip names are UA animation names (out/ua/<model>.json). height = metres tall in bind pose; moveSpeed = puppet speed (m/s) at which the move clip plays at normal rate. units: donor puppet identifier -> model; a trailing * matches by prefix (longest wins). lift = metres above the donor's origin (flyers hover). Buildings (bld_*, out/ua/bld_*.glb): static or one looping idle clip (empty idle = bind pose only); footprint = [x, z] metres of the bind-pose bounds (info only, not read by the plugin).",
  "models": {
   "termagant": {
    "height": 1.25,
@@ -309,6 +309,174 @@
    ],
    "die": [
     "die_normal_1"
+   ]
+  },
+  "bld_hq": {
+   "height": 12.42,
+   "footprint": [
+    10.0,
+    7.07
+   ],
+   "idle": [
+    "idle"
+   ],
+   "_note": "tier-1 look (vis_vis_1); tiers 2/3 (vis_vis_2/3) only in bld_hq_allparts.glb"
+  },
+  "bld_troophive": {
+   "height": 4.96,
+   "footprint": [
+    6.86,
+    7.41
+   ],
+   "idle": [
+    "idle_1"
+   ]
+  },
+  "bld_capillarytower": {
+   "height": 21.65,
+   "footprint": [
+    9.9,
+    12.76
+   ],
+   "idle": [
+    "idle1"
+   ]
+  },
+  "bld_elitehive": {
+   "height": 9.97,
+   "footprint": [
+    8.14,
+    8.91
+   ],
+   "idle": [
+    "idle_1"
+   ]
+  },
+  "bld_heavyhive": {
+   "height": 8.46,
+   "footprint": [
+    8.1,
+    10.1
+   ],
+   "idle": [
+    "idle"
+   ]
+  },
+  "bld_magmavent": {
+   "height": 13.48,
+   "footprint": [
+    6.2,
+    5.91
+   ],
+   "idle": [
+    "idle_1"
+   ]
+  },
+  "bld_reclamationpool": {
+   "height": 5.44,
+   "footprint": [
+    8.93,
+    8.08
+   ],
+   "idle": [
+    "idle"
+   ]
+  },
+  "bld_relichive": {
+   "height": 8.26,
+   "footprint": [
+    10.74,
+    9.37
+   ],
+   "idle": [
+    "idle_1"
+   ]
+  },
+  "bld_sporechimney": {
+   "height": 7.4,
+   "footprint": [
+    7.99,
+    8.38
+   ],
+   "idle": [
+    "idle_1"
+   ]
+  },
+  "bld_stealerhive": {
+   "height": 4.42,
+   "footprint": [
+    8.16,
+    7.13
+   ],
+   "idle": []
+  },
+  "bld_warriorhive": {
+   "height": 5.33,
+   "footprint": [
+    7.81,
+    7.68
+   ],
+   "idle": [
+    "idle1"
+   ]
+  },
+  "bld_drop": {
+   "height": 0.08,
+   "footprint": [
+    0.09,
+    0.13
+   ],
+   "idle": [],
+   "_note": "drop_building.whm is an invisible 0.1 m marker (motion 'invisible!') 45 m above the origin, not a visible building; do not map a structure to it"
+  },
+  "bld_tyranid_base": {
+   "height": 12.77,
+   "footprint": [
+    14.7,
+    14.7
+   ],
+   "idle": [
+    "idle_01"
+   ]
+  },
+  "bld_capillary_vein": {
+   "height": 14.42,
+   "footprint": [
+    7.8,
+    6.58
+   ],
+   "idle": [
+    "idle1"
+   ]
+  },
+  "bld_hive_nest": {
+   "height": 3.36,
+   "footprint": [
+    7.57,
+    7.75
+   ],
+   "idle": [
+    "idle"
+   ]
+  },
+  "bld_hive_nest_big": {
+   "height": 3.36,
+   "footprint": [
+    7.57,
+    7.75
+   ],
+   "idle": [
+    "idle"
+   ]
+  },
+  "bld_improved_nest": {
+   "height": 6.71,
+   "footprint": [
+    15.13,
+    15.49
+   ],
+   "idle": [
+    "idle"
    ]
   }
  },

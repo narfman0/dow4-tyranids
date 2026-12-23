@@ -2,6 +2,11 @@
 
     glb2tyrm.py <in.glb> <out.tyrm> [--clips idle1,move1,...] [--fps 30] [--maxtex 1024]
 
+--clips omitted = every animation; --clips "" = no clips (static model, e.g. a building without idle).
+Rigid input works too: a GLB without a skin gets one identity joint "root"; unskinned primitives in a
+skinned GLB are baked to their node's world transform and bound (weight 1) to the nearest joint ancestor
+of their node (else joint 0).
+
 Format (little endian, whole file gzip-compressed):
   b"TYRM" u32 version(1)
   u32 nJoints; per joint: str name, i32 parent, f32[3] pos, f32[4] rot(xyzw), f32[3] scale   (rest local TRS)
@@ -121,7 +126,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("inp")
     ap.add_argument("out")
-    ap.add_argument("--clips", default="")
+    ap.add_argument("--clips", default=None)
     ap.add_argument("--fps", type=float, default=30.0)
     ap.add_argument("--maxtex", type=int, default=1024)
     ap.add_argument("--keepall", action="store_true", help="keep joints that move no vertex")
@@ -130,9 +135,14 @@ def main():
     j = g.j
     nodes = j["nodes"]
     skins = j.get("skins", [])
-    assert skins, "no skin"
-    skin = skins[0]
-    joints = skin["joints"]
+    if skins:
+        skin = skins[0]
+        joints = skin["joints"]
+    else:  # rigid / static model: one identity root joint (a virtual node index past the end)
+        skin = None
+        joints = [len(nodes)]
+        nodes = nodes + [{"name": "root"}]
+        print("no skin: static model, one root joint", file=sys.stderr)
     jindex = {n: i for i, n in enumerate(joints)}
     parent_of = {}
     for i, n in enumerate(nodes):
@@ -175,8 +185,37 @@ def main():
     remap = {old: new for new, old in enumerate(order)}
     jt = [jt[i] for i in order]
     jt = [(n, remap[p] if p >= 0 else -1, t, r, s) for (n, p, t, r, s) in jt]
-    ibm = g.acc(skin["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1)  # glTF column-major -> row-major
+    if skin is not None and "inverseBindMatrices" in skin:
+        ibm = g.acc(skin["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1)  # glTF column-major -> row-major
+    else:
+        ibm = np.tile(np.eye(4, dtype=np.float32), (len(joints), 1, 1))
     ibm = ibm[order]
+
+    def local_m(n):
+        t, r, s_ = trs(n)
+        x, y, z, w = (float(v) for v in r)
+        R = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                      [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+        m = np.eye(4)
+        m[:3, :3] = R * np.asarray(s_, np.float64)[None, :]
+        m[:3, 3] = t
+        return m
+
+    def world_m(ni):
+        m = np.eye(4)
+        while ni is not None:
+            m = local_m(nodes[ni]) @ m
+            ni = parent_of.get(ni)
+        return m
+
+    def rigid_joint(ni):  # nearest joint ancestor (or self) of a mesh node, in final (reordered) indices
+        p = ni
+        while p is not None:
+            if p in jindex:
+                return remap[jindex[p]]
+            p = parent_of.get(p)
+        return 0
 
     # meshes: every primitive of every mesh node bound to this skin
     pos, nrm, uv, jn, wt, subs = [], [], [], [], [], []
@@ -190,15 +229,24 @@ def main():
             continue
         for prim in j["meshes"][n["mesh"]]["primitives"]:
             at = prim["attributes"]
-            if "JOINTS_0" not in at:
-                print(f"skip unskinned primitive on {n.get('name')}", file=sys.stderr)
-                continue
             p = g.acc(at["POSITION"]).astype(np.float32)
             nn = g.acc(at["NORMAL"]).astype(np.float32) if "NORMAL" in at else np.zeros_like(p)
             t = g.acc(at["TEXCOORD_0"]).astype(np.float32) if "TEXCOORD_0" in at else np.zeros((len(p), 2), np.float32)
-            jj = g.acc(at["JOINTS_0"]).astype(np.int64)
-            ww = g.acc(at["WEIGHTS_0"]).astype(np.float32)
-            jj = np.vectorize(lambda x: remap[x])(jj) if len(jj) else jj
+            if "JOINTS_0" in at and "skin" in n:
+                jj = g.acc(at["JOINTS_0"]).astype(np.int64)
+                ww = g.acc(at["WEIGHTS_0"]).astype(np.float32)
+                jj = np.vectorize(lambda x: remap[x])(jj) if len(jj) else jj
+            else:  # rigid part: bake the node's world transform, bind to the nearest joint ancestor
+                wm = world_m(ni)
+                p = (p.astype(np.float64) @ wm[:3, :3].T + wm[:3, 3]).astype(np.float32)
+                nm = np.linalg.inv(wm[:3, :3]).T
+                nn = nn.astype(np.float64) @ nm.T
+                ln = np.linalg.norm(nn, axis=1, keepdims=True); ln[ln == 0] = 1
+                nn = (nn / ln).astype(np.float32)
+                rj = rigid_joint(ni)
+                jj = np.zeros((len(p), 4), np.int64); jj[:, 0] = rj
+                ww = np.zeros((len(p), 4), np.float32); ww[:, 0] = 1
+                print(f"rigid primitive on {n.get('name')} -> joint {jt[rj][0]}", file=sys.stderr)
             idx = g.acc(prim["indices"]).astype(np.uint32).reshape(-1) if "indices" in prim else np.arange(len(p), dtype=np.uint32)
             mat = prim.get("material", -1)
             if mat not in tex_of_mat:
@@ -261,9 +309,8 @@ def main():
         return np.array([q[0], -q[1], -q[2], q[3]], np.float32)
 
     # clips
-    wanted = [c for c in a.clips.split(",") if c] if a.clips else None
     anims = {an.get("name", f"anim{i}"): an for i, an in enumerate(j.get("animations", []))}
-    names = wanted if wanted else list(anims)
+    names = list(anims) if a.clips is None else [c for c in a.clips.split(",") if c]
     clips = []
     nodeidx_to_joint = {ni: old_to_new[remap[jindex[ni]]] for ni in joints if remap[jindex[ni]] in old_to_new}
     for cname in names:

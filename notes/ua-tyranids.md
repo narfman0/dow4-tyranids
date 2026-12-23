@@ -84,7 +84,8 @@ printf '[global]\r\nUIName = UA THB (art lookup)\r\nDescription = local layout f
 # 4. convert (each unit: systemd-run --scope MemoryMax=12G, env -i, Blender -b --python tools/ua_convert.py)
 cd ~/workspace/dow4-tyranids
 tools/convert_all.sh core      # termagant hormagaunt genestealer tyranid_warrior carnifex hive_tyrant
-tools/convert_all.sh extra     # rest of the roster + 2 buildings
+tools/convert_all.sh extra     # rest of the roster
+tools/convert_all.sh buildings # the 17 bld_* structures (see "Buildings" below)
 tools/convert_all.sh alt       # UA's unused DoW2-style race_tyranid set
 tools/convert_one.sh Tyranids_Art art/ebps/races/tyranids/troops/lictor.whm lictor Leviathan --vis vis_x,vis_y
 
@@ -238,6 +239,39 @@ Animation names of the core six (frames at 30 fps), the `.whe` motion -> animati
   - .whe motions (103): vis_venomcannon->vis_venomcannon, vis_crest_1->vis_crest_1, idle_all_1->idle_all_1, idle_all->idle_all_1+idle_all_2+idle_all_3+idle_all_4+idle_all_5, vis_crest_2->vis_crest_2, vis_crest_3->vis_crest_3, vis_barbedstrangler->vis_barbedstrangler, vis_deathspitter->vis_deathspitter, vis_devourer->vis_devourer, vis_rendingclaws->vis_rendingclaws, vis_scythingtalons->vis_scythingtalons, die_normal_all_1->die_normal_all_1, die_normal_all->die_normal_all_1+die_normal_all_2+die_normal_all_3+die_normal_all_4+die_normal_all_5, idle_cover_all->idle_cover_all_1, idle_cover_all_1->idle_cover_all_1, move_all_1->move_all_1, move_all->move_all_1, move_cover_all->move_cover_all_1, move_cover_all_1->move_cover_all_1, melee_attack_ds->melee_attack_ds_1+melee_attack_bs_ds_dv_rc_vc_1+melee_attack_bs_ds_dv_vc_1+melee_attack_bs_ds_dv_rc_vc_2, melee_attack_ds_1->melee_attack_ds_1, melee_attack_rc->melee_attack_rc_1+melee_attack_rc_2+melee_attack_rc_3+melee_attack_bs_ds_dv_rc_vc_1+melee_attack_bs_ds_dv_rc_vc_2, melee_attack_rc_1->melee_attack_rc_1, melee_attack_rc_2->melee_attack_rc_2, melee_attack_st_1->melee_attack_st_1, melee_attack_st->melee_attack_st_3+melee_attack_st_4+melee_attack_st_5+melee_attack_st_6+melee_attack_st_7, melee_attack_st_2->melee_attack_st_2, melee_attack_st_3->melee_attack_st_3, melee_attack_st_4->melee_attack_st_4, melee_attack_st_5->melee_attack_st_5, melee_attack_st_6->melee_attack_st_6, melee_attack_st_7->melee_attack_st_7, melee_attack_rc_3->melee_attack_rc_3, idle_vc_1->idle_vc_1, idle_vc->idle_vc_1+idle_all_1+idle_all_2+idle_all_3+idle_all_4+idle_all_5, melee_damage_all->melee_damage_all_1+melee_damage_all_2+melee_damage_all_3+melee_damage_all_4+melee_damage_all_5, melee_damage_all_1->melee_damage_all_1, melee_damage_all_2->melee_damage_all_2, melee_idle_all->melee_idle_all_1, melee_idle_all_1->melee_idle_all_1, melee_move_all->melee_move_all_1, melee_move_all_1->melee_move_all_1, synckill_4_st_1->synckill_4_st_1, synckill_4_st->synckill_4_st_1, synckill_4_vc->synckill_4_vc_1, synckill_4_vc_1->synckill_4_vc_1, melee_attack_bs_ds_dv_rc_vc_1->melee_attack_bs_ds_dv_rc_vc_1, melee_attack_bs_ds_dv_vc_1->melee_attack_bs_ds_dv_vc_1, melee_attack_dv->melee_attack_bs_ds_dv_rc_vc_1+melee_attack_bs_ds_dv_vc_1+melee_attack_bs_ds_dv_rc_vc_2, melee_attack_vc->melee_attack_bs_ds_dv_rc_vc_1+melee_attack_bs_ds_dv_vc_1+melee_attack_bs_ds_dv_rc_vc_2, melee_attack_bs->melee_attack_bs_ds_dv_rc_vc_1+melee_attack_bs_ds_dv_vc_1+melee_attack_bs_ds_dv_rc_vc_2, die_normal_all_2->die_normal_all_2, idle_underfire->idle_underfire_1+idle_underfire_2+idle_underfire_3+idle_all_1, idle_underfire_1->idle_underfire_1, idle_underfire_2->idle_underfire_2, idle_underfire_3->idle_underfire_3, idle_all_2->idle_all_2, synckill_4_dv_1->synckill_4_dv_1, synckill_4_ds_1->synckill_4_ds_1, synckill_4_ds->synckill_4_ds_1, synckill_4_dv->synckill_4_dv_1, idle_all_3->idle_all_3, idle_all_4->idle_all_4, idle_all_5->idle_all_5, synckill_4_rc->synckill_4_rc_1, synckill_4_rc_1->synckill_4_rc_1, capture_all->capture_all_1, capture_all_1->capture_all_1, die_normal_all_3->die_normal_all_3, melee_damage_all_3->melee_damage_all_3, melee_damage_all_4->melee_damage_all_4, melee_attack_bs_ds_dv_rc_vc_2->melee_attack_bs_ds_dv_rc_vc_2, flagplant_1->idle_all_1, flagplant_2->idle_all_1, die_normal_all_4->die_normal_all_4, die_normal_all_5->die_normal_all_5, melee_damage_all_5->melee_damage_all_5, idle_aim_horz_all->idle_aim_horz_all, idle_aim_vert_all->idle_aim_vert_all, idle_firing_ds->idle_firing_ds, idle_firing_dv->idle_firing_dv, idle_firing_bs->idle_firing_bs, idle_firing_vc->idle_firing_vc, idle_tracking_all->idle_tracking_all, move_firing_ds->move_firing_ds, move_firing_bs->move_firing_bs, move_firing_dv->move_firing_dv, move_firing_vc->move_firing_vc, move_firing_move->move_firing_move, move_aim_horz_bs_vc->move_aim_horz_bs_vc, move_aim_vert_all->move_aim_vert_all, move_tracking_ds->move_tracking_ds, move_tracking_dv->move_tracking_dv, move_tracking_bs->move_tracking_bs, move_tracking_vc->move_tracking_vc, move_aim_horz_ds_dv->move_aim_horz_ds_dv, thrown->thrown, thrown_death->thrown_death, thrown_getup->thrown_getup, syncdeath_4->syncdeath_04, bioplasma->idle_all_5, syncdeath_3->syncdeath_03, syncdeath_1->syncdeath_01
   - meshes shown by default: legs, devourer, scythingtalons, tail, torso, tongue, head, teeth, scythingtalonsupper; hidden (in _allparts only): crest3, crest2, crest1, rendingclaws, barbedstrangler, venomcannon, deathspitter
 
+
+## Buildings (bld_*)
+
+`tools/convert_all.sh buildings` -> `out/ua/bld_*.glb/.json`; `make_models.py bld_...` -> `out/tyrm/bld_*.tyrm`
+(one looping idle clip, or none = bind pose). Contact sheet: `render_sheet.py -- OUT 360 --buildings
+<glbs>` (3/4 views: bind pose, idle mid-clip, build clip at 45 %) -> `out/ua/sheet_buildings.png`.
+`glb2tyrm.py --clips ""` now means "no clips" (omitting `--clips` still means all); GLBs without a
+skin or with unskinned primitives are handled (rigid bind to the nearest joint ancestor / a `root`
+joint). Unit .tyrm outputs were verified byte-identical (decompressed) after that change.
+
+| model | source | tris | footprint X x Z (m) | height (m, ymin..ymax) | idle clip | build clip | notes |
+|---|---|---|---|---|---|---|---|
+| bld_hq | TA `Structures/hq.whm` | 1618 | 10.0 x 7.07 | 12.42 (-3.35..9.07) | idle (541f) | build (841f), drop | tier-1 look `vis_vis_1`; tiers 2/3 (`upgrade_t2/t3` + `vis_vis_2/3`) in `_allparts` |
+| bld_troophive | TA `troophive.whm` | 5048 | 6.86 x 7.41 | 4.96 | idle_1 | build, build_placement | |
+| bld_capillarytower | TA `capillarytower.whm` | 638 | 9.9 x 12.76 | 21.65 (-1.67..19.98) | idle1 (452f) | build (1801f) | |
+| bld_elitehive | TA `elitehive.whm` | 4007 | 8.14 x 8.91 | 9.97 | idle_1 | build, build_placement | |
+| bld_heavyhive | TA `heavyhive.whm` | 4033 | 8.1 x 10.1 | 8.46 | idle | build, build1-3, drop | |
+| bld_magmavent | TA `magmavent.whm` | 190 | 6.2 x 5.91 | 13.48 | idle_1 | build (1771f), drop | |
+| bld_reclamationpool | TA `reclamationpool.whm` | 2480 | 8.93 x 8.08 | 5.44 | idle | build, placement | |
+| bld_relichive | TA `relichive.whm` | 2040 | 10.74 x 9.37 | 8.26 | idle_1 | build, build_placement | |
+| bld_sporechimney | TA `sporechimney.whm` | 2274 | 7.99 x 8.38 | 7.4 | idle_1 | build_1_main/claws, build_2 | `vis_stage_3` = all 3 towers + claws (stage 1/2 = growth) |
+| bld_stealerhive | TA `stealerhive.whm` | 5549 | 8.16 x 7.13 | 4.42 | - | - | no animations at all; static |
+| bld_warriorhive | TA `warriorhive.whm` | 3691 | 7.81 x 7.68 | 5.33 | idle1 | build, grow, underground, drop | |
+| bld_drop | TA `drop_building.whm` | 296 | 0.09 x 0.13 | 0.08 | - | - | NOT a building: invisible 0.1 m marker 45 m up (motion `invisible!`) |
+| bld_tyranid_base | THB `race_tyranid/structures/tyranid_base.whm` | 5651 | 14.7 x 14.7 | 12.77 | idle_01 (healthy) | birth | idle_02/03 = damage states; transition_from1to2/2to3 = addons |
+| bld_capillary_vein | THB `race_tyranid/structures/capillary_tower.whm` | 1040 | 7.8 x 6.58 | 14.42 | idle1 | terraform | `vis_normal` healthy; light/heavy/wreck damage meshes in `_allparts` |
+| bld_hive_nest | THB `tyranids/structures/Hive_nest.whm` | 955 | 7.57 x 7.75 | 3.36 | idle | build | grey/red: no `.wtp` team-colour file, baked diffuse only |
+| bld_hive_nest_big | THB `Hive_nest_big.whm` | 955 | 7.57 x 7.75 | 3.36 | idle | build | same .whm bytes as Hive_nest (size differs only in ebps) |
+| bld_improved_nest | THB `Improved_Nest.whm` | 955 | 15.13 x 15.49 | 6.71 | idle | build | 2x nest, purple/green texture |
+
+Heights include parts sunk below the origin in bind pose (ymin < 0); `height` in mapping.json is the
+full bind-pose bounds height (the plugin scales by `BMax.y - BMin.y`, so these give scale 1, DoW1
+units unscaled). Not yet compared against the Ork structures they will cover.
 
 ## Problems / caveats
 

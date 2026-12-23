@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Convert the UA Tyranid roster to out/ua/*.glb (+ .json sidecars). Paths are the ones UA 1.89.53
 # actually uses (attrib ebps in UltimateApocalypse_THB), falling back to Tyranid Mod 0.5b3 art.
-# usage: tools/convert_all.sh [core|extra|all|only NAME...]
+# usage: tools/convert_all.sh [core|extra|alt|buildings|all|only NAME...]
 # 4th field = default loadout: comma list of vis_* animations whose meshes are shown in <name>.glb
 # (<name>_allparts.glb always has every mesh; <name>.json has per-animation visibility).
 set -uo pipefail
@@ -38,8 +38,28 @@ EXTRA=(
   "UltimateApocalypse_THB $T/swarmlord.whm swarmlord"
   "UltimateApocalypse_THB $T/lictor_alpha.whm lictor_alpha"
   "UltimateApocalypse_THB $T/tyranids_hierophant.whm hierophant"
-  "Tyranids_Art art/ebps/races/tyranids/Structures/hq.whm bld_hq"
-  "Tyranids_Art art/ebps/races/tyranids/Structures/troophive.whm bld_troophive"
+)
+# Buildings (Tyranid Mod Structures + UA THB's own nests / DoW2-style base). bld_hq: vis_vis_1 = tier-1 look
+# (vis_vis_2/3 = tier 2/3 after upgrade1/2; all tiers in bld_hq_allparts.glb).
+S=art/ebps/races/tyranids/Structures
+BUILDINGS=(
+  "Tyranids_Art $S/hq.whm bld_hq"
+  "Tyranids_Art $S/troophive.whm bld_troophive"
+  "Tyranids_Art $S/capillarytower.whm bld_capillarytower"
+  "Tyranids_Art $S/elitehive.whm bld_elitehive"
+  "Tyranids_Art $S/heavyhive.whm bld_heavyhive"
+  "Tyranids_Art $S/magmavent.whm bld_magmavent"
+  "Tyranids_Art $S/reclamationpool.whm bld_reclamationpool"
+  "Tyranids_Art $S/relichive.whm bld_relichive"
+  "Tyranids_Art $S/sporechimney.whm bld_sporechimney vis_stage_3"   # fully grown (vis_stage_1/2 = growth stages)
+  "Tyranids_Art $S/stealerhive.whm bld_stealerhive"
+  "Tyranids_Art $S/warriorhive.whm bld_warriorhive"
+  "Tyranids_Art $S/drop_building.whm bld_drop"
+  "UltimateApocalypse_THB art/ebps/races/race_tyranid/structures/tyranid_base.whm bld_tyranid_base"
+  "UltimateApocalypse_THB art/ebps/races/race_tyranid/structures/capillary_tower.whm bld_capillary_vein vis_normal"   # healthy look (vis_light_dam/heavy_dam/wreck_dam = damage states)
+  "UltimateApocalypse_THB art/ebps/races/tyranids/structures/Hive_nest.whm bld_hive_nest"
+  "UltimateApocalypse_THB art/ebps/races/tyranids/structures/Hive_nest_big.whm bld_hive_nest_big"
+  "UltimateApocalypse_THB art/ebps/races/tyranids/structures/Improved_Nest.whm bld_improved_nest"
 )
 # UA also ships a second, DoW2-styled Tyranid set in THB races/race_tyranid (not referenced by UA's
 # tyranid ebps except two buildings). Converted as alternates for the core units.
@@ -54,10 +74,11 @@ ALT=(
 )
 case "${1:-core}" in
   core) LIST=("${CORE[@]}") ;;
-  only) shift; LIST=(); for n in "$@"; do for e in "${CORE[@]}" "${EXTRA[@]}" "${ALT[@]}"; do [ "$(echo $e | cut -d' ' -f3)" = "$n" ] && LIST+=("$e"); done; done ;;
+  only) shift; LIST=(); for n in "$@"; do for e in "${CORE[@]}" "${EXTRA[@]}" "${ALT[@]}" "${BUILDINGS[@]}"; do [ "$(echo $e | cut -d' ' -f3)" = "$n" ] && LIST+=("$e"); done; done ;;
   extra) LIST=("${EXTRA[@]}") ;;
   alt) LIST=("${ALT[@]}") ;;
-  all) LIST=("${CORE[@]}" "${EXTRA[@]}" "${ALT[@]}") ;;
+  buildings) LIST=("${BUILDINGS[@]}") ;;
+  all) LIST=("${CORE[@]}" "${EXTRA[@]}" "${ALT[@]}" "${BUILDINGS[@]}") ;;
 esac
 mkdir -p out/ua/logs
 for entry in "${LIST[@]}"; do
