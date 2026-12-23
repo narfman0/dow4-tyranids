@@ -1,42 +1,362 @@
 {
-  "_comment": "Tyranid models and the Ork puppets they replace. Clip names are UA animation names (out/ua/<model>.json). height = metres tall in bind pose; moveSpeed = puppet speed (m/s) at which the move clip plays at normal rate. units: donor puppet identifier -> model; a trailing * matches by prefix (longest wins).",
-  "models": {
-    "termagant":       {"height": 1.25, "moveSpeed": 4.0, "idle": ["idle1", "idle2", "idle3"], "move": ["move1"], "melee": ["melee1", "melee2", "melee3"], "fire": ["idle_fire_fleshborer"], "die": ["die1", "die2", "die3", "die4"]},
-    "hormagaunt":      {"height": 1.4,  "moveSpeed": 4.0, "idle": ["idle_1", "idle_2", "idle_3"], "move": ["move_1"], "melee": ["melee_attack_1", "melee_attack_2", "melee_attack_3", "melee_attack_4"], "die": ["die_normal_1", "die_normal_2", "die_normal_3"]},
-    "genestealer":     {"height": 1.9,  "moveSpeed": 4.0, "idle": ["fb_idle_stand_01", "fb_idle_stand_02", "fb_idle_stand_03"], "move": ["fb_run"], "melee": ["fb_melee_01", "fb_melee_02", "fb_melee_03", "fb_melee_04"], "die": ["fb_death_01", "fb_death_02"]},
-    "broodlord":       {"height": 2.4,  "moveSpeed": 4.0, "idle": ["fb_idle_stand_01", "fb_idle_stand_02"], "move": ["fb_run"], "melee": ["fb_melee_01", "fb_melee_02", "fb_melee_03"], "die": ["fb_death_01", "fb_death_02"]},
-    "tyranid_warrior": {"height": 2.9,  "moveSpeed": 3.5, "idle": ["idle_all_1", "idle_all_2"], "move": ["move_all_1"], "melee": ["melee_attack_st_1", "melee_attack_st_2", "melee_attack_st_3"], "fire": ["idle_firing_dv"], "die": ["die_normal_all_1", "die_normal_all_2", "die_normal_all_3"]},
-    "zoanthrope":      {"height": 2.6,  "moveSpeed": 3.0, "idle": ["idle_1", "idle_2"], "move": ["move_1"], "melee": ["melee_attack_1", "melee_attack_2"], "die": ["die_normal_1"]},
-    "lictor":          {"height": 3.4,  "moveSpeed": 4.0, "idle": ["idle_1", "idle_2"], "move": ["move_1"], "melee": ["melee_attack_1", "melee_attack_2", "melee_attack_3"], "die": ["die_normal_1", "die_normal_2"]},
-    "gargoyle_tm05":   {"height": 1.6,  "moveSpeed": 5.0, "idle": ["idle1", "idle2"], "move": ["move1"], "fire": ["fire_gun_1"], "die": ["die_1", "die_2"]},
-    "ripper_swarm":    {"height": 0.7,  "moveSpeed": 3.0, "idle": ["idle_1", "idle_2"], "move": ["run_1"], "melee": ["melee_1"], "die": ["die_1", "die_2"]},
-    "spore_mines":     {"height": 1.2,  "moveSpeed": 3.0, "idle": ["idle_1"], "move": ["move"], "die": ["die_1"]},
-    "ravener":         {"height": 2.4,  "moveSpeed": 5.0, "idle": ["idle1", "idle2"], "move": ["move1"], "melee": ["melee1", "melee2", "melee3"], "fire": ["idlefire1"], "die": ["die1", "die2"]},
-    "biovore":         {"height": 2.2,  "moveSpeed": 3.0, "idle": ["idle1", "idle2"], "move": ["move1"], "melee": ["melee1"], "fire": ["fire1"], "die": ["die1", "die2"]},
-    "carnifex":        {"height": 4.2,  "moveSpeed": 3.5, "idle": ["idle_all_1", "idle_all_2"], "move": ["move_all_1"], "melee": ["melee_attack_ccst_1", "melee_attack_stfr_1"], "fire": ["idle_firing_vc"], "die": ["die_normal_all_1"]},
-    "hive_tyrant":     {"height": 4.6,  "moveSpeed": 3.5, "idle": ["idle_1", "idle_2"], "move": ["move"], "melee": ["melee_1", "melee_2", "melee_3"], "fire": ["fire_top"], "die": ["die"]},
-    "trygon":          {"height": 6.5,  "moveSpeed": 4.0, "idle": ["idle_1", "idle_2"], "move": ["move_1_1"], "melee": ["melee_attack_1", "melee_attack_2", "melee_attack_3"], "die": ["die_normal_1"]}
+ "_comment": "Tyranid models and the Ork puppets they replace. Clip names are UA animation names (out/ua/<model>.json). height = metres tall in bind pose; moveSpeed = puppet speed (m/s) at which the move clip plays at normal rate. units: donor puppet identifier -> model; a trailing * matches by prefix (longest wins).",
+ "models": {
+  "termagant": {
+   "height": 1.25,
+   "moveSpeed": 4.0,
+   "idle": [
+    "idle1",
+    "idle2",
+    "idle3"
+   ],
+   "move": [
+    "move1"
+   ],
+   "melee": [
+    "melee1",
+    "melee2",
+    "melee3"
+   ],
+   "fire": [
+    "idle_fire_fleshborer"
+   ],
+   "die": [
+    "die1",
+    "die2",
+    "die3",
+    "die4"
+   ]
   },
-  "units": {
-    "ork_shootaboy*": "termagant",
-    "ork_choppaboy*": "hormagaunt",
-    "ork_beastboy*": "genestealer",
-    "ork_nob*": "tyranid_warrior",
-    "ork_meganob*": "tyranid_warrior",
-    "ork_flashgitz*": "tyranid_warrior",
-    "ork_wurrboy*": "zoanthrope",
-    "ork_stormboy*": "gargoyle_tm05",
-    "ork_gretchin*": "ripper_swarm",
-    "ork_mekboy*": "lictor",
-    "ork_bombsquig*": "spore_mines",
-    "ork_squighog*": "ravener",
-    "ork_warboss*": "hive_tyrant",
-    "ork_bboss*": "broodlord",
-    "ork_bbosssquig*": "hive_tyrant",
-    "ork_alphasquig*": "carnifex",
-    "ork_deffkopta*": "gargoyle_tm05",
-    "ork_deffdread*": "carnifex",
-    "ork_gorkanaut*": "trygon",
-    "ork_gunwagon*": "biovore"
+  "hormagaunt": {
+   "height": 1.4,
+   "moveSpeed": 4.0,
+   "idle": [
+    "idle_1",
+    "idle_2",
+    "idle_3"
+   ],
+   "move": [
+    "move_1"
+   ],
+   "melee": [
+    "melee_attack_1",
+    "melee_attack_2",
+    "melee_attack_3",
+    "melee_attack_4"
+   ],
+   "die": [
+    "die_normal_1",
+    "die_normal_2",
+    "die_normal_3"
+   ]
+  },
+  "genestealer": {
+   "height": 1.9,
+   "moveSpeed": 4.0,
+   "idle": [
+    "fb_idle_stand_01",
+    "fb_idle_stand_02",
+    "fb_idle_stand_03"
+   ],
+   "move": [
+    "fb_run"
+   ],
+   "melee": [
+    "fb_melee_01",
+    "fb_melee_02",
+    "fb_melee_03",
+    "fb_melee_04"
+   ],
+   "die": [
+    "fb_death_01",
+    "fb_death_02"
+   ]
+  },
+  "broodlord": {
+   "height": 2.4,
+   "moveSpeed": 4.0,
+   "idle": [
+    "fb_idle_stand_01",
+    "fb_idle_stand_02"
+   ],
+   "move": [
+    "fb_run"
+   ],
+   "melee": [
+    "fb_melee_01",
+    "fb_melee_02",
+    "fb_melee_03"
+   ],
+   "die": [
+    "fb_death_01",
+    "fb_death_02"
+   ]
+  },
+  "tyranid_warrior": {
+   "height": 2.9,
+   "moveSpeed": 3.5,
+   "idle": [
+    "idle_all_1",
+    "idle_all_2"
+   ],
+   "move": [
+    "move_all_1"
+   ],
+   "melee": [
+    "melee_attack_st_1",
+    "melee_attack_st_2",
+    "melee_attack_st_3"
+   ],
+   "fire": [
+    "idle_firing_dv"
+   ],
+   "die": [
+    "die_normal_all_1",
+    "die_normal_all_2",
+    "die_normal_all_3"
+   ]
+  },
+  "zoanthrope": {
+   "height": 2.6,
+   "moveSpeed": 3.0,
+   "idle": [
+    "idle_1",
+    "idle_2"
+   ],
+   "move": [
+    "move_1"
+   ],
+   "melee": [
+    "melee_attack_1",
+    "melee_attack_2"
+   ],
+   "die": [
+    "die_normal_1"
+   ]
+  },
+  "lictor": {
+   "height": 3.4,
+   "moveSpeed": 4.0,
+   "idle": [
+    "idle_1",
+    "idle_2"
+   ],
+   "move": [
+    "move_1"
+   ],
+   "melee": [
+    "melee_attack_1",
+    "melee_attack_2",
+    "melee_attack_3"
+   ],
+   "die": [
+    "die_normal_1",
+    "die_normal_2"
+   ]
+  },
+  "gargoyle_tm05": {
+   "height": 1.6,
+   "moveSpeed": 5.0,
+   "idle": [
+    "idle1",
+    "idle2"
+   ],
+   "move": [
+    "move1"
+   ],
+   "fire": [
+    "fire_gun_1"
+   ],
+   "die": [
+    "die_1",
+    "die_2"
+   ]
+  },
+  "ripper_swarm": {
+   "height": 0.7,
+   "moveSpeed": 3.0,
+   "idle": [
+    "idle_1",
+    "idle_2"
+   ],
+   "move": [
+    "run_1"
+   ],
+   "melee": [
+    "melee_1"
+   ],
+   "die": [
+    "die_1",
+    "die_2"
+   ]
+  },
+  "spore_mines": {
+   "height": 1.2,
+   "moveSpeed": 3.0,
+   "idle": [
+    "idle_1"
+   ],
+   "move": [
+    "move"
+   ],
+   "die": [
+    "die_1"
+   ]
+  },
+  "ravener": {
+   "height": 2.4,
+   "moveSpeed": 5.0,
+   "idle": [
+    "idle1",
+    "idle2"
+   ],
+   "move": [
+    "move1"
+   ],
+   "melee": [
+    "melee1",
+    "melee2",
+    "melee3"
+   ],
+   "fire": [
+    "idlefire1"
+   ],
+   "die": [
+    "die1",
+    "die2"
+   ]
+  },
+  "biovore": {
+   "height": 2.2,
+   "moveSpeed": 3.0,
+   "idle": [
+    "idle1",
+    "idle2"
+   ],
+   "move": [
+    "move1"
+   ],
+   "melee": [
+    "melee1"
+   ],
+   "fire": [
+    "fire1"
+   ],
+   "die": [
+    "die1",
+    "die2"
+   ]
+  },
+  "carnifex": {
+   "height": 4.2,
+   "moveSpeed": 3.5,
+   "idle": [
+    "idle_all_1",
+    "idle_all_2"
+   ],
+   "move": [
+    "move_all_1"
+   ],
+   "melee": [
+    "melee_attack_ccst_1",
+    "melee_attack_stfr_1"
+   ],
+   "fire": [
+    "idle_firing_vc"
+   ],
+   "die": [
+    "die_normal_all_1"
+   ]
+  },
+  "hive_tyrant": {
+   "height": 4.6,
+   "moveSpeed": 3.5,
+   "idle": [
+    "idle_1",
+    "idle_2"
+   ],
+   "move": [
+    "move"
+   ],
+   "melee": [
+    "melee_1",
+    "melee_2",
+    "melee_3"
+   ],
+   "fire": [
+    "fire_top"
+   ],
+   "die": [
+    "die"
+   ]
+  },
+  "trygon": {
+   "height": 6.5,
+   "moveSpeed": 4.0,
+   "idle": [
+    "idle_1",
+    "idle_2"
+   ],
+   "move": [
+    "move_1_1"
+   ],
+   "melee": [
+    "melee_attack_1",
+    "melee_attack_2",
+    "melee_attack_3"
+   ],
+   "die": [
+    "die_normal_1"
+   ]
   }
+ },
+ "units": {
+  "ork_shootaboy*": "termagant",
+  "ork_choppaboy*": "hormagaunt",
+  "ork_beastboy*": "genestealer",
+  "ork_nob*": "tyranid_warrior",
+  "ork_meganob*": "tyranid_warrior",
+  "ork_flashgitz*": "tyranid_warrior",
+  "ork_wurrboy*": "zoanthrope",
+  "ork_stormboy*": "gargoyle_tm05",
+  "ork_gretchin*": "ripper_swarm",
+  "ork_mekboy*": "lictor",
+  "ork_bombsquig*": "spore_mines",
+  "ork_squighog*": "ravener",
+  "ork_warboss*": "hive_tyrant",
+  "ork_bboss*": "broodlord",
+  "ork_bbosssquig*": "hive_tyrant",
+  "ork_alphasquig*": "carnifex",
+  "ork_deffkopta*": "gargoyle_tm05",
+  "ork_deffdread*": "carnifex",
+  "ork_gorkanaut*": "trygon",
+  "ork_gunwagon*": "biovore"
+ },
+ "cards": {
+  "chopaboy": "hormagaunt",
+  "choppaboy": "hormagaunt",
+  "shootaboy": "termagant",
+  "gretchin": "ripper_swarm",
+  "beastboy": "genestealer",
+  "beastsnagga": "genestealer",
+  "nob": "tyranid_warrior",
+  "meganob": "tyranid_warrior",
+  "flashgit": "tyranid_warrior",
+  "stormboy": "gargoyle_tm05",
+  "deffkopta": "gargoyle_tm05",
+  "wurrboy": "zoanthrope",
+  "weirdboy": "zoanthrope",
+  "mekboy": "lictor",
+  "bigmek": "lictor",
+  "bombsquig": "spore_mines",
+  "squighog": "ravener",
+  "warboss": "hive_tyrant",
+  "beastboss": "broodlord",
+  "bboss": "broodlord",
+  "deffdread": "carnifex",
+  "gorkanaut": "trygon",
+  "gunwagon": "biovore",
+  "squiggoth": "carnifex"
+ },
+ "_comment_cards": "Words in Ork unit-card image keys (lower case, longest first) -> model card shown while the local player is Tyranid."
 }

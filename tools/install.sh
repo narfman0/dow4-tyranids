@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Install the Tyranid plugin for real play on the game host (no test settings): DLL, mapping, names, models, cards.
+#   tools/install.sh            install / update
+#   tools/install.sh --remove   uninstall
+# Private build with third-party art (UA): never publish the installed folder.
+set -euo pipefail
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+HOST=${DOW4_HOST:-9900x}
+G=.local/share/Steam/steamapps/common/DawnOfWar4/DawnOfWar4/BepInEx
+P=$G/plugins/DoW4Tyranids
+SSH="ssh -o BatchMode=yes $HOST"
+if $SSH "ps -eo args | grep -qE '[D]awnOfWar4\.exe'"; then echo "the game is running; close it first"; exit 1; fi
+if [ "${1:-}" = "--remove" ]; then
+  $SSH "rm -rf ~/$P ~/$G/config/local.dow4.tyranids.cfg"; echo "removed"; exit 0
+fi
+$SSH "rm -rf ~/$P; mkdir -p ~/$P/models ~/$P/cards ~/$P/debug"
+scp -q "$ROOT/build/DoW4Tyranids/DoW4Tyranids.dll" "$ROOT/data/mapping.json" "$ROOT/data/names.json" "$HOST:$P/"
+rsync -a "$ROOT/out/tyrm/" "$HOST:$P/models/"
+rsync -a "$ROOT/out/cards/" "$HOST:$P/cards/"
+printf '[General]\nEnabled = true\n[Test]\nTyranidSlots = \nLobbyTyranidSlots = \nCensus = false\nPhotoEvery = 0\n' > /tmp/tyr.cfg
+scp -q /tmp/tyr.cfg "$HOST:$G/config/local.dow4.tyranids.cfg"; rm -f /tmp/tyr.cfg
+echo "installed on $HOST: $($SSH "du -sh ~/$P | cut -f1")"

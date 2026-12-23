@@ -70,7 +70,7 @@ namespace DoW4Tyranids
             if (string.IsNullOrEmpty(key)) return true;
             try
             {
-                if (_keys != null && Logged.Count < 2000 && key.IndexOf("ork", StringComparison.OrdinalIgnoreCase) >= 0 && Logged.Add(key))
+                if (_keys != null && Logged.Count < 2000 && (key.IndexOf("ork", StringComparison.OrdinalIgnoreCase) >= 0 || key.IndexOf("tyr", StringComparison.OrdinalIgnoreCase) >= 0) && Logged.Add(key))
                     _keys.WriteLine(key);
                 var model = ModelFor(key);
                 if (model == null) return true;

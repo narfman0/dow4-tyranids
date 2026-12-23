@@ -163,6 +163,7 @@ namespace DoW4Tyranids
 
                 var slot = __instance.AssignedSetupSlot;
                 int sid = slot?.BattleSetup == null ? -1 : (int)slot.BattleSetup.BattleSlotId;
+                ShowChosen(__instance);
                 Plugin.Note($"lobby: Tyranid commanders added to slot {sid}");
                 if (sid >= 0 && ForceInLobby.Contains(sid) && Forced.Add(__instance.Pointer))
                 {
@@ -183,6 +184,32 @@ namespace DoW4Tyranids
             return false;
         }
 
+        /// <summary>The game picks the shown commander icon before our entries exist: set it for a Tyranid choice.</summary>
+        static void ShowChosen(PlayerSlotViewModel vm)
+        {
+            try
+            {
+                var heroes = vm.AssignedSetupSlot?.BattleSetup?.ChosenHeroIdentifiers;
+                var setting = vm.FactionHeroSetting;
+                if (heroes == null || setting == null || heroes.Count == 0) return;
+                var id = heroes[0];
+                if (id == null || !Heroes.ContainsKey(id)) return;
+                var entries = setting.AvailableEntries;
+                for (int i = 0; i < entries.Count; i++)
+                {
+                    if (entries[i]?.Text == id)
+                    {
+                        setting.Icon = entries[i].Icon;
+                        break;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Plugin.Note("ShowChosen: " + e.Message);
+            }
+        }
+
         static void Select(PlayerSlotViewModel vm, string id)
         {
             try
@@ -201,6 +228,7 @@ namespace DoW4Tyranids
                     }
                 }
 
+                ShowChosen(vm);
                 Plugin.Note($"lobby: slot {(bs == null ? -1 : (int)bs.BattleSlotId)} chose {id}");
             }
             catch (Exception e)

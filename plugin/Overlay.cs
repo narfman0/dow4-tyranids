@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Diagnostics;
 using Assets.Code.Gameplay.Puppet;
 using KingArt.Entities.Components;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 namespace DoW4Tyranids
 {
@@ -67,11 +69,30 @@ namespace DoW4Tyranids
         static int _photoN;
         static readonly List<Vector3> RecentDeaths = new List<Vector3>();
         static readonly Dictionary<int, float> DeadEntities = new Dictionary<int, float>();
-        static float _nextCorpseScan;
+        static float _nextCorpseScan, _nextCorpseSweep;
         static float _corpseScanUntil;
         static int _weightLogs;
 
         public static int Count => Instances.Count;
+        internal static readonly List<GameObject> Pending = new List<GameObject>();
+        static readonly List<GameObject> PendingNow = new List<GameObject>();
+        internal static int Hooked, ScanFound;
+
+        /// <summary>ModelInstance.RefreshID / OnRetrieveInstance postfix: a pooled model was handed to an entity.</summary>
+        public static void ModelReady(KingArt.Dow.Pool.ModelInstance __instance)
+        {
+            try
+            {
+                if (__instance == null) return;
+                var t = __instance.transform;
+                if (t == null) return;
+                Hooked++;
+                if (Pending.Count < 4000) Pending.Add(t.gameObject);
+            }
+            catch
+            {
+            }
+        }
         public static int GhostCount => Ghosts.Count;
 
         static int SlotOf(int entity)
@@ -165,19 +186,51 @@ namespace DoW4Tyranids
             {
             }
 
+            long t0 = Stopwatch.GetTimestamp();
+            // new models arrive through the ModelInstance hooks; a full scene scan is expensive (~70 ms) so it is rare
+            if (Pending.Count > 0)
+            {
+                PendingNow.Clear();
+                PendingNow.AddRange(Pending);
+                Pending.Clear();
+                foreach (var go in PendingNow)
+                {
+                    try
+                    {
+                        if (go == null || !go.activeInHierarchy || Instances.ContainsKey(go.Pointer)) continue;
+                        var info = go.GetComponent<EntityInfoComponent>();
+                        if (info == null) continue;
+                        if (info.EntityId < 0)
+                        {
+                            Pending.Add(go); // not linked yet: retry next frame
+                            continue;
+                        }
+
+                        Try(go, info, null);
+                    }
+                    catch
+                    {
+                    }
+                }
+            }
+
             if (_now >= _nextScan)
             {
-                _nextScan = _now + 0.5f;
+                _nextScan = _now + (Hooked > 0 ? 6f : 0.5f);
                 Scan();
             }
 
+            long t1 = Stopwatch.GetTimestamp();
             Drop.Clear();
             foreach (var kv in Instances)
             {
                 var inst = kv.Value;
                 try
                 {
-                    if (!Valid(inst))
+                    long v0 = Stopwatch.GetTimestamp();
+                    bool ok = Valid(inst);
+                    Prof[4] += Stopwatch.GetTimestamp() - v0;
+                    if (!ok)
                     {
                         Drop.Add(kv.Key);
                         continue;
@@ -193,23 +246,43 @@ namespace DoW4Tyranids
             }
 
             foreach (var k in Drop) Release(k, true);
+            long t2 = Stopwatch.GetTimestamp();
             TickGhosts(dt);
+            long t3 = Stopwatch.GetTimestamp();
             HideCorpses();
+            long t4 = Stopwatch.GetTimestamp();
             Photo();
+            Prof[0] += t1 - t0;
+            Prof[1] += t2 - t1;
+            Prof[2] += t3 - t2;
+            Prof[3] += t4 - t3;
+        }
+
+        internal static readonly long[] Prof = new long[8];
+
+        internal static string ProfReport(int frames)
+        {
+            if (frames <= 0) return "";
+            double f = 1000.0 / Stopwatch.Frequency / frames;
+            var r = $"scan {Prof[0] * f:0.00} update {Prof[1] * f:0.00} [valid {Prof[4] * f:0.00} decide {Prof[5] * f:0.00} sample {Prof[6] * f:0.00} apply {Prof[7] * f:0.00}] ghosts {Prof[2] * f:0.00} corpses {Prof[3] * f:0.00}";
+            Array.Clear(Prof, 0, Prof.Length);
+            return r;
         }
 
         static void Scan()
         {
             try
             {
-                var all = UnityEngine.Object.FindObjectsOfType<VisualPuppetController>(false);
+                var all = UnityEngine.Object.FindObjectsByType<VisualPuppetController>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
                 foreach (var vpc in all)
                 {
                     var go = vpc.gameObject;
                     if (Instances.ContainsKey(go.Pointer)) continue;
+                    int before = Instances.Count;
                     var info = go.GetComponent<EntityInfoComponent>();
                     if (info == null) continue;
                     Try(go, info, vpc);
+                    if (Instances.Count > before) ScanFound++;
                 }
             }
             catch (Exception e)
@@ -423,20 +496,23 @@ namespace DoW4Tyranids
             }
 
             if (_now < _nextCorpseScan) return;
-            _nextCorpseScan = _now + 0.2f;
+            _nextCorpseScan = _now + 0.25f;
             try
             {
-                // corpses carry an EntityInfoComponent with the dead member's entity id
-                var infos = UnityEngine.Object.FindObjectsOfType<EntityInfoComponent>(false);
-                foreach (var e in infos)
+                // ragdoll corpses have colliders: look around each fresh death only
+                foreach (var d in RecentDeaths)
                 {
-                    if (!DeadEntities.ContainsKey(e.EntityId)) continue;
-                    var go = e.gameObject;
-                    if (Instances.ContainsKey(go.Pointer)) continue;
-                    foreach (var rr in go.GetComponentsInChildren<Renderer>(true)) rr.forceRenderingOff = true;
+                    var hits = Physics.OverlapSphere(d, 2.5f, -1, QueryTriggerInteraction.Collide);
+                    foreach (var c in hits)
+                    {
+                        var root = c.transform.root;
+                        if (root.name.IndexOf("corpse", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        foreach (var rr in root.GetComponentsInChildren<Renderer>(true)) rr.forceRenderingOff = true;
+                    }
                 }
 
-                // ragdoll pieces may not: hide skinned corpses next to a fresh death
+                if (_now < _nextCorpseSweep) return;
+                _nextCorpseSweep = _now + 1f;
                 var all = UnityEngine.Object.FindObjectsOfType<SkinnedMeshRenderer>(false);
                 foreach (var r in all)
                 {
@@ -564,7 +640,9 @@ namespace DoW4Tyranids
                 inst.Shown = vis;
             }
 
+            long d0 = Stopwatch.GetTimestamp();
             var a = Decide(inst, dt);
+            Prof[5] += Stopwatch.GetTimestamp() - d0;
             if (!vis) return;
             if (_now >= inst.NextScan)
             {
@@ -628,8 +706,12 @@ namespace DoW4Tyranids
             if (every > 1 && (inst.Skip % every) != 0) return;
             float step = inst.Acc;
             inst.Acc = 0f;
+            long s0 = Stopwatch.GetTimestamp();
             Sample(inst, clip, a == Anim.Die ? Math.Min(inst.T, clip.Length) : inst.T);
+            long s1 = Stopwatch.GetTimestamp();
             Apply(inst, step);
+            Prof[6] += s1 - s0;
+            Prof[7] += Stopwatch.GetTimestamp() - s1;
         }
 
         static int Cycle(Instance inst)

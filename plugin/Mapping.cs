@@ -29,6 +29,7 @@ namespace DoW4Tyranids
         static readonly Dictionary<string, string> Exact = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         static readonly List<(string prefix, string model)> Prefixes = new List<(string, string)>();
         public static string Dir;
+        static readonly List<(string word, string model)> CardWords = new List<(string, string)>();
 
         public static void Load(string dir)
         {
@@ -60,6 +61,11 @@ namespace DoW4Tyranids
             }
 
             Prefixes.Sort((a, b) => b.prefix.Length.CompareTo(a.prefix.Length));
+            if (root.TryGetProperty("cards", out var cards))
+            {
+                foreach (var c in cards.EnumerateObject()) CardWords.Add((c.Name.ToLowerInvariant(), c.Value.GetString()));
+                CardWords.Sort((a, b) => b.word.Length.CompareTo(a.word.Length));
+            }
         }
 
         static string[] Arr(JsonElement v, string key)
@@ -73,6 +79,11 @@ namespace DoW4Tyranids
         /// <summary>Model whose donor name appears in a (lower-case) text such as an image key; longest match wins.</summary>
         public static string ModelForText(string lower)
         {
+            foreach (var (w, m) in CardWords)
+            {
+                if (lower.Contains(w)) return m;
+            }
+
             foreach (var (p, m) in Prefixes)
             {
                 var core = p.StartsWith("ork_", StringComparison.Ordinal) ? p.Substring(4) : p;

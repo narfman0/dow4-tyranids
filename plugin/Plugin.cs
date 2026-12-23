@@ -68,7 +68,8 @@ namespace DoW4Tyranids
             var upd = Type.GetType("KingArt.GameCore.Internal.ApplicationUpdater.ApplicationUpdateBehaviour, KingArt.GameCore.Internal", false);
             if (upd != null) Hook(h, upd, "Update", postfix: nameof(Hooks.Update));
             else Note("no ApplicationUpdateBehaviour: no tick");
-            Hook(h, typeof(Assets.Code.Gameplay.Puppet.VisualPuppetController), "Play", postfix: nameof(Hooks.Played));
+            Hook(h, typeof(KingArt.Dow.Pool.ModelInstance), "OnRetrieveInstance", postfix: nameof(Overlay.ModelReady), cls: typeof(Overlay));
+            HookRefreshId(h);
             Hook(h, typeof(KingArt.Localization.Internal.Text.LocalizationTextManager), "LocalizeString", postfix: nameof(Names.Localize));
             Names.Load(Dir);
             Cards.Init();
@@ -91,6 +92,21 @@ namespace DoW4Tyranids
             catch (Exception e)
             {
                 Note("could not hook " + t.Name + "." + method + ": " + e.Message);
+            }
+        }
+
+        static void HookRefreshId(Harmony h)
+        {
+            try
+            {
+                var m = AccessTools.Method(typeof(KingArt.Dow.Pool.ModelInstance), "RefreshID",
+                    new[] { typeof(int), typeof(KingArt.BattleLib.Factions.FactionSchemeID), typeof(string) });
+                h.Patch(m, postfix: new HarmonyMethod(typeof(Overlay), nameof(Overlay.ModelReady)));
+                Note("hooked ModelInstance.RefreshID");
+            }
+            catch (Exception e)
+            {
+                Note("could not hook ModelInstance.RefreshID: " + e.Message);
             }
         }
 
@@ -139,7 +155,7 @@ namespace DoW4Tyranids
                 if (UnityEngine.Time.realtimeSinceStartup > _nextStatus)
                 {
                     _nextStatus = UnityEngine.Time.realtimeSinceStartup + 20f;
-                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame, local slot {Lobby.LocalSlot} renaming {Plugin.RenameActive}, names {Names.Replaced}, cards {Cards.Replaced}");
+                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame ({Overlay.ProfReport(_ticks - _lastTicks)}), model hooks {Overlay.Hooked}, scan finds {Overlay.ScanFound}, local slot {Lobby.LocalSlot} renaming {Plugin.RenameActive}, names {Names.Replaced}, cards {Cards.Replaced}");
                     _ms = 0;
                     _lastTicks = _ticks;
                 }
