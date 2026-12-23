@@ -343,7 +343,7 @@
    ]
   },
   "bld_elitehive": {
-   "height": 9.97,
+   "height": 12,
    "footprint": [
     8.14,
     8.91
@@ -506,12 +506,12 @@
   "bdg_tyr_production2*": "bld_stealerhive",
   "bdg_tyr_production3*": "bld_heavyhive",
   "bdg_tyr_workshop*": "bld_warriorhive",
-  "bdg_tyr_squighut*": "bld_reclamationpool",
+  "bdg_tyr_squighut*": "bld_elitehive",
   "bdg_tyr_gorkanaut*": "bld_tyranid_base",
   "bdg_tyr_banner*": "bld_capillary_vein",
   "bdg_tyr_listeningpost*": "bld_capillarytower",
   "bdg_tyr_powernode*": "bld_magmavent",
-  "bdg_tyr_powergenerator*": "bld_magmavent",
+  "bdg_tyr_powergenerator*": "bld_reclamationpool",
   "bdg_tyr_mekgun*": "bld_improved_nest",
   "tls_bdg_tyr_mekgun*": "bld_improved_nest",
   "bdg_tyr_cover*": "bld_hive_nest",
