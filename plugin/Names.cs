@@ -56,7 +56,7 @@ namespace DoW4Tyranids
                     return;
                 }
 
-                if (Table.Count > 0 && (key.StartsWith("unit_tyr_", StringComparison.Ordinal) || Plugin.RenameActive) && Table.TryGetValue(key, out var v))
+                if (Table.Count > 0 && (key.IndexOf("_tyr_", StringComparison.Ordinal) >= 0 || Plugin.RenameActive) && Table.TryGetValue(key, out var v))
                 {
                     __result = v;
                     Replaced++;

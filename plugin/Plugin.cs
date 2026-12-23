@@ -41,6 +41,7 @@ namespace DoW4Tyranids
             {
                 if (int.TryParse(s, out var n)) Lobby.ForceInLobby.Add(n);
             }
+            DataDump.On = Config.Bind("Test", "DumpOrk", false, "Test: write Ork data with the ids inside to debug/orkdump.txt.").Value;
             CensusOn = Config.Bind("Test", "Census", true, "Log every puppet type seen (debug/tyranids.log).").Value;
             PhotoEvery = Config.Bind("Test", "PhotoEvery", 0f, "Seconds between close-up pictures of Tyranid units (debug/photo_*.png); 0 = off.").Value;
             PhotoFirst = Config.Bind("Test", "PhotoFirst", 40f, "Seconds into a battle before the first picture.").Value;
@@ -85,7 +86,8 @@ namespace DoW4Tyranids
             Names.Load(Dir);
             Units.Load(Dir);
             Units.Install(h);
-            Faction7.Install(h);
+            Hive.Install(h);
+            if (!Config.Bind("Test", "NoLobbyFaction", false, "Test: no Tyranids entry in the lobby faction list.").Value) Faction7.Install(h);
             Cards.Init();
             Hook(h, typeof(KingArt.Ui.Public.MVVM.ImageBinding), "OnPropertyChanged", prefix: nameof(Cards.OnPropertyChanged), cls: typeof(Cards));
             Hook(h, typeof(KingArt.Ui.Public.MVVM.ImageBinding), "TryLoadSynchronously", prefix: nameof(Cards.TryLoad), cls: typeof(Cards));
@@ -176,7 +178,7 @@ namespace DoW4Tyranids
                 if (UnityEngine.Time.realtimeSinceStartup > _nextStatus)
                 {
                     _nextStatus = UnityEngine.Time.realtimeSinceStartup + 20f;
-                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame ({Overlay.ProfReport(_ticks - _lastTicks)}), faction7 listed {Faction7.Listed} asked {Faction7.Asked}, units swapped {Units.Swapped} kept {Units.Kept} ai {Units.AiMapped}/{Units.BbMapped} tags {Units.TagMapped}, model hooks {Overlay.Hooked}, links {Overlay.LinkedCount}, scan finds {Overlay.ScanFound}, local slot {Lobby.LocalSlot} renaming {Plugin.RenameActive}, names {Names.Replaced}, cards {Cards.Replaced}/{Cards.SyncLoads}/{Cards.AsyncLoads}");
+                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame ({Overlay.ProfReport(_ticks - _lastTicks)}), faction7 listed {Faction7.Listed} asked {Faction7.Asked}, hive {Hive.Units_}u/{Hive.Structures}s spawns {Hive.SpawnsTranslated} args {Hive.ArgsTranslated}, ai {Units.AiMapped}/{Units.BbMapped} tags {Units.TagMapped}, model hooks {Overlay.Hooked}, links {Overlay.LinkedCount}, scan finds {Overlay.ScanFound}, local slot {Lobby.LocalSlot} renaming {Plugin.RenameActive}, names {Names.Replaced}, cards {Cards.Replaced}/{Cards.SyncLoads}/{Cards.AsyncLoads}");
                     _ms = 0;
                     _lastTicks = _ticks;
                 }

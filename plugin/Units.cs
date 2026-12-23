@@ -71,11 +71,6 @@ namespace DoW4Tyranids
 
         public static void Install(Harmony h)
         {
-            if (Specs.Count == 0) return;
-            Patch(h, AccessTools.Method(typeof(ProductionSystem), "RegisterProducer",
-                new[] { typeof(int), typeof(string), typeof(BattleSlotId), typeof(UnitBuildOptionSimulationData) }), nameof(RegisterProducer));
-            Patch(h, AccessTools.Method(typeof(ProductionSystem), "RemoveProducer",
-                new[] { typeof(int), typeof(string), typeof(BattleSlotId), typeof(UnitBuildOptionSimulationData) }), nameof(RegisterProducer));
             var agent = typeof(KingArt.BattleLib.AI.Skirmish.Purchase.AbstractUnitAgent);
             foreach (var m in AccessTools.GetDeclaredMethods(agent))
             {
@@ -87,7 +82,9 @@ namespace DoW4Tyranids
             // the AI plans in Ork ids: every blackboard question about a unit id is asked in the slot's own ids
             var bb = typeof(KingArt.BattleLib.AI.Skirmish.Blackboard);
             var first = new HashSet<string> { "AllowedToProduceUnit", "FindAnyProductionOption", "FindAnyReserveProductionOption", "FindProductionOptions",
-                "OwnsUnit", "PostConsideredUnitProduction", "PostPlannedUnitProduction" };
+                "OwnsUnit", "PostConsideredUnitProduction", "PostPlannedUnitProduction",
+                "OwnsStructure", "GetDesiredStructureCount", "HasConsideredProductionDependants", "HasPlannedProductionDependants",
+                "TryGetDesiredFortificationCount", "TryGetDesiredStructureCount" };
             var second = new HashSet<string> { "CanStructureProduceUnit", "CanUpgradedBuildingProduceUnit" };
             foreach (var m in AccessTools.GetDeclaredMethods(bb))
             {
@@ -130,7 +127,7 @@ namespace DoW4Tyranids
             }
         }
 
-        static IEnumerable<T> Find<T>(SystemDataList data) where T : Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase
+        internal static IEnumerable<T> Find<T>(SystemDataList data) where T : Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase
         {
             foreach (var item in data._list)
             {
@@ -139,43 +136,14 @@ namespace DoW4Tyranids
             }
         }
 
-        /// <summary>Called from the Game.SetupBattle prefix when the battle has Tyranid slots.</summary>
-        public static void Prepare()
-        {
-            if (_failed || Specs.Count == 0) return;
-            Remove();
-            Swapped = Kept = AiMapped = TagMapped = 0;
-            foreach (var s in Specs)
-            {
-                if (Made.ContainsKey(s.Id)) continue;
-                try
-                {
-                    Made[s.Id] = Define(s);
-                }
-                catch (Exception e)
-                {
-                    Plugin.Note($"unit {s.Id} not made: {e}");
-                }
-            }
+        internal static Spec SpecForDonor(string donor) => Specs.Find(x => x.Donor == donor);
 
-            try
-            {
-                AddOptions();
-            }
-            catch (Exception e)
-            {
-                Plugin.Note("production options failed: " + e);
-            }
-        }
-
-        static UnitData Define(Spec spec)
+        /// <summary>Own numbers for a unit clone (Hive made and renamed it; Hive registers it afterwards).</summary>
+        internal static void Apply(Spec spec, UnitData src, UnitData u)
         {
-            if (!UnitData.TryGetData(spec.Donor, out var src)) throw new Exception("no donor " + spec.Donor);
-            var u = U.Instantiate(src);
             if (u.SimulationData.Pointer == src.SimulationData.Pointer || u.UnitySystemData.Pointer == src.UnitySystemData.Pointer ||
                 (u.Vehicles.Count > 0 && u.Vehicles[0].Pointer == src.Vehicles[0].Pointer) ||
                 (u.Models.Count > 0 && u.Models[0].Pointer == src.Models[0].Pointer)) throw new Exception("shallow unit clone");
-            u.name = u._identifier = spec.Id;
             var short_ = spec.Id.Substring("unit_tyr_".Length);
             int donorHp = SafeHp(src);
             int k = 0, before = 0, after = 0;
@@ -228,25 +196,16 @@ namespace DoW4Tyranids
             }
 
             k += CloneWeapons(u.UnitySystemData, short_, ref k, spec.Damage);
-            u.SpawnlordTags?.Clear();
             var s = u.SimulationData;
             float up = s._requisitionUpkeep;
             if (s._skirmishOverrides != null && s._skirmishOverrides.TryGetFloatOverride("OVERRIDE_KEY_RequisitionUpkeep", out var o)) up = o;
             s._skirmishOverrides?.ClearFloatOverride("OVERRIDE_KEY_RequisitionUpkeep");
             s._requisitionUpkeep = up * spec.Cost;
-            foreach (var ui in Find<UIEntityData>(u.UnitySystemData))
-            {
-                ui.LocaKeyNameOverride = ui.LocaKeyDescriptionOverride = ui.LocaKeyRoleOverride = spec.Id;
-                ui._cachedLocaKeyName = ui._cachedLocaKeyDescription = ui._cachedLocaKeyRole = null;
-                ui.SubFactionOverrides?.Clear();
-                if (!string.IsNullOrEmpty(spec.Card)) ui.CardIdentifier = ui.CardSquareIdentifier = Cards.Prefix + spec.Card;
-            }
-
-            u.Register();
-            int hp = SafeHp(u);
-            Plugin.Note($"unit {spec.Id} from {spec.Donor}: models {before} -> {after}, HP {donorHp} -> {hp}, " +
-                        $"speed {speed0:0.0} -> {speed1:0.0}, weapons cloned {k}, registered {UnitSimulationData.HasEntry(spec.Id)}");
-            return u;
+            if (!string.IsNullOrEmpty(spec.Card))
+                foreach (var ui in Find<UIEntityData>(u.UnitySystemData))
+                    ui.CardIdentifier = ui.CardSquareIdentifier = Cards.Prefix + spec.Card;
+            Plugin.Note($"unit {spec.Id} from {spec.Donor}: models {before} -> {after}, HP {donorHp} -> (after register), " +
+                        $"speed {speed0:0.0} -> {speed1:0.0}, weapons cloned {k}");
         }
 
         static int CloneWeapons(SystemDataList list, string short_, ref int k, float mult)
@@ -302,54 +261,6 @@ namespace DoW4Tyranids
             return r;
         }
 
-        static void AddOptions()
-        {
-            int n = 0;
-            foreach (var kv in StructureData.DataByName)
-            {
-                var sd = kv.Value;
-                var owner = kv.Key;
-                if (sd == null || owner == null || !owner.StartsWith("bdg_ork_", StringComparison.Ordinal)) continue;
-                var opts = new List<UnitBuildOptionData>(Find<UnitBuildOptionData>(sd.UnitySystemData));
-                foreach (var src in opts)
-                {
-                    var unitId = src.UnitIdentifier;
-                    if (unitId == null || !OrkToTyr.TryGetValue(unitId, out var tyrId) || !Made.TryGetValue(tyrId, out var unit)) continue;
-                    var spec = Specs.Find(x => x.Id == tyrId);
-                    var b = src.MemberwiseClone().Cast<UnitBuildOptionData>();
-                    var sim = src.SimulationData.MemberwiseClone().Cast<UnitBuildOptionSimulationData>();
-                    b.SimulationData = sim;
-                    b.Id = StableGuid(owner + "|" + tyrId);
-                    b.Unit = unit;
-                    sim.UnitIdentifier = tyrId;
-                    var oc = new SkirmishOverrideCollection();
-                    var so = src.SimulationData._skirmishOverrides;
-                    float time = src.SimulationData._buildTime;
-                    var cost = src.SimulationData._buildCost;
-                    if (so != null)
-                    {
-                        if (so.TryGetFloatOverride("OVERRIDE_KEY_Duration", out var t)) time = t;
-                        if (so.TryGetResourceCostsOverride("OVERRIDE_KEY_ResourceCost", out var rc) && rc != null) cost = rc;
-                    }
-
-                    sim._skirmishOverrides = oc;
-                    sim._buildTime = time * spec.Time;
-                    sim._buildCost = ScaleCost(cost, spec.Cost);
-                    sim._cachedCombinedBuildCost = null;
-                    int before = UnitBuildOptionSimulationData.AllEntries(owner).Count;
-                    sd.UnitySystemData._list.Add(b.Cast<IAbstractSystemData>());
-                    b.Register(sd.SimulationData.SystemData, owner);
-                    sim.SpawnsBuildingInsteadOfUnit = false;
-                    if (UnitBuildOptionSimulationData.AllEntries(owner).Count == before) sim.Register(owner);
-                    Added.Add((sd, b, owner));
-                    n++;
-                    Plugin.Note($"option {owner}: {tyrId} (time {sim._buildTime:0}, cost {CostText(sim._buildCost)}; donor {time:0}, {CostText(cost)})");
-                }
-            }
-
-            Plugin.Note($"production options added: {n}");
-        }
-
         static string CostText(ResourceCost[] c)
         {
             if (c == null) return "-";
@@ -364,67 +275,13 @@ namespace DoW4Tyranids
             return new Guid(md5.ComputeHash(System.Text.Encoding.UTF8.GetBytes("dow4-tyranids|" + s))).ToString();
         }
 
-        /// <summary>Game.UnloadBattle / next SetupBattle: take the extra options out again (unit clones stay registered).</summary>
-        public static void Remove()
-        {
-            foreach (var (sd, b, owner) in Added)
-            {
-                try
-                {
-                    sd.UnitySystemData._list.Remove(b.Cast<IAbstractSystemData>());
-                    sd.SimulationData.SystemData.Remove(b.SimulationData);
-                    UnitBuildOptionSimulationData.DataByOwner.Remove(owner, b.SimulationData);
-                    UnitBuildOptionData.DataByIdentifier.Remove(owner, b);
-                }
-                catch (Exception e)
-                {
-                    Plugin.Note("option removal: " + e.Message);
-                }
-            }
-
-            if (Added.Count > 0) Plugin.Note($"production options removed: {Added.Count}");
-            Added.Clear();
-        }
-
-        /// <summary>RegisterProducer/RemoveProducer prefix: Tyranid slots get the clone, everyone else the original.</summary>
-        public static bool RegisterProducer(BattleSlotId __2, UnitBuildOptionSimulationData __3)
-        {
-            try
-            {
-                var id = __3?.UnitIdentifier;
-                if (id == null || Added.Count == 0) return true;
-                bool tyrSlot = Plugin.IsTyranidSlot((int)__2);
-                if (TyrToOrk.ContainsKey(id))
-                {
-                    if (tyrSlot) Swapped++;
-                    return tyrSlot;
-                }
-
-                if (tyrSlot && OrkToTyr.TryGetValue(id, out var t) && Made.ContainsKey(t))
-                {
-                    Kept++;
-                    return false;
-                }
-            }
-            catch
-            {
-            }
-
-            return true;
-        }
-
-        static string Translate(int slot, string id)
-        {
-            if (id == null) return null;
-            if (Plugin.IsTyranidSlot(slot)) return OrkToTyr.TryGetValue(id, out var t) && Made.ContainsKey(t) ? t : id;
-            return TyrToOrk.TryGetValue(id, out var o) ? o : id;
-        }
+        static string Translate(int slot, string id) => Hive.Translate(slot, id);
 
         public static void AgentAlias(KingArt.BattleLib.AI.Skirmish.Purchase.AbstractUnitAgent __instance, ref string __0)
         {
             try
             {
-                if (Added.Count == 0 || __0 == null) return;
+                if (!Hive.Ready || __0 == null) return;
                 var bb = __instance._blackBoard;
                 if (bb == null) return;
                 var n = Translate((int)bb.BattleSlotId, __0);
@@ -445,7 +302,7 @@ namespace DoW4Tyranids
         {
             try
             {
-                if (Added.Count == 0 || __0 == null) return;
+                if (!Hive.Ready || __0 == null) return;
                 var n = Translate((int)__instance.BattleSlotId, __0);
                 if (!ReferenceEquals(n, __0)) BbMapped++;
                 __0 = n;
@@ -459,7 +316,7 @@ namespace DoW4Tyranids
         {
             try
             {
-                if (Added.Count == 0 || __1 == null) return;
+                if (!Hive.Ready || __1 == null) return;
                 __1 = Translate((int)__instance.BattleSlotId, __1);
             }
             catch
@@ -472,7 +329,7 @@ namespace DoW4Tyranids
         {
             try
             {
-                if (__result == null || Made.Count == 0) return;
+                if (__result == null || !Hive.Ready) return;
                 for (int i = 0; i < __result.Count; i++)
                 {
                     var n = Translate((int)__2, __result[i]);

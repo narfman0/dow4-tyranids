@@ -19,13 +19,63 @@ namespace DoW4Tyranids
         public static void Install(Harmony h)
         {
             Post(h, AccessTools.Method(typeof(BattleSlotConfig), "GetAvailableFactionsAsList"), nameof(AvailableFactions));
+            _h = h;
+            // the faction helpers are hot and called off the main thread during battle start (patched there they crash
+            // the game): patch them only while the lobby is open
+            var arm = AccessTools.Method(typeof(Assets.Code.UI.com.kingart.dow.ui.Party.PlayerSlotViewModel), "AssignGameSetupSlot");
+            if (arm != null) h.Patch(arm, prefix: new HarmonyMethod(typeof(Faction7), nameof(Arm)));
+            Plugin.Note("faction 7: helpers patched while the lobby is open");
+        }
+
+        static Harmony _h;
+        static readonly List<System.Reflection.MethodBase> Armed = new List<System.Reflection.MethodBase>();
+
+        public static void Arm()
+        {
+            if (Armed.Count > 0 || _h == null) return;
             var fx = typeof(KingArt.BattleLib.Config.FactionExtensions);
-            Pre(h, AccessTools.Method(fx, "AsFlag"), nameof(AsFlag));
-            Pre(h, AccessTools.Method(fx, "FactionNameLocaKey"), nameof(NameLocaKey));
-            Pre(h, AccessTools.Method(fx, "Icon"), nameof(Icon));
+            void P(string n, string prefix)
+            {
+                var m = AccessTools.Method(fx, n);
+                if (m == null) return;
+                try
+                {
+                    _h.Patch(m, prefix: new HarmonyMethod(typeof(Faction7), prefix));
+                    Armed.Add(m);
+                }
+                catch (Exception e)
+                {
+                    Plugin.Note($"could not hook {n}: {e.Message}");
+                }
+            }
+
+            P("AsFlag", nameof(AsFlag));
+            P("FactionNameLocaKey", nameof(NameLocaKey));
+            P("Icon", nameof(Icon));
             foreach (var n in new[] { "GetFactionDefaultColor", "GetFactionDefaultSubfaction", "GetFactionDefaultUnitCardSubfaction", "GetShortcutName",
                          "HasResourceType", "IngameHUDAtlasIconPrefix", "ShowBuildButton" })
-                Pre(h, AccessTools.Method(fx, n), nameof(AsOrk));
+                P(n, nameof(AsOrk));
+            Plugin.Note($"faction 7: lobby helpers armed ({Armed.Count})");
+        }
+
+        /// <summary>Game.SetupBattle: the battle never sees faction 7.</summary>
+        public static void Disarm()
+        {
+            if (Armed.Count == 0 || _h == null) return;
+            foreach (var m in Armed)
+            {
+                try
+                {
+                    _h.Unpatch(m, HarmonyPatchType.Prefix, _h.Id);
+                }
+                catch (Exception e)
+                {
+                    Plugin.Note($"could not unhook {m.Name}: {e.Message}");
+                }
+            }
+
+            Plugin.Note($"faction 7: lobby helpers disarmed ({Armed.Count})");
+            Armed.Clear();
         }
 
         static void Pre(Harmony h, System.Reflection.MethodBase m, string prefix)

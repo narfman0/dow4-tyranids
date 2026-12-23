@@ -1,15 +1,139 @@
 {
  "_comment": "Tyranid units = clones of Ork units with their own identifiers and numbers (multipliers on the donor). Tyranid slots build these instead of the donor; Ork slots never see them. squad/hp/speed/damage/cost/time are multipliers (squad rounds, min 1).",
  "units": [
-  {"id": "unit_tyr_termagant", "donor": "unit_ork_shootaboy_shoota_default", "card": "termagant", "squad": 1.5, "hp": 0.6, "speed": 1.15, "damage": 0.7, "cost": 0.9, "time": 0.85},
-  {"id": "unit_tyr_hormagaunt", "donor": "unit_ork_choppaboy_choppa_default", "card": "hormagaunt", "squad": 1.5, "hp": 0.6, "speed": 1.3, "damage": 0.7, "cost": 0.9, "time": 0.85},
-  {"id": "unit_tyr_rippers", "donor": "unit_ork_gretchin_blasta_default", "card": "ripper_swarm", "squad": 1.0, "hp": 1.2, "speed": 0.9, "damage": 0.8, "cost": 1.0, "time": 1.0},
-  {"id": "unit_tyr_genestealer", "donor": "unit_ork_beastboy_choppa_default", "card": "genestealer", "squad": 1.0, "hp": 0.9, "speed": 1.35, "damage": 1.25, "cost": 1.0, "time": 1.0},
-  {"id": "unit_tyr_warrior", "donor": "unit_ork_flashgitz_snazzgun_default", "card": "tyranid_warrior", "squad": 1.0, "hp": 1.25, "speed": 1.0, "damage": 1.0, "cost": 1.0, "time": 1.0},
-  {"id": "unit_tyr_gargoyle", "donor": "unit_ork_stormboy_choppa_default", "card": "gargoyle_tm05", "squad": 1.5, "hp": 0.6, "speed": 1.2, "damage": 0.75, "cost": 0.9, "time": 0.9},
-  {"id": "unit_tyr_ravener", "donor": "unit_ork_squighogboy_standard_default", "card": "ravener", "squad": 1.0, "hp": 1.0, "speed": 1.1, "damage": 1.1, "cost": 1.0, "time": 1.0},
-  {"id": "unit_tyr_carnifex", "donor": "unit_ork_deffdread_bigshoota_default", "card": "carnifex", "squad": 1.0, "hp": 1.3, "speed": 0.95, "damage": 1.15, "cost": 1.05, "time": 1.0},
-  {"id": "unit_tyr_biovore", "donor": "unit_ork_gunwagon_kannon_default", "card": "biovore", "squad": 1.0, "hp": 0.8, "speed": 0.8, "damage": 1.2, "cost": 1.0, "time": 1.0},
-  {"id": "unit_tyr_trygon", "donor": "unit_ork_gorkanaut_megashoota_default", "card": "trygon", "squad": 1.0, "hp": 1.1, "speed": 1.15, "damage": 1.0, "cost": 1.0, "time": 1.0}
+  {
+   "id": "unit_tyr_termagant",
+   "donor": "unit_ork_shootaboy_shoota_default",
+   "card": "termagant",
+   "squad": 1.5,
+   "hp": 0.6,
+   "speed": 1.15,
+   "damage": 0.7,
+   "cost": 0.9,
+   "time": 0.85
+  },
+  {
+   "id": "unit_tyr_hormagaunt",
+   "donor": "unit_ork_choppaboy_choppa_default",
+   "card": "hormagaunt",
+   "squad": 1.5,
+   "hp": 0.6,
+   "speed": 1.3,
+   "damage": 0.7,
+   "cost": 0.9,
+   "time": 0.85
+  },
+  {
+   "id": "unit_tyr_rippers",
+   "donor": "unit_ork_gretchin_blasta_default",
+   "card": "ripper_swarm",
+   "squad": 1.0,
+   "hp": 1.2,
+   "speed": 0.9,
+   "damage": 0.8,
+   "cost": 1.0,
+   "time": 1.0
+  },
+  {
+   "id": "unit_tyr_genestealer",
+   "donor": "unit_ork_beastboy_choppa_default",
+   "card": "genestealer",
+   "squad": 1.0,
+   "hp": 0.9,
+   "speed": 1.35,
+   "damage": 1.25,
+   "cost": 1.0,
+   "time": 1.0
+  },
+  {
+   "id": "unit_tyr_warrior",
+   "donor": "unit_ork_flashgitz_snazzgun_default",
+   "card": "tyranid_warrior",
+   "squad": 1.0,
+   "hp": 1.25,
+   "speed": 1.0,
+   "damage": 1.0,
+   "cost": 1.0,
+   "time": 1.0
+  },
+  {
+   "id": "unit_tyr_gargoyle",
+   "donor": "unit_ork_stormboy_choppa_default",
+   "card": "gargoyle_tm05",
+   "squad": 1.5,
+   "hp": 0.6,
+   "speed": 1.2,
+   "damage": 0.75,
+   "cost": 0.9,
+   "time": 0.9
+  },
+  {
+   "id": "unit_tyr_ravener",
+   "donor": "unit_ork_squighogboy_standard_default",
+   "card": "ravener",
+   "squad": 1.0,
+   "hp": 1.0,
+   "speed": 1.1,
+   "damage": 1.1,
+   "cost": 1.0,
+   "time": 1.0
+  },
+  {
+   "id": "unit_tyr_carnifex",
+   "donor": "unit_ork_deffdread_bigshoota_default",
+   "card": "carnifex",
+   "squad": 1.0,
+   "hp": 1.3,
+   "speed": 0.95,
+   "damage": 1.15,
+   "cost": 1.05,
+   "time": 1.0
+  },
+  {
+   "id": "unit_tyr_biovore",
+   "donor": "unit_ork_gunwagon_kannon_default",
+   "card": "biovore",
+   "squad": 1.0,
+   "hp": 0.8,
+   "speed": 0.8,
+   "damage": 1.2,
+   "cost": 1.0,
+   "time": 1.0
+  },
+  {
+   "id": "unit_tyr_trygon",
+   "donor": "unit_ork_gorkanaut_megashoota_default",
+   "card": "trygon",
+   "squad": 1.0,
+   "hp": 1.1,
+   "speed": 1.15,
+   "damage": 1.0,
+   "cost": 1.0,
+   "time": 1.0
+  },
+  {
+   "id": "unit_tyr_hivetyrant",
+   "donor": "unit_ork_warbossuniq_default",
+   "card": "hive_tyrant",
+   "hero": true
+  },
+  {
+   "id": "unit_tyr_broodlord",
+   "donor": "unit_ork_bbossuniq_default",
+   "card": "broodlord",
+   "hero": true
+  },
+  {
+   "id": "unit_tyr_swarmlord",
+   "donor": "unit_ork_bbosssquiguniq_default",
+   "card": "hive_tyrant",
+   "hero": true
+  },
+  {
+   "id": "unit_tyr_neurothrope",
+   "donor": "unit_ork_wurrboyuniq_default",
+   "card": "zoanthrope",
+   "hero": true
+  }
  ]
 }

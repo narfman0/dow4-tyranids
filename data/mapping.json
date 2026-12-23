@@ -312,7 +312,7 @@
    ]
   },
   "bld_hq": {
-   "height": 12.42,
+   "height": 26,
    "footprint": [
     10.0,
     7.07
@@ -323,7 +323,7 @@
    "_note": "tier-1 look (vis_vis_1); tiers 2/3 (vis_vis_2/3) only in bld_hq_allparts.glb"
   },
   "bld_troophive": {
-   "height": 4.96,
+   "height": 12,
    "footprint": [
     6.86,
     7.41
@@ -333,7 +333,7 @@
    ]
   },
   "bld_capillarytower": {
-   "height": 21.65,
+   "height": 18,
    "footprint": [
     9.9,
     12.76
@@ -353,7 +353,7 @@
    ]
   },
   "bld_heavyhive": {
-   "height": 8.46,
+   "height": 18,
    "footprint": [
     8.1,
     10.1
@@ -363,7 +363,7 @@
    ]
   },
   "bld_magmavent": {
-   "height": 13.48,
+   "height": 12,
    "footprint": [
     6.2,
     5.91
@@ -373,7 +373,7 @@
    ]
   },
   "bld_reclamationpool": {
-   "height": 5.44,
+   "height": 10,
    "footprint": [
     8.93,
     8.08
@@ -383,7 +383,7 @@
    ]
   },
   "bld_relichive": {
-   "height": 8.26,
+   "height": 10,
    "footprint": [
     10.74,
     9.37
@@ -393,7 +393,7 @@
    ]
   },
   "bld_sporechimney": {
-   "height": 7.4,
+   "height": 10,
    "footprint": [
     7.99,
     8.38
@@ -403,7 +403,7 @@
    ]
   },
   "bld_stealerhive": {
-   "height": 4.42,
+   "height": 11,
    "footprint": [
     8.16,
     7.13
@@ -411,7 +411,7 @@
    "idle": []
   },
   "bld_warriorhive": {
-   "height": 5.33,
+   "height": 12,
    "footprint": [
     7.81,
     7.68
@@ -430,7 +430,7 @@
    "_note": "drop_building.whm is an invisible 0.1 m marker (motion 'invisible!') 45 m above the origin, not a visible building; do not map a structure to it"
   },
   "bld_tyranid_base": {
-   "height": 12.77,
+   "height": 22,
    "footprint": [
     14.7,
     14.7
@@ -440,7 +440,7 @@
    ]
   },
   "bld_capillary_vein": {
-   "height": 14.42,
+   "height": 13,
    "footprint": [
     7.8,
     6.58
@@ -450,7 +450,7 @@
    ]
   },
   "bld_hive_nest": {
-   "height": 3.36,
+   "height": 4,
    "footprint": [
     7.57,
     7.75
@@ -470,7 +470,7 @@
    ]
   },
   "bld_improved_nest": {
-   "height": 6.71,
+   "height": 9,
    "footprint": [
     15.13,
     15.49
@@ -500,7 +500,23 @@
   "ork_deffkopta*": "gargoyle_tm05",
   "ork_deffdread*": "carnifex",
   "ork_gorkanaut*": "trygon",
-  "ork_gunwagon*": "biovore"
+  "ork_gunwagon*": "biovore",
+  "bdg_tyr_hq*": "bld_hq",
+  "bdg_tyr_production1*": "bld_troophive",
+  "bdg_tyr_production2*": "bld_stealerhive",
+  "bdg_tyr_production3*": "bld_heavyhive",
+  "bdg_tyr_workshop*": "bld_warriorhive",
+  "bdg_tyr_squighut*": "bld_reclamationpool",
+  "bdg_tyr_gorkanaut*": "bld_tyranid_base",
+  "bdg_tyr_banner*": "bld_capillary_vein",
+  "bdg_tyr_listeningpost*": "bld_capillarytower",
+  "bdg_tyr_powernode*": "bld_magmavent",
+  "bdg_tyr_powergenerator*": "bld_magmavent",
+  "bdg_tyr_mekgun*": "bld_improved_nest",
+  "tls_bdg_tyr_mekgun*": "bld_improved_nest",
+  "bdg_tyr_cover*": "bld_hive_nest",
+  "bdg_tyr_healingpost*": "bld_sporechimney",
+  "bdg_tyr_gate*": "bld_relichive"
  },
  "cards": {
   "chopaboy": "hormagaunt",

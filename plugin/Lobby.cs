@@ -20,6 +20,7 @@ namespace DoW4Tyranids
             ["unit_tyr_hivetyrant"] = ("unit_ork_warbossuniq_default", "Hive Tyrant (Tyranids)", "Plays the Tyranids. Synapse beast commanding the swarm (Warboss rules)."),
             ["unit_tyr_broodlord"] = ("unit_ork_bbossuniq_default", "Broodlord (Tyranids)", "Plays the Tyranids. Genestealer patriarch (Beastboss rules)."),
             ["unit_tyr_swarmlord"] = ("unit_ork_bbosssquiguniq_default", "Swarmlord (Tyranids)", "Plays the Tyranids. The Hive Mind's general (Beastboss on Squig rules)."),
+            ["unit_tyr_neurothrope"] = ("unit_ork_wurrboyuniq_default", "Neurothrope (Tyranids)", "Plays the Tyranids. Psychic synapse node of the swarm (Weirdboy rules)."),
         };
 
         static readonly HashSet<int> BattleSlots = new HashSet<int>();
@@ -63,6 +64,7 @@ namespace DoW4Tyranids
             {
                 var slots = __4?.Slots;
                 if (slots == null) return;
+                if (!__5) Hive.Prepare();
                 foreach (var s in slots)
                 {
                     if (s == null) continue;
@@ -95,13 +97,21 @@ namespace DoW4Tyranids
                         if (heroes != null && heroes.Count == 0) heroes.Add("unit_ork_warbossuniq_default");
                     }
 
+                    if (!tyr && Plugin.IsConfigSlot(id) && s.ChosenFaction == Faction.Ork) tyr = true;
+                    if (tyr && heroes != null && Hive.Ready)
+                    {
+                        // Tyranid commanders are units of their own
+                        for (int i = 0; i < heroes.Count; i++)
+                            if (heroes[i] != null && Hive.ToTyr.TryGetValue(heroes[i], out var th) && KingArt.Data.UnitData.TryGetData(th, out _))
+                                heroes[i] = th;
+                    }
+
                     if (tyr && s.ChosenFaction != Faction.Ork)
                     {
                         Plugin.Note($"slot {id} plays Tyranids ({s.ChosenFaction} in the lobby): Ork rules underneath");
                         s.ChosenFaction = Faction.Ork;
                     }
 
-                    if (!tyr && Plugin.IsConfigSlot(id) && s.ChosenFaction == Faction.Ork) tyr = true;
                     if (tyr) BattleSlots.Add(id);
                     Plugin.Note($"battle slot {id}: {s.ChosenFaction}, heroes [{(heroes == null ? "" : string.Join(",", ToList(heroes)))}], AI {s.AIType}{(tyr ? ", TYRANIDS" : "")}");
                 }
@@ -111,8 +121,8 @@ namespace DoW4Tyranids
                 Plugin.Note("SetupBattle hook failed: " + e);
             }
 
-            if (BattleSlots.Count > 0) Units.Prepare();
-            else Units.Remove();
+            Faction7.Disarm();
+            DataDump.Run();
         }
 
         static List<string> ToList(Il2CppSystem.Collections.Generic.List<string> l)
@@ -135,7 +145,6 @@ namespace DoW4Tyranids
 
             BattleSlots.Clear();
             CurrentGame = null;
-            Units.Remove();
             Plugin.Note("battle unloaded");
         }
 

@@ -297,7 +297,9 @@ namespace DoW4Tyranids
                     if (Instances.ContainsKey(go.Pointer)) continue;
                     int before = Instances.Count;
                     var id = info.Identifier;
-                    if (id == null || id.StartsWith("bdg_", StringComparison.Ordinal) || info.EntityId < 0) continue;
+                    if (id == null || info.EntityId < 0) continue;
+                    // buildings: only Tyranid ones (Ork buildings of Tyranid slots no longer exist)
+                    if (id.StartsWith("bdg_", StringComparison.Ordinal) && !id.StartsWith("bdg_tyr_", StringComparison.Ordinal)) continue;
                     Try(go, info, null);
                     if (Instances.Count > before) ScanFound++;
                 }
