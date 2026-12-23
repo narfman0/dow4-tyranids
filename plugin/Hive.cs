@@ -24,7 +24,7 @@ namespace DoW4Tyranids
         static readonly Dictionary<IntPtr, U> Twin = new Dictionary<IntPtr, U>();
         static bool _done;
         internal static bool Ready;
-        internal static int Units_, Structures, Constructions, Upgrades, Researches, Rewritten, SpawnsTranslated, ArgsTranslated;
+        internal static int Units_, Structures, Constructions, Upgrades, Researches, Stratagems, Rewritten, SpawnsTranslated, ArgsTranslated;
 
         static string TyrId(string ork)
         {
@@ -83,6 +83,9 @@ namespace DoW4Tyranids
                 foreach (var kv in ResearchData.DataByName)
                     if (kv.Key != null && kv.Key.IndexOf("_ork_", StringComparison.Ordinal) >= 0)
                         Add("research", kv.Key, kv.Value);
+                foreach (var kv in StratagemData.DataByName)
+                    if (kv.Key != null && kv.Key.StartsWith("strat_ork_", StringComparison.Ordinal))
+                        Add("stratagem", kv.Key, kv.Value);
             }
             catch (Exception e)
             {
@@ -170,6 +173,10 @@ namespace DoW4Tyranids
                             r.Register();
                             Researches++;
                             break;
+                        case StratagemData st:
+                            st.Register();
+                            Stratagems++;
+                            break;
                     }
                 }
                 catch (Exception e)
@@ -190,7 +197,7 @@ namespace DoW4Tyranids
             foreach (var it in items)
                 foreach (var suffix in new[] { "_name", "_description", "_role" })
                     Names.Alias(it.Ork + suffix, it.Tyr + suffix);
-            Plugin.Note($"hive: {Units_} units, {Structures} structures, {Constructions} construction options, {Upgrades} upgrades, {Researches} research; " +
+            Plugin.Note($"hive: {Units_} units, {Structures} structures, {Constructions} construction options, {Upgrades} upgrades, {Researches} research, {Stratagems} stratagems; " +
                         $"{Rewritten} ids/references rewritten, {shared} shared sub-objects, {sw.ElapsedMilliseconds} ms");
             foreach (var id in new[] { "bdg_tyr_hq_s1", "unit_tyr_mekboy_standard_default", "con_tyr_production1_s1", "unit_tyr_hivetyrant" })
                 Plugin.Note($"hive check {id}: unit {UnitData.TryGetData(id, out _)}, structure {StructureData.TryGetData(id, out _)}, construction {ConstructionOptionData.TryGetData(id, out _)}");
@@ -205,6 +212,7 @@ namespace DoW4Tyranids
                 case "construction": return ConstructionOptionData.TryGetData(it.Tyr, out _);
                 case "upgrade": return UpgradeData.TryGetData(it.Tyr, out _);
                 case "research": return ResearchData.TryGetData(it.Tyr, out _);
+                case "stratagem": return StratagemData.TryGetData(it.Tyr, out _);
             }
 
             return false;
@@ -225,6 +233,9 @@ namespace DoW4Tyranids
                     break;
                 case ResearchData r:
                     r._identifier = it.Tyr;
+                    break;
+                case StratagemData st:
+                    st._identifier = it.Tyr;
                     break;
             }
         }
@@ -323,7 +334,8 @@ namespace DoW4Tyranids
             foreach (var t in new[]
                      {
                          typeof(KingArt.BattleLib.Construction.ConstructionSystem), typeof(KingArt.BattleLib.Production.ProductionSystem),
-                         typeof(KingArt.BattleLib.Upgrades.UpgradeSystem), typeof(KingArt.BattleLib.Research.ResearchSystem)
+                         typeof(KingArt.BattleLib.Upgrades.UpgradeSystem), typeof(KingArt.BattleLib.Research.ResearchSystem),
+                         typeof(KingArt.BattleLib.Stratagem.StratagemSystem)
                      })
             {
                 foreach (var m in AccessTools.GetDeclaredMethods(t))
@@ -344,10 +356,19 @@ namespace DoW4Tyranids
                 }
             }
 
+            Pre(h, AccessTools.Method(typeof(KingArt.BattleLib.Stratagem.StratagemSystem), "RegisterStratagem"), nameof(RegisterStratagem));
             Plugin.Note($"hive: {_slotPatched} slot lookups translated");
         }
 
-        static int _slotPatched;
+        static int _slotPatched, _stratLogged;
+
+        /// <summary>StratagemSystem.RegisterStratagem prefix (after the slot's whitelist check): Tyranid slots get the twin.</summary>
+        public static void RegisterStratagem(ref string __0, BattleSlotId __1)
+        {
+            var n = Translate((int)__1, __0);
+            if (_stratLogged++ < 12) Plugin.Note($"hive: stratagem {__0} for slot {(int)__1} -> {n} (ready {Ready})");
+            __0 = n;
+        }
 
         static void Pre(Harmony h, System.Reflection.MethodBase m, string prefix, bool quiet = false)
         {

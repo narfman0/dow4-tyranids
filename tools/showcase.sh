@@ -10,5 +10,5 @@ U=unit_tyr_hivetyrant,unit_tyr_broodlord,unit_tyr_swarmlord,unit_tyr_neurothrope
 P='136;-312|108;-336|200;-352|200;-320|104;-304|80;-352|148;-284|76;-320|116;-276|228;-340|200;-288|228;-308|80;-284|240;-368|120;-244'
 N=$1; shift
 SHOT=${SHOT:-0} bash tools/testrun.sh HiveCity_Manufactorum_Custom_OrkTest_6P 75 "out/runs/$N" TyranidSlots=1 "SpawnStructures=$B" "StructPositions=$P" \
-  "SpawnUnits=$U" "SpawnPos=196;-262" SpawnSlot=1 SpawnAt=6 PhotoEvery=1.5 PhotoFirst=10 PhotoMax=40 "$@" > "out/runs/$N.log" 2>&1
+  "SpawnUnits=$U" "SpawnPos=268;-332" SpawnSlot=1 SpawnAt=6 PhotoEvery=1.5 PhotoFirst=10 PhotoMax=40 "$@" > "out/runs/$N.log" 2>&1
 ls "out/runs/$N/tyranids" | grep photo | sed 's/photo_[0-9]*_//' | sort | uniq -c | tr '\n' ' '; echo

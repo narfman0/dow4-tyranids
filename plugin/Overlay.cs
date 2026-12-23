@@ -31,6 +31,7 @@ namespace DoW4Tyranids
         public SkinnedMeshRenderer Smr;
         public IntPtr SmrPtr;
         public readonly List<Renderer> Hidden = new List<Renderer>();
+        public readonly List<UnityEngine.VFX.VisualEffect> HiddenVfx = new List<UnityEngine.VFX.VisualEffect>();
         public float NextScan;
         public Anim State = (Anim)(-1);
         public Clip Clip;
@@ -77,6 +78,7 @@ namespace DoW4Tyranids
         static int _weightLogs;
 
         public static int Count => Instances.Count;
+        internal static IEnumerable<Instance> All => Instances.Values;
         internal static readonly List<GameObject> Pending = new List<GameObject>();
         static readonly List<GameObject> PendingNow = new List<GameObject>();
         internal static int Hooked, ScanFound;
@@ -423,6 +425,14 @@ namespace DoW4Tyranids
                     inst.Hidden.Add(r);
                 }
             }
+
+            // VFX Graph effects of the donor (Ork exhaust, tyre skid marks: their decal output ignores forceRenderingOff and drew white quads)
+            foreach (var ve in inst.Root.GetComponentsInChildren<UnityEngine.VFX.VisualEffect>(true))
+            {
+                if (ve == null || !ve.enabled) continue;
+                ve.enabled = false;
+                inst.HiddenVfx.Add(ve);
+            }
         }
 
         static void RestoreDonor(Instance inst)
@@ -439,6 +449,18 @@ namespace DoW4Tyranids
             }
 
             inst.Hidden.Clear();
+            foreach (var ve in inst.HiddenVfx)
+            {
+                try
+                {
+                    if (ve != null) ve.enabled = true;
+                }
+                catch
+                {
+                }
+            }
+
+            inst.HiddenVfx.Clear();
         }
 
         /// <summary>Stops drawing over a donor. If its entity died, the model stays behind as a dying ghost.</summary>

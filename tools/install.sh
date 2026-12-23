@@ -17,6 +17,7 @@ $SSH "rm -rf ~/$P; mkdir -p ~/$P/models ~/$P/cards ~/$P/debug"
 scp -q "$ROOT/build/DoW4Tyranids/DoW4Tyranids.dll" "$ROOT/data/mapping.json" "$ROOT/data/names.json" "$ROOT/data/units.json" "$HOST:$P/"
 rsync -a "$ROOT/out/tyrm/" "$HOST:$P/models/"
 rsync -a "$ROOT/out/cards/" "$HOST:$P/cards/"
+rsync -a "$ROOT/out/hud/tyr/" "$HOST:$P/hud/"
 printf '[General]\nEnabled = true\n[Test]\nTyranidSlots = \nLobbyTyranidSlots = \nCensus = false\nPhotoEvery = 0\n' > /tmp/tyr.cfg
 scp -q /tmp/tyr.cfg "$HOST:$G/config/local.dow4.tyranids.cfg"; rm -f /tmp/tyr.cfg
 echo "installed on $HOST: $($SSH "du -sh ~/$P | cut -f1")"

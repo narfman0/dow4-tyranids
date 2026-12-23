@@ -29,6 +29,10 @@ namespace DoW4Tyranids
             public Action<string, string> Seen;
             /// <summary>Called before every field read (crash hunting).</summary>
             public Action<string> Trace;
+            /// <summary>Called for numbers, enums, bools and asset references (path, value) - full dumps.</summary>
+            public Action<string, object> Value;
+            /// <summary>Walk into referenced ScriptableObjects too (full dumps).</summary>
+            public bool IntoAssets;
             public int Changed;
             public int MaxDepth = 14;
             internal readonly HashSet<IntPtr> Visited = new HashSet<IntPtr>();
@@ -127,7 +131,7 @@ namespace DoW4Tyranids
             if (!v.Visited.Add(o.Pointer)) return;
             o = Runtime(o);
             var t = o.GetType();
-            if (!isRoot && UObj.IsAssignableFrom(t)) return;
+            if (!isRoot && UObj.IsAssignableFrom(t) && !(v.IntoAssets && typeof(UnityEngine.ScriptableObject).IsAssignableFrom(t))) return;
             foreach (var p in Fields(t))
             {
                 object val;
@@ -178,10 +182,31 @@ namespace DoW4Tyranids
                     continue;
                 }
 
-                if (!(val is Il2CppObjectBase ob)) continue;
+                if (!(val is Il2CppObjectBase ob))
+                {
+                    v.Value?.Invoke(sub, val);
+                    continue;
+                }
+
                 var vt = val.GetType();
                 if (UObj.IsAssignableFrom(vt))
                 {
+                    if (v.Value != null)
+                    {
+                        string an;
+                        try
+                        {
+                            an = ((UnityEngine.Object)val).name;
+                        }
+                        catch
+                        {
+                            an = "?";
+                        }
+
+                        v.Value(sub, $"<{vt.Name} {an}>");
+                        if (v.IntoAssets && typeof(UnityEngine.ScriptableObject).IsAssignableFrom(vt)) Node(ob, v, sub, depth + 1, false);
+                    }
+
                     if (v.Asset != null)
                     {
                         var u = (UnityEngine.Object)val;
@@ -212,6 +237,7 @@ namespace DoW4Tyranids
                         if (e == null) continue;
                         if (UObj.IsAssignableFrom(e.GetType()))
                         {
+                            ListAsset(v, $"{sub}[{i}]", e, depth);
                             if (v.Asset == null) continue;
                             var n = v.Asset((UnityEngine.Object)(object)e);
                             if (n != null && n.Pointer != e.Pointer)
@@ -256,6 +282,7 @@ namespace DoW4Tyranids
                         if (!(e is Il2CppObjectBase eb)) continue;
                         if (UObj.IsAssignableFrom(e.GetType()))
                         {
+                            ListAsset(v, $"{sub}[{i}]", eb, depth);
                             if (v.Asset == null) continue;
                             var n = v.Asset((UnityEngine.Object)e);
                             if (n != null && n.Pointer != eb.Pointer)
@@ -276,6 +303,23 @@ namespace DoW4Tyranids
                 if (vt.IsGenericType) continue; // dictionaries, pools ...: not data we rewrite
                 Node(ob, v, sub, depth + 1, false);
             }
+        }
+
+        static void ListAsset(Visitor v, string path, Il2CppObjectBase e, int depth)
+        {
+            if (v.Value == null) return;
+            string an;
+            try
+            {
+                an = ((UnityEngine.Object)(object)e).name;
+            }
+            catch
+            {
+                an = "?";
+            }
+
+            v.Value(path, $"<{e.GetType().Name} {an}>");
+            if (v.IntoAssets && e is UnityEngine.ScriptableObject) Node(e, v, path, depth + 1, false);
         }
 
         static object TryCastTo(this UnityEngine.Object o, Type t)
