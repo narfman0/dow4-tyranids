@@ -8,6 +8,9 @@ namespace DoW4Tyranids
     internal static class SpawnTest
     {
         internal static string[] Units = Array.Empty<string>();
+        internal static string[] Structures = Array.Empty<string>();
+        internal static float StructX, StructY, StructGap = 32f;
+        internal static List<(float x, float y)> StructPositions = new List<(float, float)>();
         internal static int Slot = 1;
         internal static float At = 30f, X, Y;
         static float _t;
@@ -72,7 +75,7 @@ namespace DoW4Tyranids
 
         public static void Tick(float dt)
         {
-            if (Units.Length == 0 || Lobby.CurrentGame == null) return;
+            if ((Units.Length == 0 && Structures.Length == 0) || Lobby.CurrentGame == null) return;
             _t += dt;
             if (_done && !_census && _t > At + 25f)
             {
@@ -82,6 +85,25 @@ namespace DoW4Tyranids
 
             if (_done || _t < At) return;
             _done = true;
+            int j = 0;
+            foreach (var b in Structures)
+            {
+                try
+                {
+                    var pos = j < StructPositions.Count
+                        ? new Vectrics.Vector2D(StructPositions[j].x, StructPositions[j].y)
+                        : new Vectrics.Vector2D(StructX + (j % 5) * StructGap, StructY + (j / 5) * StructGap);
+                    Lobby.CurrentGame.SpawnStructure(b, (BattleSlotId)Slot, KingArt.BattleLib.Systems.StructurePhaseSpawnOption.FinishedStructure, pos, 0f);
+                    Plugin.Note($"spawned {b} for slot {Slot} at {pos.X:0},{pos.Y:0}");
+                }
+                catch (Exception e)
+                {
+                    Plugin.Note($"spawn {b} failed: {e.Message}");
+                }
+
+                j++;
+            }
+
             int k = 0;
             foreach (var u in Units)
             {

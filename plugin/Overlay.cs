@@ -25,6 +25,8 @@ namespace DoW4Tyranids
         public TyrModel M;
         public Transform Root;
         public GameObject Holder;
+        /// <summary>Building under construction: grows out of the ground from this time (-1 = finished).</summary>
+        public float BuildStart = -1f, BuildFloor;
         public Transform[] Joints;
         public SkinnedMeshRenderer Smr;
         public IntPtr SmrPtr;
@@ -173,7 +175,7 @@ namespace DoW4Tyranids
             int entity = info.EntityId;
             if (entity < 0) return;
             if (Rejected.TryGetValue(ptr, out var rej) && rej.entity == entity && _now < rej.until) return;
-            var id = info.Identifier;
+            var id = Ident(go, info);
             int slot = SlotOf(entity);
             Census(go, id, slot, entity);
             var spec = Plugin.IsTyranidSlot(slot) ? Mapping.For(id) : null;
@@ -189,6 +191,19 @@ namespace DoW4Tyranids
         }
 
         static Vector3 _camPos;
+
+        /// <summary>Some structures (cover) carry "RuntimeEntityId..." instead of their id: read it off the prefab name for Tyranid slots.</summary>
+        static string Ident(GameObject go, EntityInfoComponent info)
+        {
+            var id = info.Identifier;
+            if (id == null || !id.StartsWith("RuntimeEntityId", StringComparison.Ordinal)) return id;
+            var n = go.name;
+            if (!n.StartsWith("bdg_ork_", StringComparison.Ordinal)) return id;
+            int cut = n.IndexOf("_s1", StringComparison.Ordinal);
+            if (cut < 0) cut = n.IndexOf('(');
+            if (cut < 0) return id;
+            return "bdg_tyr_" + n.Substring(8, cut - 8) + (n.IndexOf("_s1", StringComparison.Ordinal) >= 0 ? "_s1" : "");
+        }
 
         public static void Tick(float dt)
         {
@@ -296,7 +311,7 @@ namespace DoW4Tyranids
                     var go = info.gameObject;
                     if (Instances.ContainsKey(go.Pointer)) continue;
                     int before = Instances.Count;
-                    var id = info.Identifier;
+                    var id = Ident(go, info);
                     if (id == null || info.EntityId < 0) continue;
                     // buildings: only Tyranid ones (Ork buildings of Tyranid slots no longer exist)
                     if (id.StartsWith("bdg_", StringComparison.Ordinal) && !id.StartsWith("bdg_tyr_", StringComparison.Ordinal)) continue;
@@ -374,9 +389,26 @@ namespace DoW4Tyranids
             inst.From = new float[nj * 10];
             inst.ScaleSet = new bool[nj];
             Array.Copy(m.Rest, inst.Pose, inst.Pose.Length);
+            var gn = go.name;
+            if (id.StartsWith("bdg_", StringComparison.Ordinal) && (gn.Contains("_buildup") || gn.Contains("_preview")))
+            {
+                inst.BuildStart = _now;
+                inst.BuildFloor = gn.Contains("_preview") ? 0.05f : 0.1f;
+                Grow(inst);
+            }
+
             HideDonor(inst);
             if (Plugin.CensusOn && Instances.Count < 3) Plugin.Note($"overlay {spec.Name} on {id} entity {entity} slot {slot}");
             return inst;
+        }
+
+        const float GrowSeconds = 35f;
+
+        static void Grow(Instance inst)
+        {
+            float f = inst.BuildFloor == 0.05f ? 0.05f : Mathf.Clamp(inst.BuildFloor + (_now - inst.BuildStart) / GrowSeconds, inst.BuildFloor, 1f);
+            if (f >= 1f) inst.BuildStart = -1f;
+            inst.Holder.transform.localPosition = new Vector3(0f, inst.Spec.Lift - inst.Spec.Height * (1f - f), 0f);
         }
 
         static void HideDonor(Instance inst)
@@ -670,6 +702,8 @@ namespace DoW4Tyranids
                 inst.NextScan = _now + 0.5f;
                 HideDonor(inst);
             }
+
+            if (inst.BuildStart >= 0f) Grow(inst);
 
             if (a != inst.State)
             {

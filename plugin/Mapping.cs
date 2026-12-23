@@ -78,6 +78,17 @@ namespace DoW4Tyranids
             return l.ToArray();
         }
 
+        /// <summary>Model name for an identifier by the units table (no loading).</summary>
+        public static string NameFor(string identifier)
+        {
+            if (identifier == null) return null;
+            if (Exact.TryGetValue(identifier, out var n)) return n;
+            foreach (var (p, m) in Prefixes)
+                if (identifier.StartsWith(p, StringComparison.OrdinalIgnoreCase))
+                    return m;
+            return null;
+        }
+
         /// <summary>Model whose donor name appears in a (lower-case) text such as an image key; longest match wins.</summary>
         public static string ModelForText(string lower)
         {

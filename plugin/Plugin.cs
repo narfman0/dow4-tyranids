@@ -53,6 +53,24 @@ namespace DoW4Tyranids
 
             SpawnTest.Units = Config.Bind("Test", "SpawnUnits", "", "Test: unit ids to spawn (comma-separated).").Value
                 .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            SpawnTest.Structures = Config.Bind("Test", "SpawnStructures", "", "Test: structure ids to spawn finished (comma-separated), 5 per row.").Value
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            var spp = Config.Bind("Test", "StructPos", "0;0", "Test: x;y of the first test structure.").Value.Split(';');
+            if (spp.Length == 2)
+            {
+                float.TryParse(spp[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out SpawnTest.StructX);
+                float.TryParse(spp[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out SpawnTest.StructY);
+            }
+
+            foreach (var xy in Config.Bind("Test", "StructPositions", "", "Test: x;y|x;y... positions for the test structures (overrides StructPos grid).").Value
+                         .Split('|', StringSplitOptions.RemoveEmptyEntries))
+            {
+                var a = xy.Split(';');
+                if (a.Length == 2 && float.TryParse(a[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var px) &&
+                    float.TryParse(a[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var py))
+                    SpawnTest.StructPositions.Add((px, py));
+            }
+
             SpawnTest.Slot = Config.Bind("Test", "SpawnSlot", 1, "Test: slot that gets them.").Value;
             SpawnTest.At = Config.Bind("Test", "SpawnAt", 30f, "Test: seconds into the battle.").Value;
             var sp = Config.Bind("Test", "SpawnPos", "0;0", "Test: x;y map position.").Value.Split(';');
@@ -82,7 +100,7 @@ namespace DoW4Tyranids
             else Note("no ApplicationUpdateBehaviour: no tick");
             Hook(h, typeof(KingArt.Dow.Pool.ModelInstance), "OnRetrieveInstance", postfix: nameof(Overlay.ModelReady), cls: typeof(Overlay));
             HookRefreshId(h);
-            Hook(h, typeof(KingArt.Localization.Internal.Text.LocalizationTextManager), "LocalizeString", postfix: nameof(Names.Localize));
+            Hook(h, typeof(KingArt.Localization.Internal.Text.LocalizationTextManager), "LocalizeString", prefix: nameof(Names.LocalizeKey), postfix: nameof(Names.Localize), cls: typeof(Names));
             Names.Load(Dir);
             Units.Load(Dir);
             Units.Install(h);

@@ -240,8 +240,11 @@ namespace DoW4Tyranids
                     var src = (UnitData)it.Src;
                     u.SpawnlordTags?.Clear(); // tag spawns pick Ork ids; Tyranid slots get translated
                     shared += Shared(src.UnitySystemData, u.UnitySystemData);
+                    var spec = Units.SpecForDonor(it.Ork);
+                    var card = spec?.Card ?? Mapping.ModelForText(it.Ork.ToLowerInvariant());
                     foreach (var ui in Units.Find<UIEntityData>(u.UnitySystemData))
                     {
+                        if (card != null) ui.CardIdentifier = ui.CardSquareIdentifier = Cards.Prefix + card;
                         ui.LocaKeyNameOverride = ui.LocaKeyDescriptionOverride = ui.LocaKeyRoleOverride = it.Tyr;
                         ui._cachedLocaKeyName = ui._cachedLocaKeyDescription = ui._cachedLocaKeyRole = null;
                         ui.SubFactionOverrides?.Clear();
@@ -249,13 +252,21 @@ namespace DoW4Tyranids
 
                     break;
                 }
+                case ConstructionOptionData c:
+                {
+                    var model = Mapping.NameFor(c.SimulationData?.StructureIdentifier);
+                    if (model != null) c.CardIdentifier = Cards.Prefix + model;
+                    break;
+                }
                 case StructureData s:
                 {
                     var src = (StructureData)it.Src;
                     s.SpawnlordTags = null;
                     shared += Shared(src.UnitySystemData, s.UnitySystemData);
+                    var model = Mapping.NameFor(it.Tyr);
                     foreach (var ui in Units.Find<UIEntityData>(s.UnitySystemData))
                     {
+                        if (model != null) ui.CardIdentifier = ui.CardSquareIdentifier = Cards.Prefix + model;
                         ui.LocaKeyNameOverride = ui.LocaKeyDescriptionOverride = ui.LocaKeyRoleOverride = it.Tyr;
                         ui._cachedLocaKeyName = ui._cachedLocaKeyDescription = ui._cachedLocaKeyRole = null;
                         ui.SubFactionOverrides?.Clear();
