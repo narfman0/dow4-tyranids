@@ -6,3 +6,4 @@ out/
 build/
 plugin/bin/
 plugin/obj/
+__pycache__/

@@ -27,9 +27,9 @@ Tyranid work), read by three new tools:
   Output `out/ua-survey/<race>.json`. Check: the Tyranid result (25 unit models, 16 structures)
   matches the hand-made table in `notes/ua-tyranids.md`.
 - `tools/ua_probe.py`: loads every one of those models with blender_dow (no bake, no export, ~6 s
-  each) and records bones, triangles, animation names, loader errors. 759 models probed (all 12
-  races plus 52 models that only lend animations). Check: bone and animation counts of the
-  Tyranid models equal the ones in `notes/ua-tyranids.md`.
+  each) and records bones, triangles, animation names, loader errors. 759 models probed (the 711
+  the twelve rosters name plus 48 that only lend animations). Check: bone and animation counts of
+  the Tyranid models equal the ones in `notes/ua-tyranids.md`.
 - `tools/ua_survey_report.py`: joins the two. Tables in `out/ua-survey/report.md`, per-model rows in
   `report.json`, a draft `mapping.json`-style clip table per race in `out/ua-survey/automap/`.
 
@@ -75,17 +75,21 @@ model, the objective-point marker).
    `--xref "src.whm=anim,...;..."` argument, and `tools/ua_convert.py --xref` feeds the source
    file's animation chunks to the model's own loader (keys are absolute bone transforms, matched by
    bone name). Battle Sister: 24 -> 100 animations, pose checked in `out/ua-survey/sheet_xref.png`.
+   A borrowed clip must not decide which meshes show by default (it lists the lender's meshes: the
+   Grey Knight Dreadnought and Hammerhead lost their hulls until that was excluded).
    Left open: 126 XREF clips across the eight races were not found in their source model (probably
    a second hop), and bones the borrower lacks are skipped.
 2. **Black materials.** `ua_convert.py` baked one material at a time. On a mesh with several
    materials Blender also bakes the others into whatever image node is active in them, which can be
    their own diffuse texture; that texture is wiped and the material later bakes black and gets a
-   false "has alpha" flag. Seen on 8 of the 24 samples (Crisis Suit torso, Grey Knight Dreadnought,
-   Hammerhead hull, ...). Fixed behind `--bake all` (every material gets its bake image first, one
-   bake call). The default stays `--bake each` so the Tyranid files do not change; the Tyranid set
-   may carry the same fault on multi-material models and is worth one look.
-   Still open: the Wraithlord body stays black with `--bake all` under two colour schemes
-   (`out/ua-survey/sheet_bakeall.png`); not diagnosed.
+   false "has alpha" flag. About half of the first-pass samples had black parts (Crisis Suit torso,
+   Grey Knight Dreadnought, Defiler hull, Bloodthirster wings, Falcon, Leman Russ front, Immolator,
+   Penitent Engine ...). Fixed behind `--bake all` (every material gets its bake image first, one
+   bake call). The default stays `--bake each` and gives a byte-identical termagant GLB, so the
+   Tyranid files do not change; the Tyranid set may carry the same fault on multi-material models
+   and is worth one look.
+   Still open: the Wraithlord body and patches of the Hammerhead hull stay black with `--bake all`
+   (`out/ua-survey/sheet_samples2.png`); not diagnosed.
 3. **Weapon loadouts.** UA merges every wargear option into one model (Chaos Marine: 170 meshes,
    311 animations; Dark Eldar Raider: 275 meshes, 121k triangles with its passengers). The automatic
    "default look" gave up and exported every mesh on 11 of the 24 samples, so those show all weapons
@@ -98,10 +102,12 @@ Most samples took 7-200 s; the Chaos Marine took 16 min and the Raider 10 min. E
 
 ## Samples
 
-Three models per race converted to GLB (`out/ua-survey/glb2/`, with `--bake all` and XREF clips):
-contact sheet `out/ua-survey/sheet_samples2.png` (front, side, one animation frame). The first pass
-without the two fixes is `sheet_samples.png` / `glb/`. All 24 convert with skeleton and
-animations.
+Three models per race (line infantry, a walker or monster, a vehicle) converted to GLB. First pass,
+all 24, without the two fixes: `out/ua-survey/glb/`, sheet `sheet_samples.png` (front, side, one
+animation frame). Second pass with `--bake all` and XREF clips: `glb2/`, `sheet_samples2.png`, 22
+models (the Chaos Marine and the Raider were not repeated because of their run time). All 24
+convert with skeleton and animations and pose without distortion. They still show every weapon
+option at once where no loadout was picked.
 
 ## Other art that is there
 
@@ -135,8 +141,8 @@ Donor proposal (the user's call; only the first three are close fits):
 
 What the plugin needs before a second race (one-time work):
 
-- It is written for one pair. "Ork" / "tyr" appear in 17 of 18 source files (Hive.cs 44 + 26 places,
-  Lobby.cs 43 + 21). It has to become a table of packs: faction id, lobby enum value (7, 8, 9, ...),
+- It is written for one pair: all 18 source files name Tyranids and 15 name Orks (Hive.cs on 44
+  and 26 lines, Lobby.cs on 43 and 21). It has to become a table of packs: faction id, lobby enum value (7, 8, 9, ...),
   donor faction, id infix (`_ork_` -> `_tyr_`), and per pack the mapping, units, names, cards, HUD
   skin and voices that are single files today.
 - Every donor other than Ork is untested. The twin walker (`Graph.cs`) is generic, but the Ork twin
@@ -151,7 +157,7 @@ What the plugin needs before a second race (one-time work):
   Tint.cs, Voices.cs), so the refactor should start from that work once it lands.
 
 Per race after that: choose ~15 units and ~10 buildings from the roster JSON, convert them
-(machine time ~1-2 h per race), pick loadouts by hand, generate `mapping.json` from
+(machine time roughly 1-2 h per race, an estimate from the sample timings), pick loadouts by hand, generate `mapping.json` from
 `automap/<race>.json` and `units.json` multipliers from the UA numbers against the donor's, names
 from the roster, cards from the UA icons, voices through `make_audio.py`, one showcase run.
 

@@ -131,7 +131,10 @@ for act in bpy.data.actions:
                   'seconds': round((fe - fs + 1) / fps, 3) if fps else None, 'mesh_visibility': vis})
 
 idle = None
-names = [a['name'] for a in anims]
+# own animations first: a borrowed (XREF) idle carries the lender's mesh list and would hide this model's body
+_borrowed = {n.lower() for n in xref_loaded}
+names = [a['name'] for a in anims if a['name'].lower() not in _borrowed] + \
+        [a['name'] for a in anims if a['name'].lower() in _borrowed]
 for cand in names:
     if cand.lower() == 'idle':
         idle = cand
@@ -149,7 +152,7 @@ def hidden_in(anim_name):
     return out
 
 
-hidden_default = hidden_in(idle) if idle else set()
+hidden_default = hidden_in(idle) if idle and idle.lower() not in _borrowed else set()
 
 
 # ---- .whe (Object Editor events file): motions, clauses, conditions, events --
