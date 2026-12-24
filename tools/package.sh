@@ -18,7 +18,7 @@ done
 STAGE=$(mktemp -d)
 T="$STAGE/BepInEx/plugins/DoW4Tyranids"
 mkdir -p "$T/models" "$T/cards" "$T/hud" "$T/audio" "$ROOT/dist"
-cp "$DLL" "$ROOT/build/DoW4Tyranids/NVorbis.dll" "$T/"
+cp "$DLL" "$T/DoW4Tyranids.dll"; cp "$ROOT/build/DoW4Tyranids/NVorbis.dll" "$T/"
 cp "$ROOT"/data/{mapping,names,units}.json "$ROOT/README.md" "$ROOT/LICENSE" "$ROOT/CREDITS.md" "$T/"
 cp -r "$ROOT/out/tyrm/." "$T/models/"
 cp -r "$ROOT/out/cards/." "$T/cards/"
