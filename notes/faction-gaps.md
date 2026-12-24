@@ -1,59 +1,58 @@
-# What is still Ork under the Tyranids (investigated 2026-12-23)
+# What is still Ork under the Tyranids
 
-Evidence: `out/runs/p01`..`p04` (showcase runs with `Probe=true`: `tyranids/probe_data.txt`,
-`probe_scene.txt`), decompiled code, `~/workspace/dow4-assets/index.jsonl`.
+Evidence: showcase runs `out/runs/p01..p04`, `v01..v08` (`tools/showcase.sh`, with enemy Ork units
+walking in at 22 s), decompiled code, `~/workspace/dow4-assets/index.jsonl`.
 
-## Waaagh! (faction resource)
+## Background: the Ork Waaagh! data (still shared with real Orks, never edit)
 - `ResourceType.Waaagh` (3). Per-slot logic is compiled: `OrkResourceBroker` (made by
   `ResourceSystem.CreateFactionBroker(Faction, slot)`); numbers are global data in
-  `ResourceConfiguration.MainResourceConfig` (shared with real Orks):
-  - start 10; 7 levels (`WaaaghThresholds` 0-5-10-18-28-40-55-70)
-  - gained from damage dealt (`WaaaghDamageThresholds` 500/800/1100/1400/1700/200 -> +1 each,
-    then +0.3 per 600 recurring), reinforced models +0.05, veterancy, capturing points
-  - spent/granted by abilities (`GrantResourceActionConfigData` Type Waaagh, e.g. Big Boss
-    "generate waaagh" +2) and upgrades (`res_ork_boost_waaagh_1`).
-- A Tyranid mechanic can be done per slot by prefixing the broker's handlers
-  (`OnEntitySpawned`, `OnVeterancyLevelGained`, `FinalizeTick`; it has the slot) and granting
-  through `ResourceSystem` for Tyranid slots only. Global config must stay Ork.
-- Done: HUD shows SYNAPSE instead of WAAAGH! (same 7-letter meter), texts reworded.
+  `ResourceConfiguration.MainResourceConfig`: start 10; 7 levels (`WaaaghThresholds`
+  0-5-10-18-28-40-55-70); gained from damage dealt (`WaaaghDamageThresholds` 500/800/1100/1400/1700/
+  200 -> +1 each, then +0.3 per 600 recurring), reinforced models +0.05, veterancy, capturing points;
+  spent/granted by abilities (`GrantResourceActionConfigData` Type Waaagh) and upgrades.
 
-## HUD
-- Whole prefab `InGameHud_ORK` + `ORK_UnitBar_Atlas`: 45 `ORK_HUD_*` sprites and 41 `WAAAGH*`
-  letter sprites (IngameHUDAtlas in bundle `1ec1cc236b80cf1fa9a7d2bb7d82bb4c`).
-- Done: `tools/make_hud.py` (purple frames, badge for the Ork glyphs, SYNAPSE letters) +
-  `plugin/Hud.cs` (swaps sprites under `InGameHud_ORK` for a Tyranid local player).
-- Left: hero selection ring decal `DecalMaterial_HeroCircle_ORK` / `Spatial_HeroDecal_ORK`;
-  objective banner icon.
+## Done
+- **Biomass** (`plugin/Biomass.cs`): the Waaagh! slot (same meter/levels/costs). For Tyranid slots
+  every `OrkResourceBroker` income is skipped (`Plan` damage thresholds, `FinalizeTick`,
+  `OnEntitySpawned` reinforcements, `OnVeterancyLevelGained`, `OnBattleSlotChanged` captures) and
+  kills feed it instead: `StatisticSystem.OnEntityRemoved` postfix (`EntityRemovedMessage`:
+  `AttackerBattleSlotId`, `EntityType`, `RemovalType.FatalDamage`), granted in the broker's own
+  `Plan` via `Battle.ResourceSystem.GrantResource(..., ResourceChangeReason.Kill)`. Per kill: model
+  0.15, vehicle 1.5, structure 2, manable 0.5, downed hero 3 (v03: 49 kills -> +8.7). HUD meter reads
+  BIOMASS, texts reworded ("Waaagh!" -> "Biomass", banner = Synapse Spire).
+- **Voices** (`plugin/Voices.cs`, `tools/make_audio.py`): 1595 UA/Tyranid Mod clips -> OGG (20 MB,
+  24 kHz mono). `ShoutDirector.GetNewShoutState` postfix remembers entity/shout/prefab;
+  `PlayEntityShout` prefix plays our line via `AudioManager.PlayAudioClip(clip,
+  collection.AudioSourcePrefab, pos)` and skips the Ork one (a state without handle counts as stopped,
+  `IsShoutStateStopped`). Advisor notifications (`PlayNotificationShout`) -> Hive Tyrant lines for a
+  Tyranid local player. Buildings -> UA building lines. Decoding: NVorbis on a worker thread
+  (`UnityWebRequestMultimedia` OGG loading crashed the game natively). Shout ids seen: notify_spawn,
+  notify_attacked_infantry, notify_capture_done_*, action_reinforce, action_use_jump_location,
+  action_produce_*, action_construct_generic; notifications action_stratagem_*,
+  notify_base_attacked, waaagh_threshold_early.
+- **Ability twins** (59 `abi_tyr_*`): Ripper Burrow now spawns `unit_tyr_bombsquig_squighut` (spore mines).
+- **Stratagems**: twins `strat_tyr_*` registered per slot (`StratagemSystem.RegisterStratagem`
+  prefix); Rok Drop brings Tyranid twins; names reworded (Mycetic Spore Drop, Spore Mines, Synaptic
+  Surge); icons -> Tyranid cards (`Cards.cs`).
+- **Stats** (`data/units.json`): heroes (Hive Tyrant hp 1.2 dmg 1.15; Broodlord fast/fragile/hard
+  hitting; Swarmlord hp 1.35 dmg 1.25 cost 1.1; Neurothrope dmg 1.2) and every structure
+  (`buildings`: hp 0.85, cost 0.9, build points 0.8: grown, not built).
+- **HUD** (`plugin/Hud.cs`): prepared sprites (`tools/make_hud.py`) + runtime recolour of the rest
+  (unit bar frame `Background`, `OKR_*` typo sprites, `ORK_UnitBar_Atlas`). Hero selection circle
+  (`DecalMaterial_HeroCircle_ORK`, a MeshRenderer on `SelectionCircle(Clone)`, shared material) gets
+  a purple texture while the local player is Tyranid, restored at battle end.
+- **Effects** (`plugin/Tint.cs`): projectiles fired by Tyranid units are tinted hive purple
+  (`ProjectileVisualPuppet.Init` postfix, restored when the pooled object serves an Ork).
 
-## Stratagems
-- Ork skirmish set (`strat_col_ork`, faction-keyed, filtered by the scenario whitelist):
-  rok drop, bomb squig, banner overcharge (+ more dakka, reinforce beastboy/beastrider exist).
-- Rok drop = rock + random Ork units (`SpawnUnits` groups by UnitData asset: gretchin x4,
-  boyz, flash gitz, squighog, deff dread, mekboy ...). With the spawn translation they arrive
-  as Tyranid twins (verified p03: 4x `unit_tyr_rippers`).
-- Banner overcharge = `buff_ork_banner_overcharge` + `vfx_statuseffect_waaagh` (the green fire).
-- Twins `strat_tyr_*` are cloned in Hive.cs (6); slot registration goes through
-  `StratagemSystem.RegisterStratagem` (private, after the whitelist check).
-- VFX choices in data: `Assets/Configs/VisualEffects/*` (14; none purple).
+## Left
+- Donor-attached effects stay hidden (`Overlay.HideDonor`, `KeepDonorEffects` off): the Waaagh! /
+  Synaptic Surge status fire is a VFX graph with baked green that cannot be tinted (v04 photos), and
+  muzzle flashes sit at Ork gun bones. So the stratagem buff has no visual on Tyranid units.
+- Weapon/impact/footstep SFX are still Ork (`ImpactSFXAssignment`, weapon audio); ~330 UA SFX clips
+  are already converted under `out/audio/sfx/`.
+- Pooled-VFX hooks with `Option<Int32>` params (AttachAndPlay*) were dropped while a native crash
+  was hunted; the crash was the OGG web loader, so they could come back.
 
-## Voices and sounds
-- Unit voice = `ModelData.Shouts` (`ShoutAssignment`: ShoutId -> `AudioCollection`) +
-  `UnitData.ShoutIdentifier`; abilities `ShoutIdentifiers`, `AbilitySFXAssignment`; weapons
-  `ImpactSFXAssignment`. `AudioCollectionEntry.Clip` is an Addressables `AssetReferenceT<AudioClip>`
-  (no direct clip): injecting own clips needs a hook where the clip is loaded/played.
-- UA has 673 Tyranid speech lines per unit and event (selection, move, attack, charge, die,
-  ability, unit_complete, under_fire ...) + ~200 SFX. `.fda` decodes with vgmstream
-  (built in scratch `vgmstream/build/cli/vgmstream-cli`, verified: 44.1 kHz stereo WAV).
-
-## Effects
-- Per model `CombatDirectorConfig` VfxInfo (addressable GUIDs), weapon muzzle/impact
-  (`ImpactEffectAssignmentsDowOrkMedium`), vehicle VFX graphs (exhaust, tyre skid marks:
-  now disabled under overlays), stratagem effects.
-
-## White rectangles in photos
-- Only in the plugin's photo camera (screen-space ground effects), not in the game's own
-  view (p03 full screenshots). Not a game bug.
-
-## Neurothrope "oversized"
-- Wrong call from a photo: the large purple shape was a Tyranid building behind it; the
-  zoanthrope model is 2.6 m like the data says.
+## Notes
+- White rectangles in photos: only in the plugin's photo camera, not the game's view.
+- Neurothrope "oversized": wrong call from a photo (a building behind it); 2.6 m like the data says.

@@ -2,7 +2,7 @@
 
 Run (see notes/ua-tyranids.md for the exact env):
   blender -b --python tools/ua_convert.py -- MOD_FOLDER WHM OUT_GLB [--teamcolour F] [--bake-size N]
-                                               [--vis a,b] [--xref "src.whm=anim,anim;..."]
+                                               [--vis a,b] [--xref "src.whm=anim,anim;..."] [--alpha auto|ignore] [--bake each|all]
 
 Writes OUT_GLB (meshes visible in the idle animation), OUT_GLB with
 _allparts suffix when some meshes are hidden by default (every mesh), and a
@@ -23,6 +23,8 @@ mod_folder, whm_path, out_glb = map(pathlib.Path, argv[:3])
 opts = dict(zip(argv[3::2], argv[4::2]))
 teamcolour = opts.get('--teamcolour')
 max_bake = int(opts.get('--bake-size', '1024'))
+bake_mode = opts.get('--bake', 'each')  # each = one bake per material (Tyranid set); all = one bake for everything
+alpha_mode = opts.get('--alpha', 'auto')  # auto = diffuse alpha is opacity when it dips below 0.5; ignore = opaque
 
 addon_utils.enable('bl_ext.user_default.blender_dow', default_set=True)
 from bl_ext.user_default.blender_dow import importer  # noqa: E402
@@ -246,17 +248,21 @@ for o in meshes:
             mat_users.setdefault(s.material.name, []).append(o)
 
 baked = {}
-for mname, users in mat_users.items():
-    mat = bpy.data.materials[mname]
-    nt = mat.node_tree
-    if nt is None:
-        continue
-    diffuse = next((n for n in nt.nodes if n.bl_idname == 'ShaderNodeTexImage' and n.label == 'diffuse' and n.image), None)
+
+
+def bake_size(diffuse):
     w, h = (diffuse.image.size if diffuse else (256, 256))
     if not w or not h:
         w, h = 256, 256
     scale = min(1.0, max_bake / max(w, h))
-    w, h = max(8, int(w * scale)), max(8, int(h * scale))
+    return max(8, int(w * scale)), max(8, int(h * scale))
+
+
+def diffuse_node(nt):
+    return next((n for n in nt.nodes if n.bl_idname == 'ShaderNodeTexImage' and n.label == 'diffuse' and n.image), None)
+
+
+def bake_target(nt, mname, w, h):
     img = bpy.data.images.new(f'bake_{mname}', w, h, alpha=True)
     node = nt.nodes.new('ShaderNodeTexImage')
     node.image = img
@@ -264,32 +270,92 @@ for mname, users in mat_users.items():
         n.select = False
     node.select = True
     nt.nodes.active = node
-    # Bake needs a principled colour without alpha cut; DIFFUSE colour pass reads Base Color.
+    return img, node
+
+
+def select_only(objs):
     bpy.ops.object.select_all(action='DESELECT')
-    for o in users:
+    for o in objs:
         o.hide_set(False)
         o.hide_render = False
         o.select_set(True)
-    bpy.context.view_layer.objects.active = users[0]
-    try:
-        bpy.ops.object.bake(type='DIFFUSE', pass_filter={'COLOR'}, use_clear=True, margin=4)
-    except RuntimeError as e:
-        messages.append(f'BAKE ERROR {mname}: {e}')
-        nt.nodes.remove(node)
+    bpy.context.view_layer.objects.active = objs[0]
+
+
+for mname in mat_users:
+    nt = bpy.data.materials[mname].node_tree
+    if nt is not None and alpha_mode == 'ignore':
+        # blender_dow wires diffuse alpha into Principled Alpha; where it is 0 the colour pass bakes black
+        for n in nt.nodes:
+            if n.bl_idname == 'ShaderNodeBsdfPrincipled':
+                for l in list(n.inputs['Alpha'].links):
+                    nt.links.remove(l)
+                n.inputs['Alpha'].default_value = 1.0
+
+# --bake all: give EVERY material its bake image first, then bake all meshes in one call. Baking one
+# material at a time (the default, kept because the Tyranid set was made with it) also bakes the other
+# materials of any shared mesh into whatever image node is active in them, which can be their own
+# diffuse texture: that texture is cleared and the material later bakes black (wraithlord body,
+# Grey Knight dreadnought torso, ...).
+prepared = {}
+if bake_mode == 'all':
+    for mname in mat_users:
+        nt = bpy.data.materials[mname].node_tree
+        if nt is None:
+            continue
+        diffuse = diffuse_node(nt)
+        w, h = bake_size(diffuse)
+        alpha = None
+        if diffuse is not None and tuple(diffuse.image.size) == (w, h):
+            dpx = np.empty(w * h * 4, dtype=np.float32)
+            diffuse.image.pixels.foreach_get(dpx)
+            alpha = dpx.reshape(h, w, 4)[:, :, 3].copy()
+        prepared[mname] = bake_target(nt, mname, w, h) + (w, h, alpha)
+    if prepared:
+        select_only(sorted({o for m in prepared for o in mat_users[m]}, key=lambda o: o.name))
+        try:
+            bpy.ops.object.bake(type='DIFFUSE', pass_filter={'COLOR'}, use_clear=True, margin=4)
+        except RuntimeError as e:
+            messages.append(f'BAKE ERROR (all materials): {e}')
+            for mname, (img, node, *_rest) in prepared.items():
+                bpy.data.materials[mname].node_tree.nodes.remove(node)
+            prepared = {}
+
+for mname, users in mat_users.items():
+    mat = bpy.data.materials[mname]
+    nt = mat.node_tree
+    if nt is None:
         continue
+    diffuse = diffuse_node(nt)
+    alpha = None
+    if bake_mode == 'all':
+        if mname not in prepared:
+            continue
+        img, node, w, h, alpha = prepared[mname]
+    else:
+        w, h = bake_size(diffuse)
+        img, node = bake_target(nt, mname, w, h)
+        # Bake needs a principled colour without alpha cut; DIFFUSE colour pass reads Base Color.
+        select_only(users)
+        try:
+            bpy.ops.object.bake(type='DIFFUSE', pass_filter={'COLOR'}, use_clear=True, margin=4)
+        except RuntimeError as e:
+            messages.append(f'BAKE ERROR {mname}: {e}')
+            nt.nodes.remove(node)
+            continue
+        if diffuse is not None and diffuse.image.size[0] == w and diffuse.image.size[1] == h:
+            dpx = np.empty(w * h * 4, dtype=np.float32)
+            diffuse.image.pixels.foreach_get(dpx)
+            alpha = dpx.reshape(h, w, 4)[:, :, 3]
     px = np.empty(w * h * 4, dtype=np.float32)
     img.pixels.foreach_get(px)
     px = px.reshape(h, w, 4)
     has_alpha = False
-    if diffuse is not None and diffuse.image.size[0] == w and diffuse.image.size[1] == h:
-        dpx = np.empty(w * h * 4, dtype=np.float32)
-        diffuse.image.pixels.foreach_get(dpx)
-        a = dpx.reshape(h, w, 4)[:, :, 3]
-        # DoW uses diffuse alpha as opacity only when the alpha link is live
-        if a.min() < 0.5:
-            px[:, :, 3] = a
-            has_alpha = True
-    else:
+    # DoW uses diffuse alpha as opacity only when the alpha link is live
+    if alpha_mode != 'ignore' and alpha is not None and alpha.min() < 0.5:
+        px[:, :, 3] = alpha
+        has_alpha = True
+    elif alpha is None or alpha_mode == 'ignore' or bake_mode == 'all':
         px[:, :, 3] = 1.0
     img.pixels.foreach_set(px.ravel())
     img.pack()

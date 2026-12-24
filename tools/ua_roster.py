@@ -175,7 +175,7 @@ def model_of(e):
     a = (e.get('entity_blueprint_ext') or {}).get('animator') or ''
     if not a:
         return None, None
-    rel = 'art/ebps/' + a.lower().replace('\\', '/') + '.whm'
+    rel = re.sub('/+', '/', 'art/ebps/' + a.lower().replace('\\', '/').strip('/') + '.whm')
     return rel, art_idx.get(rel)
 
 
