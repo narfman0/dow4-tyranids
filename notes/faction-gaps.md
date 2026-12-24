@@ -45,6 +45,9 @@ walking in at 22 s), decompiled code, `~/workspace/dow4-assets/index.jsonl`.
   (`ProjectileVisualPuppet.Init` postfix, restored when the pooled object serves an Ork).
 
 ## Left
+- The unit bar's outer frame still shows Ork yellow/rust edges. It is not any Image/RawImage sprite
+  under `InGameHud` (`UnitBar`'s own sprite is a 32x32 `Background` dummy, recoloured, no change),
+  so probably a material/shader-drawn frame. Everything else in the HUD is purple (v12).
 - Donor-attached effects stay hidden (`Overlay.HideDonor`, `KeepDonorEffects` off): the Waaagh! /
   Synaptic Surge status fire is a VFX graph with baked green that cannot be tinted (v04 photos), and
   muzzle flashes sit at Ork gun bones. So the stratagem buff has no visual on Tyranid units.
