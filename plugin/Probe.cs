@@ -22,6 +22,56 @@ namespace DoW4Tyranids
         internal static float StratAt = 20f, ScanAt = 45f, TX = 208f, TY = -244f, CX = 180f, CY = -300f, Radius = 110f;
         static float _t;
         static int _stage;
+        static bool _vfxDone;
+
+        static void Vfx()
+        {
+            try
+            {
+                var vp = Path.Combine(Plugin.DebugDir, "probe_vfx.txt");
+                using var vw = new StreamWriter(vp, false);
+                var roots = new List<Vector3>();
+                foreach (var inst in Overlay.All)
+                    if (inst.Root != null) roots.Add(inst.Root.position);
+                bool NearOverlay(Vector3 p)
+                {
+                    foreach (var r in roots)
+                        if ((r - p).sqrMagnitude < 25f) return true;
+                    return false;
+                }
+
+                vw.WriteLine("# VisualEffect components within 5 m of a Tyranid overlay");
+                foreach (var ve in UnityEngine.Object.FindObjectsOfType<UnityEngine.VFX.VisualEffect>())
+                {
+                    if (ve == null || !NearOverlay(ve.transform.position)) continue;
+                    vw.WriteLine($"{PathOf(ve.transform)} asset {(ve.visualEffectAsset == null ? "-" : ve.visualEffectAsset.name)} enabled {ve.enabled}/{ve.gameObject.activeInHierarchy} alive {ve.aliveParticleCount}");
+                }
+
+                vw.WriteLine("# visible renderers within 6 m of a Tyranid overlay (not ours, not hidden)");
+                foreach (var r in UnityEngine.Object.FindObjectsOfType<Renderer>())
+                {
+                    if (r == null || !r.enabled || r.forceRenderingOff || !r.gameObject.activeInHierarchy) continue;
+                    var c = r.bounds.center;
+                    bool near = false;
+                    foreach (var rp in roots)
+                        if ((rp - c).sqrMagnitude < 36f) near = true;
+                    if (!near || r.gameObject.name.StartsWith("tyr_", StringComparison.Ordinal)) continue;
+                    var m = r.sharedMaterial;
+                    vw.WriteLine($"{r.GetIl2CppType().Name} {PathOf(r.transform)} mat {(m == null ? "-" : m.name)} shader {(m == null || m.shader == null ? "-" : m.shader.name)} size {r.bounds.size}");
+                }
+
+                vw.WriteLine("# ParticleSystems within 5 m of a Tyranid overlay");
+                foreach (var ps in UnityEngine.Object.FindObjectsOfType<ParticleSystem>())
+                {
+                    if (ps == null || !NearOverlay(ps.transform.position)) continue;
+                    vw.WriteLine($"{PathOf(ps.transform)} playing {ps.isPlaying} count {ps.particleCount}");
+                }
+            }
+            catch (Exception e)
+            {
+                Plugin.Note("probe vfx: " + e.Message);
+            }
+        }
 
         public static void Tick(float dt)
         {
@@ -38,6 +88,11 @@ namespace DoW4Tyranids
                 {
                     _stage = 2;
                     Stratagems();
+                }
+                else if (_stage == 2 && _t > StratAt + 8f && !_vfxDone)
+                {
+                    _vfxDone = true;
+                    Vfx();
                 }
                 else if (_stage == 2 && _t > ScanAt)
                 {
@@ -124,6 +179,13 @@ namespace DoW4Tyranids
             foreach (var a in new[] { "abi_ork_bbossuniq_waaaghcry", "abi_ork_bbosssquiguniq_generatewaaagh", "abi_ork_wurrboyuniq_dagaze" })
                 if (AbstractAbilityData.DataByName.TryGetValue(a, out var ad))
                     Full(w, "ability " + a, ad, 8, false, 2000);
+            if (Assets.Code.Data.Buff.MultipleComponentBasedBuffData.DataByName.TryGetValue("buff_ork_banner_overcharge", out var bo))
+                Full(w, "buff buff_ork_banner_overcharge (into assets)", bo, 9, true, 3000);
+            if (StratagemData.DataByName.TryGetValue("strat_tyr_buff_bannerovercharge", out var tb)) Full(w, "stratagem strat_tyr_buff_bannerovercharge", tb, 10);
+            w.WriteLine("# visual effect data");
+            foreach (var kv in VisualEffectData.DataByName)
+                if (kv.Key.IndexOf("status", StringComparison.Ordinal) >= 0 || kv.Key.IndexOf("buff", StringComparison.Ordinal) >= 0 || kv.Key.IndexOf("waaagh", StringComparison.Ordinal) >= 0)
+                    w.WriteLine(kv.Key);
             Plugin.Note($"probe: data written to {path}");
         }
 
@@ -191,6 +253,7 @@ namespace DoW4Tyranids
 
         static void Scene()
         {
+
             var path = Path.Combine(Plugin.DebugDir, "probe_scene.txt");
             using var w = new StreamWriter(path, false) { AutoFlush = true };
 

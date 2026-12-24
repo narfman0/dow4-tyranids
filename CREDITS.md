@@ -1,0 +1,23 @@
+# Credits
+
+**Code** (plugin, tools, data tables): narfman0, MIT licence (see `LICENSE`).
+
+**Tyranid models, animations, unit pictures and voices** come from two fan-made mods for the original
+Warhammer 40,000: Dawn of War (2004), converted by this project's tools:
+
+- **Tyranid Mod** v0.5b3 by the Tyranid Mod team: https://www.moddb.com/mods/tyranid-mod
+- **Ultimate Apocalypse** (Tyranid models added by its THB module): https://www.moddb.com/mods/ultimate-apocalypse-mod
+
+All rights to that art and audio stay with their authors. This project claims none of it.
+
+**Interface pictures** are Dawn of War IV's own Ork HUD sprites, recoloured.
+
+**Tools and libraries**
+- [blender_dow](https://github.com/amorgun/blender_dow) by amorgun: reading Dawn of War `.whm` models in Blender.
+- [vgmstream](https://github.com/vgmstream/vgmstream): decoding Dawn of War `.fda` audio.
+- [NVorbis](https://github.com/NVorbis/NVorbis) (MIT): Ogg Vorbis decoding in the plugin, shipped as `NVorbis.dll`.
+- [Cpp2IL](https://github.com/SamboyCoding/Cpp2IL): reading the game's code.
+- DoW4 BepInEx Pack (Nexus Mods): the loader.
+
+Warhammer 40,000 and Dawn of War are trademarks of Games Workshop; Dawn of War IV is by KING Art Games.
+This is an unofficial fan project, not endorsed by any of them.

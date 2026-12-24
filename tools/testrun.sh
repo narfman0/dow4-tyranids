@@ -19,8 +19,9 @@ rsync -a "$ROOT/out/tyrm/" "$DOW4_HOST:$P/models/"
 [ -d "$ROOT/out/hud/tyr" ] && rsync -a "$ROOT/out/hud/tyr/" "$DOW4_HOST:$P/hud/"
 [ -d "$ROOT/out/audio" ] && rsync -a --delete "$ROOT/out/audio/" "$DOW4_HOST:$P/audio/"
 CFG=$(mktemp)
-{ echo "[General]"; echo "Enabled = true"; echo "[Test]"; for kv in "$@"; do echo "${kv%%=*} = ${kv#*=}"; done; } > "$CFG"
-scp -q "$CFG" "$DOW4_HOST:$G/config/local.dow4.tyranids.cfg"; rm -f "$CFG"
+{ echo "[General]"; echo "Enabled = true"; echo "[Test]"; echo "Census = true"; for kv in "$@"; do echo "${kv%%=*} = ${kv#*=}"; done; } > "$CFG"
+$SSH "rm -f ~/$G/config/local.dow4.tyranids.cfg"
+scp -q "$CFG" "$DOW4_HOST:$G/config/narfman0.dow4.tyranids.cfg"; rm -f "$CFG"
 # wake the screen and keep it awake (Steam waits at ShowInterstitials while the monitor is off)
 $SSH "P=\$(pgrep -u \$USER -x steam | head -1); [ -n \"\$P\" ] && eval \$(tr '\\0' '\\n' < /proc/\$P/environ | grep -E '^(DISPLAY|WAYLAND_DISPLAY|XDG_RUNTIME_DIR|DBUS_SESSION_BUS_ADDRESS)=' | sed 's/^/export /') && (setsid nohup kde-inhibit --power --screenSaver sleep $((SECS + 900)) >/dev/null 2>&1 &) && kscreen-doctor --dpms on >/dev/null 2>&1" 2>/dev/null || true
 set +e
@@ -29,6 +30,6 @@ rc=$?
 set -e
 mkdir -p "$OUT/tyranids"
 rsync -a "$DOW4_HOST:$P/debug/" "$OUT/tyranids/" || true
-if [ "${KEEP:-0}" != 1 ]; then $SSH "rm -rf ~/$P ~/$G/config/local.dow4.tyranids.cfg"; fi
+if [ "${KEEP:-0}" != 1 ]; then $SSH "rm -rf ~/$P ~/$G/config/narfman0.dow4.tyranids.cfg"; fi
 echo "--- tyranids.log (head)"; head -60 "$OUT/tyranids/tyranids.log" 2>/dev/null | cut -c1-260
 exit $rc

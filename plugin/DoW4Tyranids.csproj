@@ -8,7 +8,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>DoW4Tyranids</AssemblyName>
     <RootNamespace>DoW4Tyranids</RootNamespace>
-    <Version>0.0.1</Version>
+    <Version>0.1.0</Version>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <NoWarn>$(NoWarn);CS0436;MSB3277;MSB3243</NoWarn>

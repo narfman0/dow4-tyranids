@@ -1,7 +1,7 @@
 #!/bin/bash
 # Install .NET 9 SDK, build patched Cpp2IL, fetch game binaries, dump diffable-cs + isil.
 set -euo pipefail
-S=/home/narfman0/.hermes/cache/scratch
+S=${DOW4_SCRATCH:-$HOME/.hermes/cache/scratch}
 cd $S/cpp2il
 if [ ! -x $S/dotnet9/dotnet ]; then
   curl -sSL https://dot.net/v1/dotnet-install.sh -o dotnet-install.sh

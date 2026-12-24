@@ -40,4 +40,4 @@ colours on Tyranid models (UA Leviathan paint); VFX/sounds are Ork; single-playe
    are compiled IL2CPP types, so build from existing ones or emulate with buffs.
 5. **More factions side by side:** the Faction7 pattern takes any value >= 7 (8, 9 ...), each riding a donor
    faction's rules with its own clones; Imperial Guard can use its own enum value 5 the same way.
-6. **Art upgrade:** SM2 sculpts (`notes/sm2-extraction.md`), team colour via Army Painter baking, own VFX/sounds.
+6. **Art upgrade:** better sculpts (private notes, not in this repo), team colour via Army Painter baking, own VFX/sounds.

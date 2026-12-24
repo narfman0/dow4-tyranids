@@ -183,6 +183,7 @@ namespace DoW4Tyranids
                             Researches++;
                             break;
                         case StratagemData st:
+                            SwapStratagemVfx(st, items);
                             st.Register();
                             Stratagems++;
                             break;
@@ -380,6 +381,110 @@ namespace DoW4Tyranids
         }
 
         static int _slotPatched, _stratLogged;
+
+        internal static string SurgeVfx = "vfx_statuseffect_electromancer";
+        internal static int VfxSwapped;
+
+        /// <summary>The Ork stratagems play the Waaagh! green fire screen effect (vfx_statuseffect_waaagh, baked colour,
+        /// cannot be tinted). On the twin it becomes another status effect (config SurgeVfx; "" = none).</summary>
+        static void SwapStratagemVfx(StratagemData st, List<Item> items)
+        {
+            try
+            {
+                var steps = st.Steps?._list;
+                if (steps == null) steps = new Il2CppSystem.Collections.Generic.List<StratagemStepData>();
+                StratagemData orig = null;
+                foreach (var it in items)
+                    if (it.Clone != null && it.Clone.Pointer == st.Pointer) orig = it.Src?.TryCast<StratagemData>();
+                var origActs = new HashSet<IntPtr>();
+                if (orig?.Steps?._list != null)
+                    foreach (var os in orig.Steps._list)
+                        if (os?.StepActions?._list != null)
+                            foreach (var oa in os.StepActions._list)
+                                if (oa != null) origActs.Add(oa.Pointer);
+                VisualEffectData repl = null;
+                if (!string.IsNullOrEmpty(SurgeVfx)) VisualEffectData.TryGetData(SurgeVfx, out repl);
+                foreach (var step in steps)
+                {
+                    var acts = step?.StepActions?._list;
+                    if (acts == null) continue;
+                    for (int i = acts.Count - 1; i >= 0; i--)
+                    {
+                        var vfx = acts[i]?.TryCast<PlayVfxEffectActionConfigData>();
+                        if (vfx == null) continue;
+                        var id = vfx.SimulationData?.NoTargetOverrideEffectIdentifier ?? vfx.NoTargetOverrideEffect?.name;
+                        if (id == null || id.IndexOf("waaagh", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        if (origActs.Contains(vfx.Pointer))
+                        {
+                            Plugin.Note($"hive: {st.name} vfx action shared with the Ork original, left alone");
+                            continue;
+                        }
+
+                        if (repl != null)
+                        {
+                            vfx.NoTargetOverrideEffect = repl;
+                            if (vfx.SimulationData != null) vfx.SimulationData.NoTargetOverrideEffectIdentifier = SurgeVfx;
+                        }
+                        else acts.RemoveAt(i);
+
+                        VfxSwapped++;
+                        Plugin.Note($"hive: {st.name} {id} -> {(repl != null ? SurgeVfx : "none")}");
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Plugin.Note("hive vfx swap: " + e.Message);
+            }
+
+            // the simulation's own copy (SimulationData.Sequences[].Steps[].Actions), baked from Steps in the editor
+            try
+            {
+                StratagemData orig = null;
+                foreach (var it in items)
+                    if (it.Clone != null && it.Clone.Pointer == st.Pointer) orig = it.Src?.TryCast<StratagemData>();
+                var origActs = new HashSet<IntPtr>();
+                if (orig?.SimulationData?.Sequences != null)
+                    foreach (var sq in orig.SimulationData.Sequences)
+                        if (sq?.Steps != null)
+                            foreach (var stp in sq.Steps)
+                                if (stp?.Actions != null)
+                                    foreach (var a in stp.Actions)
+                                        if (a != null) origActs.Add(a.Pointer);
+                var seqs = st.SimulationData?.Sequences;
+                Plugin.Note($"hive: {st.name} simulation sequences {(seqs == null ? -1 : seqs.Count)}");
+                if (seqs == null) return;
+                foreach (var sq in seqs)
+                {
+                    if (sq?.Steps == null) continue;
+                    foreach (var stp in sq.Steps)
+                    {
+                        if (stp?.Actions == null) continue;
+                        foreach (var a in stp.Actions)
+                        {
+                            Plugin.Note($"hive: {st.name} simulation action {a?.GetIl2CppType()?.FullName}");
+                            var v = a?.TryCast<KingArt.BattleLib.Data.Actions.PlayVfxEffectActionConfigSimulationData>();
+                            if (v == null || v.NoTargetOverrideEffectIdentifier == null ||
+                                v.NoTargetOverrideEffectIdentifier.IndexOf("waaagh", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                            if (origActs.Contains(v.Pointer))
+                            {
+                                Plugin.Note($"hive: {st.name} simulation vfx action shared with the Ork original, left alone");
+                                continue;
+                            }
+
+                            var was = v.NoTargetOverrideEffectIdentifier;
+                            v.NoTargetOverrideEffectIdentifier = string.IsNullOrEmpty(SurgeVfx) ? "" : SurgeVfx;
+                            VfxSwapped++;
+                            Plugin.Note($"hive: {st.name} simulation {was} -> {v.NoTargetOverrideEffectIdentifier}");
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Plugin.Note("hive sim vfx swap: " + e.Message);
+            }
+        }
 
         /// <summary>StratagemSystem.RegisterStratagem prefix (after the slot's whitelist check): Tyranid slots get the twin.</summary>
         public static void RegisterStratagem(ref string __0, BattleSlotId __1)

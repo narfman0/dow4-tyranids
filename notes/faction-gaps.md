@@ -44,13 +44,22 @@ walking in at 22 s), decompiled code, `~/workspace/dow4-assets/index.jsonl`.
 - **Effects** (`plugin/Tint.cs`): projectiles fired by Tyranid units are tinted hive purple
   (`ProjectileVisualPuppet.Init` postfix, restored when the pooled object serves an Ork).
 
+- **Waaagh! green fire** of the buff stratagem (Synaptic Surge = Banner Overcharge) on Tyranid units:
+  a per-model status-effect visual (`ModelInstanceVfxController._effectConfigs`, `VisualEffectConfiguration`
+  with `StatusEffectType` UnleashTheWaaagh 10 / WaaaghCry 21 / WaaaaghOverload 33) that samples the
+  hidden donor's skinned mesh, so hiding the donor never hid it, and its renderer lives in the VFX pool
+  (not under the donor, not near it). Dropped from the list (`Tint.FilterStatusVfx`: postfix on
+  `InitializeModelConfigs`/`InitializeVehicleConfigs`/`UpdateBattleSlotId` for `md_tyr_*` ids or
+  Tyranid slots, plus `Overlay.Create` via `ModelInstance.Vfx` for Hive twins with Ork model ids).
+  Verified g10u: stratagem fired, no green fire. The stratagem's own `PlayVfx` step is switched to
+  `vfx_statuseffect_electromancer` (config `SurgeVfx`); no visible result seen yet.
+
 ## Left
 - The unit bar's outer frame still shows Ork yellow/rust edges. It is not any Image/RawImage sprite
   under `InGameHud` (`UnitBar`'s own sprite is a 32x32 `Background` dummy, recoloured, no change),
   so probably a material/shader-drawn frame. Everything else in the HUD is purple (v12).
-- Donor-attached effects stay hidden (`Overlay.HideDonor`, `KeepDonorEffects` off): the Waaagh! /
-  Synaptic Surge status fire is a VFX graph with baked green that cannot be tinted (v04 photos), and
-  muzzle flashes sit at Ork gun bones. So the stratagem buff has no visual on Tyranid units.
+- Donor-attached effects stay hidden (`Overlay.HideDonor`, `KeepDonorEffects` off): muzzle flashes sit
+  at Ork gun bones. The stratagem buff has no Tyranid visual of its own on units.
 - Weapon/impact/footstep SFX are still Ork (`ImpactSFXAssignment`, weapon audio); ~330 UA SFX clips
   are already converted under `out/audio/sfx/`.
 - Pooled-VFX hooks with `Option<Int32>` params (AttachAndPlay*) were dropped while a native crash

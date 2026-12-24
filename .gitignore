@@ -7,3 +7,5 @@ build/
 plugin/bin/
 plugin/obj/
 __pycache__/
+dist/
+private/

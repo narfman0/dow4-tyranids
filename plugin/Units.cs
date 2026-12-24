@@ -187,6 +187,7 @@ namespace DoW4Tyranids
                 if (m.SimulationData.Pointer == srcM.SimulationData.Pointer) throw new Exception("shallow model clone");
                 m.name = m._identifier = $"md_tyr_{short_}" + (i == 0 ? "" : "_" + i);
                 ModelAlias[m._identifier] = srcM._identifier;
+                StatusVfx(m, srcM);
                 var ms = m.SimulationData;
                 int mh = ms._maxHealth;
                 ScaleInt(ms._skirmishOverrides, "OVERRIDE_KEY_Health", ref mh, spec.Hp);
@@ -237,6 +238,46 @@ namespace DoW4Tyranids
             }
 
             return n;
+        }
+
+        internal static bool DropOrkStatusVfx = true;
+        internal static int StatusVfxDropped;
+        static readonly HashSet<string> VfxLogged = new HashSet<string>();
+
+        /// <summary>Per-model status effect visuals (ModelData.VFXAssignments, e.g. the green Waaagh! fire of the buff
+        /// stratagem: baked colour, not tintable): logged once per entry, the Waaagh/Ork ones dropped from the clone.</summary>
+        static void StatusVfx(ModelData m, ModelData src)
+        {
+            try
+            {
+                var l = m.VFXAssignments;
+                if (l == null) return;
+                if (src.VFXAssignments != null && src.VFXAssignments.Pointer == l.Pointer)
+                {
+                    Plugin.Note($"units: {m.name} VFXAssignments shared with {src.name}, left alone");
+                    return;
+                }
+
+                for (int i = l.Count - 1; i >= 0; i--)
+                {
+                    var c = l[i];
+                    if (c == null) continue;
+                    string key = "";
+                    try { key = c.VisualEffect?.RuntimeKey?.ToString() ?? ""; } catch { }
+                    var desc = $"{c.Name} effect {c.EffectType} status {c.StatusEffectType} at {c.TargetTransform} key {key}";
+                    if (VfxLogged.Add(desc)) Plugin.Note($"units: vfx {src.name}: {desc}");
+                    var n = (c.Name ?? "").ToLowerInvariant();
+                    if (DropOrkStatusVfx && (int)c.StatusEffectType != 0 && (n.Contains("waaagh") || n.Contains("waagh") || n.Contains("overcharge") || n.Contains("banner")))
+                    {
+                        l.RemoveAt(i);
+                        StatusVfxDropped++;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Plugin.Note($"units: vfx {m.name}: {e.Message}");
+            }
         }
 
         static int SafeHp(UnitData u)

@@ -68,7 +68,7 @@ namespace DoW4Tyranids
         static readonly List<IntPtr> Drop = new List<IntPtr>();
         static float _now, _nextScan;
         static int _seed = 12345;
-        static float _nextPhoto = -1f;
+        static float _nextPhoto = -1f, _galleryPatience = -1f, _galleryDump;
         static int _photoN;
         static readonly Dictionary<string, int> Photographed = new Dictionary<string, int>();
         static readonly List<Vector3> RecentDeaths = new List<Vector3>();
@@ -144,6 +144,8 @@ namespace DoW4Tyranids
             {
             }
 
+            // gallery: the donor's renderers are switched off by the game's culling when off screen; keep ours
+            if (Gallery) return false;
             int on = 0;
             foreach (var r in inst.Hidden)
             {
@@ -345,6 +347,17 @@ namespace DoW4Tyranids
                 Seed = _seed = _seed * 1103515245 + 12345, LastPos = root.position,
             };
             Voices.Warm(spec.Name);
+            // Ork status effect visuals (Waaagh! fire) of this donor: off, whatever model id it has
+            try
+            {
+                var mi = go.GetComponent<KingArt.Dow.Pool.ModelInstance>();
+                if (mi != null && mi.Vfx != null) Tint.FilterStatusVfxOf(mi.Vfx, true);
+            }
+            catch (Exception e)
+            {
+                Plugin.Note("overlay: status vfx filter: " + e.Message);
+            }
+
             var holder = new GameObject("tyr_overlay_" + spec.Name);
             holder.transform.SetParent(root, false);
             float s = m.Height > 0.01f ? spec.Height / m.Height : 1f;
@@ -980,6 +993,79 @@ namespace DoW4Tyranids
             }
         }
 
+        internal static bool Gallery;
+
+        static bool RendererBounds(Instance i, ref Bounds b, ref bool any)
+        {
+            if (i.Holder == null) return false;
+            foreach (var r in i.Holder.GetComponentsInChildren<Renderer>(false))
+            {
+                if (r == null || !r.enabled) continue;
+                if (!any)
+                {
+                    b = r.bounds;
+                    any = true;
+                }
+                else b.Encapsulate(r.bounds);
+            }
+
+            return any;
+        }
+
+        /// <summary>Gallery framing: the model (or its whole squad) from its renderer bounds, from the side with the
+        /// fewest other Tyranid models in the line of sight, 25 degrees up.</summary>
+        static void Frame(Instance best, out Vector3 target, out Vector3 camPos)
+        {
+            var squad = new List<Instance>();
+            foreach (var o in Instances.Values)
+                if (o.Shown && o.Root != null && o.Spec.Name == best.Spec.Name && (o.Root.position - best.Root.position).sqrMagnitude < 144f)
+                    squad.Add(o);
+            var b = new Bounds(best.Root.position, Vector3.one * Math.Max(best.Spec.Height, 1f));
+            bool any = false;
+            foreach (var o in squad) RendererBounds(o, ref b, ref any);
+            target = b.center;
+            float radius = Math.Max(b.extents.magnitude, 1f);
+            float dist = radius / Mathf.Sin(15f * Mathf.Deg2Rad) * 0.72f;
+            // obstacles: every other overlay as a sphere
+            var obst = new List<(Vector3 c, float r)>();
+            foreach (var o in Instances.Values)
+            {
+                if (!o.Shown || o.Root == null || squad.Contains(o)) continue;
+                var c = o.Root.position;
+                if ((c - target).sqrMagnitude > (dist + 30f) * (dist + 30f)) continue;
+                float h = Math.Max(o.Spec.Height, 0.5f);
+                obst.Add((c + Vector3.up * (0.5f * h), 0.6f * h + 0.5f));
+            }
+
+            var fwd = best.Root.forward;
+            fwd.y = 0f;
+            if (fwd.sqrMagnitude < 1e-4f) fwd = Vector3.forward;
+            fwd.Normalize();
+            float bestScore = float.MaxValue;
+            camPos = target + fwd * dist;
+            for (int k = 0; k < 16; k++)
+            {
+                float ang = 35f + k * 22.5f; // start front-right three-quarter view
+                var hd = Quaternion.AngleAxis(ang, Vector3.up) * fwd;
+                var dir = (hd * Mathf.Cos(25f * Mathf.Deg2Rad) + Vector3.up * Mathf.Sin(25f * Mathf.Deg2Rad)).normalized;
+                var cp = target + dir * dist;
+                float score = k * 0.01f;
+                foreach (var (c, r) in obst)
+                {
+                    // distance from the obstacle centre to the camera->target segment
+                    var seg = target - cp;
+                    float t = Mathf.Clamp01(Vector3.Dot(c - cp, seg) / seg.sqrMagnitude);
+                    float d = (cp + seg * t - c).magnitude;
+                    if (d < r + 0.3f * radius) score += 1f + (r - d) / r;
+                }
+
+                if (score < bestScore)
+                {
+                    bestScore = score;
+                    camPos = cp;
+                }
+            }
+        }
         static GameObject _camGo;
         static Camera _cam;
         static RenderTexture _rt;
@@ -997,6 +1083,9 @@ namespace DoW4Tyranids
             foreach (var inst in Instances.Values)
             {
                 if (!inst.Shown || inst.Holder == null) continue;
+                // gallery: only models not yet taken, standing still (moving ones are taken in a second round)
+                if (Gallery && Photographed.ContainsKey(inst.Spec.Name)) continue;
+                if (Gallery && inst.State != Anim.Idle && (_galleryPatience < 0f || _now < _galleryPatience)) continue;
                 Photographed.TryGetValue(inst.Spec.Name, out var n);
                 if (n < bestN)
                 {
@@ -1005,6 +1094,17 @@ namespace DoW4Tyranids
                 }
             }
 
+            if (Gallery && best == null && _galleryPatience < 0f) _galleryPatience = _now + 20f;
+            if (Gallery && best == null && _now > _galleryDump)
+            {
+                _galleryDump = _now + 15f;
+                var seen = new HashSet<string>();
+                var sb = new System.Text.StringBuilder("gallery: waiting; not yet taken:");
+                foreach (var inst in Instances.Values)
+                    if (!Photographed.ContainsKey(inst.Spec.Name) && seen.Add(inst.Spec.Name))
+                        sb.Append($" {inst.Spec.Name}(shown {inst.Shown}, holder {inst.Holder != null}, state {inst.State}, at {(inst.Root == null ? "-" : inst.Root.position.ToString("F0"))})");
+                Plugin.Note(sb.ToString());
+            }
             if (best != null) Photographed[best.Spec.Name] = bestN + 1;
             if (best == null) return;
             try
@@ -1018,21 +1118,91 @@ namespace DoW4Tyranids
                     _cam.fieldOfView = 30f;
                     _cam.nearClipPlane = 0.1f;
                     _cam.farClipPlane = 600f;
-                    _rt = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
+                    _rt = Gallery ? new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32) : new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
+                    if (Gallery) _rt.antiAliasing = 4;
                     _rt.Create();
                     _cam.targetTexture = _rt;
                 }
 
-                var target = best.Root.position;
-                float h = Math.Max(best.Spec.Height, 1f);
-                var fwd = best.Root.forward;
-                var side = best.Root.right;
-                var dir = (fwd * 0.8f + side * 0.6f).normalized;
-                if ((_photoN & 1) == 1) dir = (side * 1f - fwd * 0.2f).normalized;
-                float dist = 3.5f * h + 4f;
-                _camGo.transform.position = target + dir * dist + Vector3.up * (1.2f * h + 2f);
-                _camGo.transform.LookAt(target + Vector3.up * (0.45f * h));
-                _cam.Render();
+                // the game camera's layers: helper meshes (InvisibleFloorHeight placeholders under Ork buildings) sit
+                // on layers it never draws; with everything on they came out as white quads
+                if (Camera.main != null) _cam.cullingMask = Camera.main.cullingMask;
+
+                Vector3 target, camPos;
+                if (Gallery) Frame(best, out target, out camPos);
+                else
+                {
+                    target = best.Root.position;
+                    float h = Math.Max(best.Spec.Height, 1f);
+                    var fwd = best.Root.forward;
+                    var side = best.Root.right;
+                    var dir = (fwd * 0.8f + side * 0.6f).normalized;
+                    if ((_photoN & 1) == 1) dir = (side * 1f - fwd * 0.2f).normalized;
+                    float dist = 3.5f * h + 4f;
+                    camPos = target + dir * dist + Vector3.up * (1.2f * h + 2f);
+                    target += Vector3.up * (0.45f * h);
+                }
+
+                // gallery: the game's own camera (its HDRP settings draw decals and lighting right), put back at once
+                var main = Gallery && Plugin.PhotoMainCam ? Camera.main : null;
+                Camera cam = main != null ? main : _cam;
+                Vector3 oldPos = default;
+                Quaternion oldRot = default;
+                RenderTexture oldRt = null;
+                float oldFov = 0f;
+                if (main != null)
+                {
+                    oldPos = main.transform.position;
+                    oldRot = main.transform.rotation;
+                    oldRt = main.targetTexture;
+                    oldFov = main.fieldOfView;
+                    main.targetTexture = _rt;
+                    main.fieldOfView = 30f;
+                }
+
+                cam.transform.position = camPos;
+                cam.transform.LookAt(target);
+                // gallery: decal meshes draw as white quads in our camera (no decal pass): off for the shot
+                var decals = new List<Renderer>();
+                if (Gallery && main == null)
+                    foreach (var r in UnityEngine.Object.FindObjectsOfType<MeshRenderer>())
+                    {
+                        if (r == null || !r.enabled) continue;
+                        var m = r.sharedMaterial;
+                        if (m == null || m.shader == null || m.shader.name.IndexOf("Decal", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        if ((r.bounds.center - target).sqrMagnitude > 120f * 120f) continue;
+                        r.enabled = false;
+                        decals.Add(r);
+                    }
+
+                var projectors = new List<UnityEngine.Rendering.HighDefinition.DecalProjector>();
+                if (Gallery && main == null)
+                    foreach (var dp in UnityEngine.Object.FindObjectsOfType<UnityEngine.Rendering.HighDefinition.DecalProjector>())
+                    {
+                        if (dp == null || !dp.enabled || (dp.transform.position - target).sqrMagnitude > 120f * 120f) continue;
+                        dp.enabled = false;
+                        projectors.Add(dp);
+                    }
+
+                try
+                {
+                    cam.Render();
+                }
+                finally
+                {
+                    foreach (var r in decals)
+                        if (r != null) r.enabled = true;
+                    foreach (var dp in projectors)
+                        if (dp != null) dp.enabled = true;
+                    if (main != null)
+                    {
+                        main.transform.position = oldPos;
+                        main.transform.rotation = oldRot;
+                        main.targetTexture = oldRt;
+                        main.fieldOfView = oldFov;
+                    }
+                }
+
                 var prev = RenderTexture.active;
                 RenderTexture.active = _rt;
                 var tex = new Texture2D(_rt.width, _rt.height, TextureFormat.RGB24, false);

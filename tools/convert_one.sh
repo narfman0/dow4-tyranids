@@ -6,9 +6,9 @@
 # see notes/ua-tyranids.md) so blender_dow resolves textures through the same module chain as the game.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-SCR=/home/narfman0/.hermes/cache/scratch/ua
+SCR=${DOW4_SCRATCH:-$HOME/.hermes/cache/scratch}/ua
 DOWROOT="$SCR/dowroot"
-BLENDER=${BLENDER:-/home/narfman0/.cache/campaign-shots/blender-5.3.1-linux-x64/blender}
+BLENDER=${BLENDER:-$HOME/.cache/campaign-shots/blender-5.3.1-linux-x64/blender}
 MOD=$1; REL=$2; NAME=$3; TCN=${4:-Leviathan}; shift 3; [ $# -gt 0 ] && shift
 case "$MOD" in
   Tyranids_Art) LOADER_ROOT="$DOWROOT/Tyranids"; DATA="$DOWROOT/Tyranids_Art/Data" ;;

@@ -7,10 +7,10 @@
 #      ua_convert.py's factory reset reinstalls the addon's Pillow wheel in place.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-SCR=/home/narfman0/.hermes/cache/scratch/ua
+SCR=${DOW4_SCRATCH:-$HOME/.hermes/cache/scratch}/ua
 DOWROOT=${DOWROOT:-$SCR/dowroot2}
 BRES=${BRES:-$SCR/bres}
-BLENDER=${BLENDER:-/home/narfman0/.cache/campaign-shots/blender-5.3.1-linux-x64/blender}
+BLENDER=${BLENDER:-$HOME/.cache/campaign-shots/blender-5.3.1-linux-x64/blender}
 WHM=$(realpath "$1"); OUT=$(realpath -m "$2"); TC=$(realpath "$3"); shift 3
 mkdir -p "$(dirname "$OUT")" "$SCR/run"
 cd "$SCR/run"

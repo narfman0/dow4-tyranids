@@ -16,13 +16,14 @@ namespace DoW4Tyranids
     /// player's units (overlay on the hidden donor puppet, own skeleton and clips) and renames them.
     /// Models and clips live in BepInEx/plugins/DoW4Tyranids/models/*.tyrm, the donor->model table in mapping.json.
     /// </summary>
-    [BepInPlugin("local.dow4.tyranids", "DoW4 Tyranids", "0.0.1")]
+    [BepInPlugin("narfman0.dow4.tyranids", "DoW4 Tyranids", "0.1.0")]
     public sealed class Plugin : BasePlugin
     {
         internal static ManualLogSource Log;
         internal static string Dir, DebugDir;
         internal static bool CensusOn;
         internal static float PhotoEvery, PhotoFirst;
+        internal static bool PhotoMainCam;
         internal static int PhotoMax;
         static readonly HashSet<int> ConfigSlots = new HashSet<int>();
         static StreamWriter _log;
@@ -41,6 +42,7 @@ namespace DoW4Tyranids
             {
                 if (int.TryParse(s, out var n)) Lobby.ForceInLobby.Add(n);
             }
+            Hive.SurgeVfx = Config.Bind("Faction", "SurgeVfx", "vfx_statuseffect_electromancer", "Screen effect of the Tyranid buff stratagem (the Ork one is the green Waaagh! fire); empty = none.").Value;
             Hive.Trace = Config.Bind("Test", "HiveTrace", false, "Test: log every twin copy (native crash hunting).").Value;
             Tint.On = !Config.Bind("Test", "NoTint", false, "Test: no hive colours on effects.").Value;
             Voices.On = !Config.Bind("Test", "NoVoices", false, "Test: Ork voices.").Value;
@@ -48,7 +50,7 @@ namespace DoW4Tyranids
             Hive.NoAbilities = Config.Bind("Test", "HiveNoAbilities", false, "Test: no ability twins.").Value;
             Probe.On = Config.Bind("Test", "Probe", false, "Test: investigation dumps (debug/probe_*.txt) and fire every stratagem of the spawn slot.").Value;
             DataDump.On = Config.Bind("Test", "DumpOrk", false, "Test: write Ork data with the ids inside to debug/orkdump.txt.").Value;
-            CensusOn = Config.Bind("Test", "Census", true, "Log every puppet type seen (debug/tyranids.log).").Value;
+            CensusOn = Config.Bind("Test", "Census", false, "Log every puppet type seen (debug/tyranids.log).").Value;
             PhotoEvery = Config.Bind("Test", "PhotoEvery", 0f, "Seconds between close-up pictures of Tyranid units (debug/photo_*.png); 0 = off.").Value;
             PhotoFirst = Config.Bind("Test", "PhotoFirst", 40f, "Seconds into a battle before the first picture.").Value;
             PhotoMax = Config.Bind("Test", "PhotoMax", 12, "Pictures per launch.").Value;
@@ -89,6 +91,17 @@ namespace DoW4Tyranids
                 SpawnTest.EnemyX = ex;
                 SpawnTest.EnemyY = ey;
             }
+            foreach (var pp in Config.Bind("Test", "UnitPositions", "", "Test: x;y|x;y... per spawned unit (else a grid at SpawnPos).").Value
+                         .Split('|', StringSplitOptions.RemoveEmptyEntries))
+            {
+                var xy = pp.Split(';');
+                if (xy.Length == 2 && float.TryParse(xy[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var ux) &&
+                    float.TryParse(xy[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var uy))
+                    SpawnTest.UnitPositions.Add((ux, uy));
+            }
+
+            PhotoMainCam = Config.Bind("Test", "PhotoMainCam", false, "Test: gallery photos through the game's camera (decals right, but motion blur).").Value;
+            Overlay.Gallery = Config.Bind("Test", "PhotoGallery", false, "Test: photos for a gallery: one per model, 1920x1080, squads framed whole, idle preferred.").Value;
             SpawnTest.At = Config.Bind("Test", "SpawnAt", 30f, "Test: seconds into the battle.").Value;
             var sp = Config.Bind("Test", "SpawnPos", "0;0", "Test: x;y map position.").Value.Split(';');
             if (sp.Length == 2)
@@ -97,7 +110,7 @@ namespace DoW4Tyranids
                 float.TryParse(sp[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out SpawnTest.Y);
             }
 
-            Note($"DoW4 Tyranids 0.0.1, enabled {enabled}, test slots [{string.Join(",", ConfigSlots)}]");
+            Note($"DoW4 Tyranids {typeof(Plugin).Assembly.GetName().Version?.ToString(3)}, enabled {enabled}, test slots [{string.Join(",", ConfigSlots)}]");
             if (!enabled) return;
             try
             {
@@ -110,7 +123,7 @@ namespace DoW4Tyranids
                 return;
             }
 
-            var h = new Harmony("local.dow4.tyranids");
+            var h = new Harmony("narfman0.dow4.tyranids");
             // Per-frame tick: the application update (VehicleSystem.Interpolate postfixes never fired here).
             var upd = Type.GetType("KingArt.GameCore.Internal.ApplicationUpdater.ApplicationUpdateBehaviour, KingArt.GameCore.Internal", false);
             if (upd != null) Hook(h, upd, "Update", postfix: nameof(Hooks.Update));

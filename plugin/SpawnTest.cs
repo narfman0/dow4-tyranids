@@ -11,6 +11,7 @@ namespace DoW4Tyranids
         internal static string[] Structures = Array.Empty<string>();
         internal static float StructX, StructY, StructGap = 32f;
         internal static List<(float x, float y)> StructPositions = new List<(float, float)>();
+        internal static List<(float x, float y)> UnitPositions = new List<(float, float)>();
         internal static int Slot = 1;
         internal static float At = 30f, X, Y;
         internal static string[] Enemies = Array.Empty<string>();
@@ -134,7 +135,9 @@ namespace DoW4Tyranids
             {
                 try
                 {
-                    var pos = new Vectrics.Vector2D(X + (k % 4) * 9f, Y + (k / 4) * 9f);
+                    var pos = k < UnitPositions.Count
+                        ? new Vectrics.Vector2D(UnitPositions[k].x, UnitPositions[k].y)
+                        : new Vectrics.Vector2D(X + (k % 4) * 9f, Y + (k / 4) * 9f);
                     Lobby.CurrentGame.SpawnUnit(u, (BattleSlotId)Slot, 0, pos, 0f, 1f, KingArt.BattleLib.Messages.Public.EntitySpawnedSource.Production, 1f);
                     Plugin.Note($"spawned {u} for slot {Slot} at {pos.X:0},{pos.Y:0}");
                 }

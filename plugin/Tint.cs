@@ -265,7 +265,60 @@ namespace DoW4Tyranids
                 Plugin.Note("tint: projectile Init: " + e.Message);
             }
 
+            var mc = typeof(KingArt.Dow.Pool.ModelInstanceVfxController);
+            foreach (var name in new[] { "UpdateBattleSlotId", "InitializeModelConfigs", "InitializeVehicleConfigs" })
+                try
+                {
+                    h.Patch(HarmonyLib.AccessTools.Method(mc, name), postfix: new HarmonyLib.HarmonyMethod(typeof(Tint), nameof(FilterStatusVfx)));
+                    n++;
+                }
+                catch (Exception e)
+                {
+                    Plugin.Note($"tint: ModelInstanceVfxController.{name}: {e.Message}");
+                }
+
             Plugin.Note($"tint: {n} effect hooks");
+        }
+
+        // Ork status effect visuals on Tyranid models (the Waaagh! green fire of the buff stratagem samples the hidden
+        // donor's skinned mesh, so hiding the donor does not hide it): dropped from the model's effect list.
+        internal static int StatusDropped;
+        static int _filterCalls;
+        static readonly HashSet<string> StatusLogged = new HashSet<string>();
+        static readonly HashSet<int> WaaaghTypes = new HashSet<int> { 10, 21, 33 }; // UnleashTheWaaagh, WaaaghCry, WaaaaghOverload
+
+        public static void FilterStatusVfx(KingArt.Dow.Pool.ModelInstanceVfxController __instance) => FilterStatusVfxOf(__instance, false);
+
+        internal static void FilterStatusVfxOf(KingArt.Dow.Pool.ModelInstanceVfxController __instance, bool known)
+        {
+            try
+            {
+                int slot = __instance._battleSlotId;
+                var l = __instance._effectConfigs;
+                var id = __instance._identifier ?? "";
+                // unit clones are md_tyr_* (slot not known yet when the configs are built); Hive twins of other Ork
+                // units keep Ork model ids and are caught when their slot arrives (UpdateBattleSlotId)
+                if (!known && !id.StartsWith("md_tyr_", StringComparison.Ordinal) && (slot <= 0 || !Plugin.IsTyranidSlot(slot))) return;
+                if (l == null) return;
+                for (int i = l.Count - 1; i >= 0; i--)
+                {
+                    var c = l[i];
+                    if (c == null) continue;
+                    int st = (int)c.StatusEffectType;
+                    var n = c.Name ?? "";
+                    if (StatusLogged.Add(__instance._identifier + "|" + n + "|" + st))
+                        Plugin.Note($"tint: {__instance._identifier} slot {slot} effect '{n}' type {c.EffectType} status {c.StatusEffectType}");
+                    if (WaaaghTypes.Contains(st) || n.IndexOf("waaagh", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        l.RemoveAt(i);
+                        StatusDropped++;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                if (StatusLogged.Add("err")) Plugin.Note("tint status vfx: " + e.Message);
+            }
         }
 
         // ---- Ork decals (hero selection circle) on Tyranid units: purple copy of the material
@@ -375,6 +428,6 @@ namespace DoW4Tyranids
             return tex;
         }
 
-        internal static string Status() => $"tint {Objects}/{Restored}, decals {Decals}";
+        internal static string Status() => $"tint {Objects}/{Restored}, decals {Decals}, status-vfx dropped {StatusDropped}";
     }
 }
