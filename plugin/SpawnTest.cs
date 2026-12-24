@@ -13,13 +13,17 @@ namespace DoW4Tyranids
         internal static List<(float x, float y)> StructPositions = new List<(float, float)>();
         internal static int Slot = 1;
         internal static float At = 30f, X, Y;
+        internal static string[] Enemies = Array.Empty<string>();
+        internal static int EnemySlot = 4;
+        internal static float EnemyAt = 20f, EnemyX, EnemyY;
         static float _t;
-        static bool _done;
+        static bool _done, _enemies;
 
         public static void Reset()
         {
             _t = 0f;
             _done = false;
+            _enemies = false;
             _census = false;
         }
 
@@ -81,6 +85,27 @@ namespace DoW4Tyranids
             {
                 _census = true;
                 SceneCensus();
+            }
+
+            if (!_enemies && Enemies.Length > 0 && _t >= EnemyAt)
+            {
+                _enemies = true;
+                int e = 0;
+                foreach (var u in Enemies)
+                {
+                    try
+                    {
+                        var pos = new Vectrics.Vector2D(EnemyX + (e % 3) * 8f, EnemyY + (e / 3) * 8f);
+                        Lobby.CurrentGame.SpawnUnit(u, (BattleSlotId)EnemySlot, 0, pos, 0f, 1f, KingArt.BattleLib.Messages.Public.EntitySpawnedSource.Production, 1f);
+                        Plugin.Note($"spawned enemy {u} for slot {EnemySlot} at {pos.X:0},{pos.Y:0}");
+                    }
+                    catch (Exception ex)
+                    {
+                        Plugin.Note($"spawn enemy {u} failed: {ex.Message}");
+                    }
+
+                    e++;
+                }
             }
 
             if (_done || _t < At) return;

@@ -344,6 +344,7 @@ namespace DoW4Tyranids
                 Donor = go, Ptr = go.Pointer, Info = info, Vpc = vpc, Entity = entity, Slot = slot, Id = id, Spec = spec, M = m, Root = root,
                 Seed = _seed = _seed * 1103515245 + 12345, LastPos = root.position,
             };
+            Voices.Warm(spec.Name);
             var holder = new GameObject("tyr_overlay_" + spec.Name);
             holder.transform.SetParent(root, false);
             float s = m.Height > 0.01f ? spec.Height / m.Height : 1f;
@@ -413,23 +414,62 @@ namespace DoW4Tyranids
             inst.Holder.transform.localPosition = new Vector3(0f, inst.Spec.Lift - inst.Spec.Height * (1f - f), 0f);
         }
 
+        static readonly Dictionary<IntPtr, bool> EffectKeep = new Dictionary<IntPtr, bool>();
+
+        /// <summary>Particle/VFX renderers on the donor that may stay visible, tinted by Tint. Off (KeepDonorEffects): the
+        /// Ork status effects (Waaagh! green fire of the stratagem buff) are VFX graphs with baked colours that cannot be
+        /// tinted, and muzzle flashes sit at the Ork gun bones, so every donor effect stays hidden.</summary>
+        internal static bool KeepDonorEffects;
+
+        static bool KeepEffect(Renderer r, Transform root)
+        {
+            if (!KeepDonorEffects) return false;
+            if (EffectKeep.TryGetValue(r.Pointer, out var keep)) return keep;
+            var tn = r.GetIl2CppType().Name;
+            keep = false;
+            if (tn == "ParticleSystemRenderer" || tn == "VFXRenderer")
+            {
+                keep = true;
+                for (var t = r.transform; t != null && t != root; t = t.parent)
+                {
+                    var n = t.name.ToLowerInvariant();
+                    if (n.Contains("exhaust") || n.Contains("smoke") || n.Contains("skid") || n.Contains("trail") || n.Contains("tire") ||
+                        n.Contains("tyre") || n.Contains("dust") || n.Contains("_vfx_config") || n.Contains("wheel") || n.Contains("track"))
+                    {
+                        keep = false;
+                        break;
+                    }
+                }
+            }
+
+            if (EffectKeep.Count > 20000) EffectKeep.Clear();
+            EffectKeep[r.Pointer] = keep;
+            return keep;
+        }
+
         static void HideDonor(Instance inst)
         {
             var rs = inst.Root.GetComponentsInChildren<Renderer>(true);
             foreach (var r in rs)
             {
                 if (r == null || r.Pointer == inst.SmrPtr) continue;
-                if (!r.forceRenderingOff)
+                if (r.forceRenderingOff) continue;
+                if (KeepEffect(r, inst.Root))
                 {
-                    r.forceRenderingOff = true;
-                    inst.Hidden.Add(r);
+                    if (Tint.On) Tint.UnderTyranid(r, inst.Root);
+                    continue;
                 }
+
+                r.forceRenderingOff = true;
+                inst.Hidden.Add(r);
             }
 
-            // VFX Graph effects of the donor (Ork exhaust, tyre skid marks: their decal output ignores forceRenderingOff and drew white quads)
+            // vehicle VFX graphs (exhaust, tyre skid marks: their decal output ignores forceRenderingOff and drew white quads)
             foreach (var ve in inst.Root.GetComponentsInChildren<UnityEngine.VFX.VisualEffect>(true))
             {
                 if (ve == null || !ve.enabled) continue;
+                var r = ve.GetComponent<Renderer>();
+                if (r != null && KeepEffect(r, inst.Root)) continue;
                 ve.enabled = false;
                 inst.HiddenVfx.Add(ve);
             }

@@ -79,7 +79,8 @@ namespace DoW4Tyranids
 
         static readonly (string from, string to)[] Words =
         {
-            ("Waaagh! Banners", "Synapse Spires"), ("Waaagh! Banner", "Synapse Spire"), ("Da Waaagh!", "the Hive Mind"), ("Waaagh!", "Synapse"), ("Waaagh", "Synapse"),
+            ("Waaagh! Banners", "Synapse Spires"), ("Waaagh! Banner", "Synapse Spire"), ("Da Waaagh!", "the Hive Mind"), ("WAAAGH!", "BIOMASS"), ("WAAAGH", "BIOMASS"), ("Waaagh!", "Biomass"), ("Waaagh", "Biomass"),
+            ("Banner Overcharge", "Synaptic Surge"), ("Overcharge", "Surge"), ("More Dakka", "Bio-acid Volley"),
             ("Rok Drop", "Mycetic Spore Drop"), ("from orbit", "from the hive ship"), ("Bomb Squigs", "Spore Mines"), ("Bomb Squig", "Spore Mine"),
             ("Squigs", "Rippers"), ("Squig", "Ripper"), ("Boyz", "Gaunts"), ("Mekboyz", "Biomorphs"), ("Mekboy", "Biomorph"), ("Warboss", "Hive Tyrant"),
             ("Orks", "Tyranids"), ("Ork", "Tyranid"), ("ladz", "brood"), ("Loot", "Devour"), ("loot", "devour"),

@@ -41,6 +41,11 @@ namespace DoW4Tyranids
             {
                 if (int.TryParse(s, out var n)) Lobby.ForceInLobby.Add(n);
             }
+            Hive.Trace = Config.Bind("Test", "HiveTrace", false, "Test: log every twin copy (native crash hunting).").Value;
+            Tint.On = !Config.Bind("Test", "NoTint", false, "Test: no hive colours on effects.").Value;
+            Voices.On = !Config.Bind("Test", "NoVoices", false, "Test: Ork voices.").Value;
+            Biomass.On = !Config.Bind("Test", "NoBiomass", false, "Test: Ork Waaagh income.").Value;
+            Hive.NoAbilities = Config.Bind("Test", "HiveNoAbilities", false, "Test: no ability twins.").Value;
             Probe.On = Config.Bind("Test", "Probe", false, "Test: investigation dumps (debug/probe_*.txt) and fire every stratagem of the spawn slot.").Value;
             DataDump.On = Config.Bind("Test", "DumpOrk", false, "Test: write Ork data with the ids inside to debug/orkdump.txt.").Value;
             CensusOn = Config.Bind("Test", "Census", true, "Log every puppet type seen (debug/tyranids.log).").Value;
@@ -73,6 +78,17 @@ namespace DoW4Tyranids
             }
 
             SpawnTest.Slot = Config.Bind("Test", "SpawnSlot", 1, "Test: slot that gets them.").Value;
+            SpawnTest.Enemies = Config.Bind("Test", "EnemyUnits", "", "Test: enemy unit ids to spawn next to the test units (comma-separated).").Value
+                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+            SpawnTest.EnemySlot = Config.Bind("Test", "EnemySlot", 4, "Test: slot of the enemy test units.").Value;
+            SpawnTest.EnemyAt = Config.Bind("Test", "EnemyAt", 20f, "Test: seconds into the battle for the enemy units.").Value;
+            var ep = Config.Bind("Test", "EnemyPos", "0;0", "Test: x;y of the enemy test units.").Value.Split(';');
+            if (ep.Length == 2 && float.TryParse(ep[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var ex) &&
+                float.TryParse(ep[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var ey))
+            {
+                SpawnTest.EnemyX = ex;
+                SpawnTest.EnemyY = ey;
+            }
             SpawnTest.At = Config.Bind("Test", "SpawnAt", 30f, "Test: seconds into the battle.").Value;
             var sp = Config.Bind("Test", "SpawnPos", "0;0", "Test: x;y map position.").Value.Split(';');
             if (sp.Length == 2)
@@ -103,9 +119,13 @@ namespace DoW4Tyranids
             HookRefreshId(h);
             Hook(h, typeof(KingArt.Localization.Internal.Text.LocalizationTextManager), "LocalizeString", prefix: nameof(Names.LocalizeKey), postfix: nameof(Names.Localize), cls: typeof(Names));
             Names.Load(Dir);
+            Voices.Load(Dir);
             Units.Load(Dir);
             Units.Install(h);
             Hive.Install(h);
+            Biomass.Install(h);
+            Voices.Install(h);
+            Tint.Install(h);
             if (!Config.Bind("Test", "NoLobbyFaction", false, "Test: no Tyranids entry in the lobby faction list.").Value) Faction7.Install(h);
             Cards.Init();
             Hook(h, typeof(KingArt.Ui.Public.MVVM.ImageBinding), "OnPropertyChanged", prefix: nameof(Cards.OnPropertyChanged), cls: typeof(Cards));
@@ -152,6 +172,7 @@ namespace DoW4Tyranids
 
         internal static bool IsConfigSlot(int slot) => ConfigSlots.Contains(slot);
         internal static bool AnyConfigSlot => ConfigSlots.Count > 0;
+        internal static bool AnyTyranids => Lobby.CurrentGame != null && (Lobby.BattleSlotCount > 0 || ConfigSlots.Count > 0);
         internal static bool IsTyranidSlot(int slot) => Lobby.IsBattleSlot(slot) || ConfigSlots.Contains(slot);
 
         /// <summary>Ork texts read as Tyranid ones while the local player plays Tyranids.</summary>
@@ -194,12 +215,15 @@ namespace DoW4Tyranids
                 SpawnTest.Tick(UnityEngine.Time.deltaTime);
                 Probe.Tick(UnityEngine.Time.deltaTime);
                 Hud.Tick(UnityEngine.Time.deltaTime);
+                Voices.Tick();
+                Tint.DecalTick(UnityEngine.Time.time);
+                Tint.CheckAttached(UnityEngine.Time.time);
                 _ms += (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
                 _ticks++;
                 if (UnityEngine.Time.realtimeSinceStartup > _nextStatus)
                 {
                     _nextStatus = UnityEngine.Time.realtimeSinceStartup + 20f;
-                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame ({Overlay.ProfReport(_ticks - _lastTicks)}), faction7 listed {Faction7.Listed} asked {Faction7.Asked}, hive {Hive.Units_}u/{Hive.Structures}s spawns {Hive.SpawnsTranslated} args {Hive.ArgsTranslated}, ai {Units.AiMapped}/{Units.BbMapped} tags {Units.TagMapped}, model hooks {Overlay.Hooked}, links {Overlay.LinkedCount}, scan finds {Overlay.ScanFound}, local slot {Lobby.LocalSlot} renaming {Plugin.RenameActive}, names {Names.Replaced}, hud {Hud.Swapped}/{Hud.Scans}, cards {Cards.Replaced}/{Cards.SyncLoads}/{Cards.AsyncLoads}");
+                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame ({Overlay.ProfReport(_ticks - _lastTicks)}), faction7 listed {Faction7.Listed} asked {Faction7.Asked}, hive {Hive.Units_}u/{Hive.Structures}s spawns {Hive.SpawnsTranslated} args {Hive.ArgsTranslated}, ai {Units.AiMapped}/{Units.BbMapped} tags {Units.TagMapped}, model hooks {Overlay.Hooked}, links {Overlay.LinkedCount}, scan finds {Overlay.ScanFound}, local slot {Lobby.LocalSlot} renaming {Plugin.RenameActive}, names {Names.Replaced}, hud {Hud.Swapped}/{Hud.Scans}, {Biomass.Status()}, {Voices.Status()}, {Tint.Status()}, cards {Cards.Replaced}/{Cards.SyncLoads}/{Cards.AsyncLoads}");
                     _ms = 0;
                     _lastTicks = _ticks;
                 }

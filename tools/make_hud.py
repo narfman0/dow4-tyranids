@@ -7,7 +7,7 @@ Output: out/hud/tyr/<same name>.png, loaded by plugin/Hud.cs for a Tyranid local
 
 - frames: Ork hazard yellow/orange -> hive purple, rust -> bone; greys kept
 - Ork glyph emblems (resource header, stratagem head icon) -> the faction badge (out/cards/faction.png)
-- the WAAAGH! letter meter (7 letters, each a fill / silhouette / overlay / VFX sprite) -> SYNAPSE
+- the WAAAGH! letter meter (7 letters, each a fill / silhouette / overlay / VFX sprite) -> BIOMASS
 usage: tools/make_hud.py
 """
 import glob
@@ -21,7 +21,7 @@ SRC = os.path.join(ROOT, "out/hud/ork")
 DST = os.path.join(ROOT, "out/hud/tyr")
 BADGE = os.path.join(ROOT, "out/cards/faction.png")
 FONT = "/usr/share/fonts/google-noto/NotoSans-CondensedBlack.ttf"
-LETTERS = {"W": "S", "A1": "Y", "A2": "N", "A3": "A", "G": "P", "H": "S", "Exclamation": "E"}
+LETTERS = {"W": "B", "A1": "I", "A2": "O", "A3": "M", "G": "A", "H": "S", "Exclamation": "S"}
 EMBLEMS = {"ORK_HUD_RESOURCE_HEADER": 0.62, "ORK_HUD_STRATAGEMS_HEADICON": 0.8, "ORK_HUD_TLS_LOGO": 0.8}
 PURPLE_H = 285 / 360.0
 
@@ -139,7 +139,7 @@ def main():
                 continue
             out = letter(im, ch)
         elif name in ("WAAAGH_BG", "WAAAGH_Overlay", "WAAAGH_AlphaMask", "WAAAGH_AlphaMask_BW", "WAAAGH_Glow_0", "WAAAGH_EdgeGlowMask_0"):
-            out = word(im, "SYNAPSE")
+            out = word(im, "BIOMASS")
         else:
             continue
         out.save(os.path.join(DST, name + ".png"))

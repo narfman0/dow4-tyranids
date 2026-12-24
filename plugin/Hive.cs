@@ -24,7 +24,8 @@ namespace DoW4Tyranids
         static readonly Dictionary<IntPtr, U> Twin = new Dictionary<IntPtr, U>();
         static bool _done;
         internal static bool Ready;
-        internal static int Units_, Structures, Constructions, Upgrades, Researches, Stratagems, Rewritten, SpawnsTranslated, ArgsTranslated;
+        internal static bool Trace, NoAbilities;
+        internal static int Units_, Structures, Constructions, Upgrades, Researches, Stratagems, Abilities, Rewritten, SpawnsTranslated, ArgsTranslated;
 
         static string TyrId(string ork)
         {
@@ -86,6 +87,10 @@ namespace DoW4Tyranids
                 foreach (var kv in StratagemData.DataByName)
                     if (kv.Key != null && kv.Key.StartsWith("strat_ork_", StringComparison.Ordinal))
                         Add("stratagem", kv.Key, kv.Value);
+                if (!NoAbilities)
+                foreach (var kv in AbstractAbilityData.DataByName)
+                    if (kv.Key != null && kv.Key.IndexOf("_ork_", StringComparison.Ordinal) >= 0 && !kv.Key.StartsWith("tls", StringComparison.Ordinal))
+                        Add("ability", kv.Key, kv.Value);
             }
             catch (Exception e)
             {
@@ -98,8 +103,10 @@ namespace DoW4Tyranids
             {
                 try
                 {
+                    if (Trace) Plugin.Note($"hive trace: copy {it.Kind} {it.Ork}");
                     // Instantiate hands back a plain Object proxy: re-wrap as the real class so the type switches work
                     it.Clone = (U)Graph.Runtime(U.Instantiate(it.Src));
+                    if (Trace) Plugin.Note($"hive trace: copied as {it.Clone.GetIl2CppType().Name}");
                     it.Clone.name = it.Tyr;
                     switch (it.Clone)
                     {
@@ -133,6 +140,7 @@ namespace DoW4Tyranids
                 if (it.Clone == null) continue;
                 try
                 {
+                    if (Trace) Plugin.Note($"hive trace: walk {it.Kind} {it.Tyr}");
                     v.Visited.Clear();
                     Graph.Walk((Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase)(object)it.Clone, v);
                     shared += FixUp(it);
@@ -149,6 +157,7 @@ namespace DoW4Tyranids
             foreach (var it in items)
             {
                 if (it.Clone == null) continue;
+                if (Trace) Plugin.Note($"hive trace: register {it.Kind} {it.Tyr}");
                 try
                 {
                     switch (it.Clone)
@@ -177,6 +186,10 @@ namespace DoW4Tyranids
                             st.Register();
                             Stratagems++;
                             break;
+                        case AbstractAbilityData ab:
+                            ab.Register();
+                            Abilities++;
+                            break;
                     }
                 }
                 catch (Exception e)
@@ -197,7 +210,7 @@ namespace DoW4Tyranids
             foreach (var it in items)
                 foreach (var suffix in new[] { "_name", "_description", "_role" })
                     Names.Alias(it.Ork + suffix, it.Tyr + suffix);
-            Plugin.Note($"hive: {Units_} units, {Structures} structures, {Constructions} construction options, {Upgrades} upgrades, {Researches} research, {Stratagems} stratagems; " +
+            Plugin.Note($"hive: {Units_} units, {Structures} structures, {Constructions} construction options, {Upgrades} upgrades, {Researches} research, {Stratagems} stratagems, {Abilities} abilities, {Units.BuildingsScaled} structures rescaled; " +
                         $"{Rewritten} ids/references rewritten, {shared} shared sub-objects, {sw.ElapsedMilliseconds} ms");
             foreach (var id in new[] { "bdg_tyr_hq_s1", "unit_tyr_mekboy_standard_default", "con_tyr_production1_s1", "unit_tyr_hivetyrant" })
                 Plugin.Note($"hive check {id}: unit {UnitData.TryGetData(id, out _)}, structure {StructureData.TryGetData(id, out _)}, construction {ConstructionOptionData.TryGetData(id, out _)}");
@@ -213,6 +226,7 @@ namespace DoW4Tyranids
                 case "upgrade": return UpgradeData.TryGetData(it.Tyr, out _);
                 case "research": return ResearchData.TryGetData(it.Tyr, out _);
                 case "stratagem": return StratagemData.TryGetData(it.Tyr, out _);
+                case "ability": return AbstractAbilityData.TryGetData(it.Tyr, out _);
             }
 
             return false;
@@ -236,6 +250,9 @@ namespace DoW4Tyranids
                     break;
                 case StratagemData st:
                     st._identifier = it.Tyr;
+                    break;
+                case AbstractAbilityData ab:
+                    ab._identifier = it.Tyr;
                     break;
             }
         }
@@ -267,6 +284,7 @@ namespace DoW4Tyranids
                 {
                     var model = Mapping.NameFor(c.SimulationData?.StructureIdentifier);
                     if (model != null) c.CardIdentifier = Cards.Prefix + model;
+                    Units.ScaleConstruction((ConstructionOptionData)it.Src, c);
                     break;
                 }
                 case StructureData s:
@@ -274,6 +292,7 @@ namespace DoW4Tyranids
                     var src = (StructureData)it.Src;
                     s.SpawnlordTags = null;
                     shared += Shared(src.UnitySystemData, s.UnitySystemData);
+                    Units.ScaleStructure(src, s);
                     var model = Mapping.NameFor(it.Tyr);
                     foreach (var ui in Units.Find<UIEntityData>(s.UnitySystemData))
                     {

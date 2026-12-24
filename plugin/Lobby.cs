@@ -17,7 +17,7 @@ namespace DoW4Tyranids
         /// <summary>Tyranid commander id -> (Ork commander it plays as, shown name).</summary>
         internal static readonly Dictionary<string, (string ork, string name, string blurb)> Heroes = new Dictionary<string, (string, string, string)>
         {
-            ["unit_tyr_hivetyrant"] = ("unit_ork_warbossuniq_default", "Hive Tyrant (Tyranids)", "Plays the Tyranids. Synapse beast commanding the swarm (Warboss rules)."),
+            ["unit_tyr_hivetyrant"] = ("unit_ork_warbossuniq_default", "Hive Tyrant (Tyranids)", "Plays the Tyranids. Synapse beast commanding the swarm; the swarm feeds on Biomass (Warboss rules)."),
             ["unit_tyr_broodlord"] = ("unit_ork_bbossuniq_default", "Broodlord (Tyranids)", "Plays the Tyranids. Genestealer patriarch (Beastboss rules)."),
             ["unit_tyr_swarmlord"] = ("unit_ork_bbosssquiguniq_default", "Swarmlord (Tyranids)", "Plays the Tyranids. The Hive Mind's general (Beastboss on Squig rules)."),
             ["unit_tyr_neurothrope"] = ("unit_ork_wurrboyuniq_default", "Neurothrope (Tyranids)", "Plays the Tyranids. Psychic synapse node of the swarm (Weirdboy rules)."),
@@ -53,6 +53,9 @@ namespace DoW4Tyranids
             CurrentGame = __instance;
             BattleSlots.Clear();
             SpawnTest.Reset();
+            Biomass.Reset();
+            Voices.Reset();
+            Tint.RestoreShared();
             Overlay.ReleaseAll();
             if (__5)
             {
@@ -137,6 +140,7 @@ namespace DoW4Tyranids
         {
             try
             {
+                Tint.RestoreShared();
                 Overlay.ReleaseAll();
             }
             catch

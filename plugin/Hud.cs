@@ -10,7 +10,7 @@ namespace DoW4Tyranids
     /// Tyranid in-game HUD: while the local player is Tyranid, every Image under the Ork HUD
     /// (InGameHud_ORK, ORK_UnitBar) whose sprite has a Tyranid version in hud/*.png gets that version
     /// (same rect, pivot, 9-slice border and pixels-per-unit, so sliced and filled images keep working).
-    /// Built by tools/make_hud.py: purple frames, the faction badge for the Ork glyphs, SYNAPSE for WAAAGH!.
+    /// Built by tools/make_hud.py: purple frames, the faction badge for the Ork glyphs, BIOMASS for WAAAGH!.
     /// </summary>
     internal static class Hud
     {

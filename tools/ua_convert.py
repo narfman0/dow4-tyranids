@@ -2,6 +2,7 @@
 
 Run (see notes/ua-tyranids.md for the exact env):
   blender -b --python tools/ua_convert.py -- MOD_FOLDER WHM OUT_GLB [--teamcolour F] [--bake-size N]
+                                               [--vis a,b] [--xref "src.whm=anim,anim;..."]
 
 Writes OUT_GLB (meshes visible in the idle animation), OUT_GLB with
 _allparts suffix when some meshes are hidden by default (every mesh), and a
@@ -50,7 +51,45 @@ except AssertionError as e:  # e.g. THB gargoyle: non-zero reserved field in a m
     addon_utils.enable('bl_ext.user_default.blender_dow', default_set=True)
     loader = load_model(False)
     scene = bpy.context.scene
+
+
+def load_xrefs(ld, spec):
+    """Animations the model borrows from other models (.whe XREF; blender_dow leaves them out).
+    spec = "src.whm=anim,anim;src2.whm=anim". The keys are absolute bone transforms, so feeding the
+    source file's FOLDANIM chunks to this model's loader poses this model's own skeleton by bone name."""
+    done = []
+    for part in filter(None, spec.split(';')):
+        src, _, names = part.partition('=')
+        want = {x.lower() for x in names.split(',') if x}
+        have = {a.name.lower() for a in bpy.data.actions}
+        with open(src, 'rb') as f:
+            reader = importer.ChunkReader(f)
+            reader.skip_relic_chunky()
+            header = reader.read_header()
+            if header.typeid == 'DATAFBIF':
+                reader.skip(header.size)
+                reader.read_header('FOLDRSGM')
+            spots = []
+            for ch in reader.iter_chunks():
+                if ch.typeid == 'FOLDANIM' and (not want or ch.name.lower() in want) and ch.name.lower() not in have:
+                    spots.append((ch.name, reader.stream.tell()))
+                reader.skip(ch.size)
+            for name, pos in spots:
+                reader.stream.seek(pos)
+                ld.CH_FOLDANIM(reader)
+                done.append(name)
+    if ld.armature_obj.pose is not None:   # same clean-up WhmLoader.load does after its own animations
+        for bone in ld.armature_obj.pose.bones:
+            bone.matrix_basis.identity()
+    for mesh in ld.created_meshes.values():
+        mesh.color[3] = 1.
+    return done
+
+
+xref_loaded = load_xrefs(loader, opts['--xref']) if opts.get('--xref') else []
 messages = strict_note + [f'{lvl}: {msg}' for lvl, msg in loader.messages]
+if opts.get('--xref'):
+    messages.append(f'NOTE: {len(xref_loaded)} XREF animations loaded from other models')
 
 arm = loader.armature_obj
 arm.hide_set(False)
@@ -330,6 +369,7 @@ report = {
     'idle_anim': idle, 'default_vis_anim': default_vis, 'anim_count': len(anims), 'animations': anims,
     'whe': str(whe_path) if whe_path else None, 'whe_data': whe,
     'materials_baked': {k: {'size': list(v[0].size), 'alpha': v[1]} for k, v in baked.items()},
+    'xref_animations': xref_loaded,
     'messages': messages, 'seconds': round(time.time() - t0, 1),
 }
 out_glb.with_suffix('.json').write_text(json.dumps(report, indent=1))

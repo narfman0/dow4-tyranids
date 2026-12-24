@@ -28,6 +28,9 @@ namespace DoW4Tyranids
         }
 
         internal static readonly List<Spec> Specs = new List<Spec>();
+        /// <summary>Every Tyranid structure: grown, not built (units.json "buildings").</summary>
+        internal static float BuildingHp = 1f, BuildingCost = 1f, BuildingTime = 1f;
+        internal static int BuildingsScaled;
         internal static readonly Dictionary<string, string> OrkToTyr = new Dictionary<string, string>(StringComparer.Ordinal);
         internal static readonly Dictionary<string, string> TyrToOrk = new Dictionary<string, string>(StringComparer.Ordinal);
         static readonly Dictionary<string, UnitData> Made = new Dictionary<string, UnitData>();
@@ -44,6 +47,13 @@ namespace DoW4Tyranids
             try
             {
                 using var doc = JsonDocument.Parse(File.ReadAllText(p));
+                if (doc.RootElement.TryGetProperty("buildings", out var bl))
+                {
+                    if (bl.TryGetProperty("hp", out var v1)) BuildingHp = v1.GetSingle();
+                    if (bl.TryGetProperty("cost", out var v2)) BuildingCost = v2.GetSingle();
+                    if (bl.TryGetProperty("time", out var v3)) BuildingTime = v3.GetSingle();
+                }
+
                 foreach (var e in doc.RootElement.GetProperty("units").EnumerateArray())
                 {
                     var s = new Spec { Id = e.GetProperty("id").GetString(), Donor = e.GetProperty("donor").GetString() };
@@ -251,6 +261,39 @@ namespace DoW4Tyranids
         {
             if (c != null && c.TryGetFloatOverride(key, out var v)) c.SetFloatOverride(key, v * mult);
             field *= mult;
+        }
+
+        /// <summary>Tyranid structure twin: phase health and construction points (never on objects shared with the Ork original).</summary>
+        internal static void ScaleStructure(StructureData src, StructureData s)
+        {
+            var sim = s.SimulationData;
+            if (sim == null || src.SimulationData == null || sim.Pointer == src.SimulationData.Pointer) return;
+            var phases = sim.StructureSimPhases;
+            var srcPhases = src.SimulationData.StructureSimPhases;
+            if (phases == null || (srcPhases != null && phases.Pointer == srcPhases.Pointer)) return;
+            for (int i = 0; i < phases.Count; i++)
+            {
+                var ph = phases[i];
+                if (ph == null || (srcPhases != null && i < srcPhases.Count && srcPhases[i] != null && ph.Pointer == srcPhases[i].Pointer)) continue;
+                int hp = ph._maxHealth;
+                ScaleInt(ph._skirmishOverrides, "OVERRIDE_KEY_Health", ref hp, BuildingHp);
+                ph._maxHealth = hp;
+                var site = ph.TryCast<KingArt.BattleLib.Data.ConstructionSitePhaseSimulationData>();
+                if (site != null) site.MaxConstructionPoints *= BuildingTime;
+            }
+
+            BuildingsScaled++;
+        }
+
+        internal static void ScaleConstruction(ConstructionOptionData src, ConstructionOptionData c)
+        {
+            var sim = c.SimulationData;
+            if (sim == null || src.SimulationData == null || sim.Pointer == src.SimulationData.Pointer || Math.Abs(BuildingCost - 1f) < 0.001f) return;
+            var o = sim._skirmishOverrides;
+            if (o != null && o.TryGetResourceCostsOverride("OVERRIDE_KEY_ResourceCost", out var oc) && oc != null)
+                o.SetResourceCostsOverride("OVERRIDE_KEY_ResourceCost", ScaleCost(oc, BuildingCost));
+            if (sim._buildCost != null) sim._buildCost = ScaleCost(sim._buildCost, BuildingCost);
+            sim._cachedCombinedBuildCost = null;
         }
 
         static ResourceCost[] ScaleCost(ResourceCost[] cost, float mult)

@@ -12,11 +12,12 @@ G=.local/share/Steam/steamapps/common/DawnOfWar4/DawnOfWar4/BepInEx
 SSH="ssh -o BatchMode=yes $DOW4_HOST"
 P=$G/plugins/DoW4Tyranids
 $SSH "rm -rf ~/$P; mkdir -p ~/$P/models ~/$P/debug"
-scp -q "$ROOT/build/DoW4Tyranids/DoW4Tyranids.dll" "$DOW4_HOST:$P/"
+scp -q "$ROOT/build/DoW4Tyranids/DoW4Tyranids.dll" "$ROOT/build/DoW4Tyranids/NVorbis.dll" "$DOW4_HOST:$P/"
 scp -q "$ROOT/data/mapping.json" "$DOW4_HOST:$P/"; scp -q "$ROOT/data/names.json" "$ROOT/data/units.json" "$DOW4_HOST:$P/"
 rsync -a "$ROOT/out/tyrm/" "$DOW4_HOST:$P/models/"
 [ -d "$ROOT/out/cards" ] && rsync -a "$ROOT/out/cards/" "$DOW4_HOST:$P/cards/"
 [ -d "$ROOT/out/hud/tyr" ] && rsync -a "$ROOT/out/hud/tyr/" "$DOW4_HOST:$P/hud/"
+[ -d "$ROOT/out/audio" ] && rsync -a --delete "$ROOT/out/audio/" "$DOW4_HOST:$P/audio/"
 CFG=$(mktemp)
 { echo "[General]"; echo "Enabled = true"; echo "[Test]"; for kv in "$@"; do echo "${kv%%=*} = ${kv#*=}"; done; } > "$CFG"
 scp -q "$CFG" "$DOW4_HOST:$G/config/local.dow4.tyranids.cfg"; rm -f "$CFG"

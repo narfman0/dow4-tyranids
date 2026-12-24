@@ -55,6 +55,15 @@ namespace DoW4Tyranids
             if (!Plugin.RenameActive) return null;
             if (KeyModel.TryGetValue(key, out var m)) return m;
             m = null;
+            if (key.Contains("Icon_strat_ork_attack_rokdrop")) m = "bld_tyranid_base";
+            else if (key.Contains("Icon_strat_ork_attack_bombsquig")) m = "spore_mines";
+            else if (key.Contains("Icon_strat_ork_buff_bannerovercharge")) m = "bld_capillarytower";
+            else if (key.Contains("Icon_strat_ork_buff_moredakka")) m = "biovore";
+            if (m != null)
+            {
+                KeyModel[key] = m;
+                return m;
+            }
             var k = key.ToLowerInvariant();
             if (k.Contains("ork") && !k.Contains("bdg_") && !k.Contains("building"))
             {
