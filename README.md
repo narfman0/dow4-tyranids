@@ -86,7 +86,8 @@ To remove the mod, delete `BepInEx/plugins/DoW4Tyranids/` and `BepInEx/config/na
   off and there is no Tyranid effect yet. Weapon effects are the Ork ones, tinted purple.
 - The Digestion Pool, Chitin Barricade and Chitin Gate have Tyranid models in the data but have not shown up
   in a test; they probably still look like Ork structures.
-- Part of the unit bar's outer border stays Ork yellow.
+- Part of the unit bar's outer border stays Ork yellow, and the opening objective hint still says
+  "Build a Boyz Fort!".
 - No team colours on Tyranid models: they keep the Leviathan paint of the original mod.
 - Prototype art: DoW1 models from 2004-2020, scaled up. The plan is better models later.
 - Single-player skirmish only. Campaign, Last Stand and multiplayer are untouched.
