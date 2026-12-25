@@ -33,11 +33,41 @@ colours on Tyranid models (UA Leviathan paint); VFX/sounds are Ork; single-playe
    `HeroAgent`). Own abilities: clone `AbilityData` from donors and swap in `UnitySystemData`.
 2. **Own buildings.** Clone `StructureData` (`bdg_tyr_*`) + `ConstructionOptions` for the Tyranid builder; base
    templates' `StartingStructures` need a Tyranid HQ (or swap the HQ at spawn for Tyranid slots). Production
-   then needs no per-slot filtering. Models: UA `bld_hq`, `bld_troophive` are converted; the rest from SM2 or
-   hand-made, upscaled per the user's plan. AI: building ids need the same translation as units.
+   then needs no per-slot filtering. Models: UA (all 17 `bld_*` converted). AI: building ids need the same translation as units.
 3. **Own research/upgrades** that name unit ids (clone or translate).
-4. **Own resource mechanic** (synapse / biomass) via a `ResourceSystem.CreateFactionBroker` prefix; broker classes
-   are compiled IL2CPP types, so build from existing ones or emulate with buffs.
+4. **Own resource mechanic.** Biomass moves into a broker class of our own, returned from
+   `ResourceSystem.CreateFactionBroker` (proven in game, see Direction below); it stays in an existing resource slot,
+   since a new `ResourceType` value stalls the simulation.
 5. **More factions side by side:** the Faction7 pattern takes any value >= 7 (8, 9 ...), each riding a donor
    faction's rules with its own clones; Imperial Guard can use its own enum value 5 the same way.
-6. **Art upgrade:** better sculpts (private notes, not in this repo), team colour via Army Painter baking, own VFX/sounds.
+6. **Art:** UA stays the default. Better models are local stand-ins a player converts from games they own
+   (`models/override/`, `notes/model-sources.md`); the work left is one converter per source game. Also: team
+   colour via Army Painter baking, own VFX/sounds.
+
+## Direction (2026-12-24)
+
+The findings behind this are kept with the faction-pack plugin: [native-faction.md](https://github.com/narfman0/dow4-factions/blob/main/docs/native-faction.md)
+(a faction without a donor: what works in game, what the engine refuses) and [modkit.md](https://github.com/narfman0/dow4-factions/blob/main/docs/modkit.md) (what
+DoW4 ModKit covers). Art policy and local model overrides: `model-sources.md` here.
+
+Next, in order:
+
+1. Keep faction value 7 through the battle (ModKit's hook list), Ork as donor for lookups only; Biomass moves into
+   a broker class of our own via `CreateFactionBroker`. One showcase run proves it.
+2. Probe the game's own content loading with the smallest thing possible: one renamed `UnitData` in a hand-made
+   catalog under `Addressables/Tyranids/`; does it show up in `UnitData.AllEntries()` with no plugin help?
+3. Choose how data is authored from that result (own assets from JSON at runtime, or a content pack built in the
+   Unity editor); replace the cloned Ork data piece by piece.
+4. Native models: one unit (Hormagaunt) as prefab + `AnimationSet`, driven by the game's animator; compare with
+   the overlay before converting the rest. Needs the Unity editor and a Unity login.
+5. Later, if wanted: find why a `ResourceType` value above 7 stalls the simulation; a hand-built value-type
+   class for an own faction tag.
+
+Open decisions:
+
+- Release 0.1.1 with local model overrides (in the code, not in the 0.1.0 download).
+- Where a converter for another game's models may be published.
+- Humanoid races: packs for DoW4 ModKit instead of our own plugins, if ModKit is updated for the current game.
+
+Untested: save/load with an injected broker class; `cards/override/`; frame rate with models heavier than the
+UA ones.
