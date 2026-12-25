@@ -15,6 +15,10 @@ DLL=${DLL:-$ROOT/build/DoW4Tyranids/DoW4Tyranids.dll}
 for d in out/tyrm out/cards out/hud/tyr out/audio; do
   [ -d "$ROOT/$d" ] || { echo "missing $d: run the art pipeline first (README)" >&2; exit 1; }
 done
+# local stand-in models are made from games whose assets may not be redistributed: never in a release
+if [ -e "$ROOT/out/tyrm/override" ] || [ -e "$ROOT/out/cards/override" ]; then
+  echo "out/tyrm/override or out/cards/override exists: overrides belong in out/override/, not in a release" >&2; exit 1
+fi
 STAGE=$(mktemp -d)
 T="$STAGE/BepInEx/plugins/DoW4Tyranids"
 mkdir -p "$T/models" "$T/cards" "$T/hud" "$T/audio" "$ROOT/dist"

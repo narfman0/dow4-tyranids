@@ -31,7 +31,8 @@ namespace DoW4Tyranids
         {
             if (Sprites.TryGetValue(model, out var s) && s != null) return s;
             if (Missing.Contains(model)) return null;
-            var path = Path.Combine(Plugin.Dir, "cards", model + ".png");
+            var path = Path.Combine(Plugin.Dir, "cards", Mapping.OverrideDir, model + ".png");
+            if (!File.Exists(path)) path = Path.Combine(Plugin.Dir, "cards", model + ".png");
             if (!File.Exists(path))
             {
                 Missing.Add(model);

@@ -19,6 +19,8 @@ scp -q "$ROOT/build/DoW4Tyranids/DoW4Tyranids.dll" "$ROOT/build/DoW4Tyranids/NVo
 rsync -a "$ROOT/out/tyrm/" "$HOST:$P/models/"
 rsync -a "$ROOT/out/cards/" "$HOST:$P/cards/"
 rsync -a "$ROOT/out/hud/tyr/" "$HOST:$P/hud/"
+# own stand-in models (tools/make_override.py), if any
+for k in models cards; do [ -d "$ROOT/out/override/$k" ] && rsync -a "$ROOT/out/override/$k/" "$HOST:$P/$k/override/"; done
 rsync -a --delete "$ROOT/out/audio/" "$HOST:$P/audio/"
 printf '[General]\nEnabled = true\n[Test]\nTyranidSlots = \nLobbyTyranidSlots = \nCensus = false\nPhotoEvery = 0\n' > /tmp/tyr.cfg
 $SSH "rm -f ~/$G/config/local.dow4.tyranids.cfg"

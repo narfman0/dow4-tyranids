@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Test run: install the Tyranid plugin + models on the game host, play a scenario with dow4-mods' AutoPlay,
-# fetch logs/photos, then remove the plugin again (the game is left as it was).
+# fetch logs/photos, then remove the plugin again. A copy installed for play is replaced and removed too: run this
+# through tools/aside.sh to keep it.
 #
 #   tools/testrun.sh <scenario id> <seconds> <out dir> [key=value config lines for [Test]...]
-# env: DOW4_HOST (default 9900x), KEEP=1 leaves the plugin installed, EXTRA (AutoPlay request fields, JSON object)
+# env: DOW4_HOST (default 9900x), KEEP=1 leaves the plugin installed, EXTRA (AutoPlay request fields, JSON object),
+#      OVERRIDE=<dir with models/ and/or cards/> installs local stand-in models (tools/make_override.py)
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 SCEN=$1; SECS=$2; OUT=$(realpath -m "$3"); shift 3
@@ -16,6 +18,7 @@ scp -q "$ROOT/build/DoW4Tyranids/DoW4Tyranids.dll" "$ROOT/build/DoW4Tyranids/NVo
 scp -q "$ROOT/data/mapping.json" "$DOW4_HOST:$P/"; scp -q "$ROOT/data/names.json" "$ROOT/data/units.json" "$DOW4_HOST:$P/"
 rsync -a "$ROOT/out/tyrm/" "$DOW4_HOST:$P/models/"
 [ -d "$ROOT/out/cards" ] && rsync -a "$ROOT/out/cards/" "$DOW4_HOST:$P/cards/"
+if [ -n "${OVERRIDE:-}" ]; then for k in models cards; do [ -d "$OVERRIDE/$k" ] && rsync -a "$OVERRIDE/$k/" "$DOW4_HOST:$P/$k/override/"; done; fi
 [ -d "$ROOT/out/hud/tyr" ] && rsync -a "$ROOT/out/hud/tyr/" "$DOW4_HOST:$P/hud/"
 [ -d "$ROOT/out/audio" ] && rsync -a --delete "$ROOT/out/audio/" "$DOW4_HOST:$P/audio/"
 CFG=$(mktemp)
