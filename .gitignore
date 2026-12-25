@@ -9,3 +9,4 @@ plugin/obj/
 __pycache__/
 dist/
 private/
+pack/art.tsv

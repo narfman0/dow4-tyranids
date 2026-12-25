@@ -1,0 +1,54 @@
+{
+  "_comment": "The Tyranids as a faction pack of dow4-factions (https://github.com/narfman0/dow4-factions): the faction the standalone plugin in plugin/ gives, moved to that plugin's tables. What is the same and what is not: notes/pack-port.md. Keys starting with _ are notes; the plugin does not read them.",
+  "id": "tyr",
+  "name": "Tyranids",
+  "_value": "The standalone plugin uses lobby value 7. The pack loader takes 8..30 only (it keeps 7 free for the standalone plugin, which may be installed beside it), so the pack takes the first value no other pack uses.",
+  "value": 15,
+  "donor": "Ork",
+  "_hud": "Own frame art is supplied: tools/make_hud.py builds 86 sprites (purple frames, the faction badge, the BIOMASS meter letters) into out/hud/tyr/, and the plugin reads them from packs/tyr/hud/<sprite name>.png, where a file wins over the recolour. The hud block is the recolour for every Ork sprite and tint without a prepared picture, with the standalone plugin's numbers (hue 10-70 becomes 285, saturation x0.85, value x0.8).",
+  "hud": { "sprites": ["ORK_", "OKR_", "WAAAGH"], "from": [10, 70], "to": 285, "sat": 0.85, "val": 0.8 },
+  "_hideEffects": "The Waaagh! fire of the buff stratagem samples the hidden donor's mesh. The shared plugin takes these three statuses off Ork-donor packs by default; they are named because the standalone plugin hides exactly these.",
+  "hideEffects": ["UnleashTheWaaagh", "WaaaghCry", "WaaaaghOverload"],
+  "_resource": "Biomass: the Ork Waaagh! meter (same levels and costs), the Ork income switched off, filled by kills only. The numbers are plugin/Biomass.cs's. Written against the sketch in dow4-factions docs/parity-plan.md section 2; the zero entries are there to show the shape and may go.",
+  "resource": {
+    "name": "Biomass",
+    "donorIncome": false,
+    "income": {
+      "kill": { "model": 0.15, "vehicle": 1.5, "structure": 2.0, "manable": 0.5, "hero": 3.0 },
+      "loss": { "model": 0.0 },
+      "time": { "perMinute": 0.0 },
+      "damage": { "per1000": 0.0 },
+      "capture": 0.0
+    }
+  },
+  "heroes": [
+    {
+      "id": "unit_tyr_hivetyrant",
+      "donor": "unit_ork_warbossuniq_default",
+      "name": "Hive Tyrant",
+      "card": "hive_tyrant",
+      "blurb": "Synapse beast commanding the swarm; the swarm feeds on Biomass (Warboss rules)."
+    },
+    {
+      "id": "unit_tyr_broodlord",
+      "donor": "unit_ork_bbossuniq_default",
+      "name": "Broodlord",
+      "card": "broodlord",
+      "blurb": "Genestealer patriarch (Beastboss rules)."
+    },
+    {
+      "id": "unit_tyr_swarmlord",
+      "donor": "unit_ork_bbosssquiguniq_default",
+      "name": "Swarmlord",
+      "card": "hive_tyrant",
+      "blurb": "The Hive Mind's general (Beastboss on Squigosaur rules)."
+    },
+    {
+      "id": "unit_tyr_neurothrope",
+      "donor": "unit_ork_wurrboyuniq_default",
+      "name": "Neurothrope",
+      "card": "zoanthrope",
+      "blurb": "Psychic synapse node of the swarm (Weirdboy rules)."
+    }
+  ]
+}
