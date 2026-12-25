@@ -48,6 +48,9 @@ namespace DoW4Tyranids
             Voices.On = !Config.Bind("Test", "NoVoices", false, "Test: Ork voices.").Value;
             Biomass.On = !Config.Bind("Test", "NoBiomass", false, "Test: Ork Waaagh income.").Value;
             Hive.NoAbilities = Config.Bind("Test", "HiveNoAbilities", false, "Test: no ability twins.").Value;
+            Ai.Phases = Config.Bind("Test", "AiPhases", true, "A Tyranid slot's skirmish AI gets its own copy of the Ork build order (phase data, army compositions, build spots) with the Tyranid ids, so it compares like with like. false = the AI plans in Ork ids and the plugin translates at the hooks, books filed under both (for comparison runs).").Value;
+            Ai.BooksAlways = Config.Bind("Test", "AiBooks", false, "Test: a Tyranid slot's AI books (owned units and structures by id) are filed under the Ork ids too, whatever AiPhases says. With AiPhases=false they always are.").Value;
+            Whitelists.On = Config.Bind("Test", "Whitelists", true, "A Tyranid slot's construction, production, research and upgrade whitelists (the scenario's, stock ids only) get entries for the Tyranid twins. false = left alone: where a scenario lists upgrades, Tyranid slots then have none (for comparison runs).").Value;
             Probe.On = Config.Bind("Test", "Probe", false, "Test: investigation dumps (debug/probe_*.txt) and fire every stratagem of the spawn slot.").Value;
             DataDump.On = Config.Bind("Test", "DumpOrk", false, "Test: write Ork data with the ids inside to debug/orkdump.txt.").Value;
             CensusOn = Config.Bind("Test", "Census", false, "Log every puppet type seen (debug/tyranids.log).").Value;
@@ -136,6 +139,7 @@ namespace DoW4Tyranids
             Units.Load(Dir);
             Units.Install(h);
             Hive.Install(h);
+            Ai.Install(h);
             Biomass.Install(h);
             Voices.Install(h);
             Tint.Install(h);
@@ -229,6 +233,7 @@ namespace DoW4Tyranids
                 Probe.Tick(UnityEngine.Time.deltaTime);
                 Hud.Tick(UnityEngine.Time.deltaTime);
                 Voices.Tick();
+                Ai.Drain();
                 Tint.DecalTick(UnityEngine.Time.time);
                 Tint.CheckAttached(UnityEngine.Time.time);
                 _ms += (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
@@ -236,7 +241,7 @@ namespace DoW4Tyranids
                 if (UnityEngine.Time.realtimeSinceStartup > _nextStatus)
                 {
                     _nextStatus = UnityEngine.Time.realtimeSinceStartup + 20f;
-                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame ({Overlay.ProfReport(_ticks - _lastTicks)}), faction7 listed {Faction7.Listed} asked {Faction7.Asked}, hive {Hive.Units_}u/{Hive.Structures}s spawns {Hive.SpawnsTranslated} args {Hive.ArgsTranslated}, ai {Units.AiMapped}/{Units.BbMapped} tags {Units.TagMapped}, model hooks {Overlay.Hooked}, links {Overlay.LinkedCount}, scan finds {Overlay.ScanFound}, local slot {Lobby.LocalSlot} renaming {Plugin.RenameActive}, names {Names.Replaced}, hud {Hud.Swapped}/{Hud.Scans}/{Hud.Recolored}r/{Hud.Tinted}t, {Biomass.Status()}, {Voices.Status()}, {Tint.Status()}, cards {Cards.Replaced}/{Cards.SyncLoads}/{Cards.AsyncLoads}");
+                    Plugin.Note($"status: ticks {_ticks}, overlays {Overlay.Count}, dying {Overlay.GhostCount}, {(_ticks > _lastTicks ? _ms / (_ticks - _lastTicks) : 0):0.00} ms/frame ({Overlay.ProfReport(_ticks - _lastTicks)}), faction7 listed {Faction7.Listed} asked {Faction7.Asked}, hive {Hive.Units_}u/{Hive.Structures}s spawns {Hive.SpawnsTranslated} args {Hive.ArgsTranslated}, ai {Units.AiMapped}/{Units.BbMapped} books {Units.Booked} phases {Ai.PhasesSwapped} plots {Ai.PlotsMapped} whitelist {Whitelists.Added} tags {Units.TagMapped}, model hooks {Overlay.Hooked}, links {Overlay.LinkedCount}, scan finds {Overlay.ScanFound}, local slot {Lobby.LocalSlot} renaming {Plugin.RenameActive}, names {Names.Replaced}, hud {Hud.Swapped}/{Hud.Scans}/{Hud.Recolored}r/{Hud.Tinted}t, {Biomass.Status()}, {Voices.Status()}, {Tint.Status()}, cards {Cards.Replaced}/{Cards.SyncLoads}/{Cards.AsyncLoads}");
                     _ms = 0;
                     _lastTicks = _ticks;
                 }

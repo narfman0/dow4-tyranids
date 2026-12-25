@@ -5,22 +5,26 @@
 #
 #   tools/testrun.sh <scenario id> <seconds> <out dir> [key=value config lines for [Test]...]
 # env: DOW4_HOST (default 9900x), KEEP=1 leaves the plugin installed, EXTRA (AutoPlay request fields, JSON object),
-#      OVERRIDE=<dir with models/ and/or cards/> installs local stand-in models (tools/make_override.py)
+#      OVERRIDE=<dir with models/ and/or cards/> installs local stand-in models (tools/make_override.py),
+#      ART=<dir> the converted art to install (default: this checkout's out/; a git worktree has none of its own,
+#      so point it at the main checkout's out/)
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 SCEN=$1; SECS=$2; OUT=$(realpath -m "$3"); shift 3
 export DOW4_HOST=${DOW4_HOST:-9900x}
+ART=${ART:-$ROOT/out}
+[ -d "$ART/tyrm" ] || { echo "no converted models in $ART/tyrm (set ART=<dir>, see the header)" >&2; exit 2; }
 G=.local/share/Steam/steamapps/common/DawnOfWar4/DawnOfWar4/BepInEx
 SSH="ssh -o BatchMode=yes $DOW4_HOST"
 P=$G/plugins/DoW4Tyranids
 $SSH "rm -rf ~/$P; mkdir -p ~/$P/models ~/$P/debug"
 scp -q "$ROOT/build/DoW4Tyranids/DoW4Tyranids.dll" "$ROOT/build/DoW4Tyranids/NVorbis.dll" "$DOW4_HOST:$P/"
 scp -q "$ROOT/data/mapping.json" "$DOW4_HOST:$P/"; scp -q "$ROOT/data/names.json" "$ROOT/data/units.json" "$DOW4_HOST:$P/"
-rsync -a "$ROOT/out/tyrm/" "$DOW4_HOST:$P/models/"
-[ -d "$ROOT/out/cards" ] && rsync -a "$ROOT/out/cards/" "$DOW4_HOST:$P/cards/"
+rsync -a "$ART/tyrm/" "$DOW4_HOST:$P/models/"
+[ -d "$ART/cards" ] && rsync -a "$ART/cards/" "$DOW4_HOST:$P/cards/"
 if [ -n "${OVERRIDE:-}" ]; then for k in models cards; do [ -d "$OVERRIDE/$k" ] && rsync -a "$OVERRIDE/$k/" "$DOW4_HOST:$P/$k/override/"; done; fi
-[ -d "$ROOT/out/hud/tyr" ] && rsync -a "$ROOT/out/hud/tyr/" "$DOW4_HOST:$P/hud/"
-[ -d "$ROOT/out/audio" ] && rsync -a --delete "$ROOT/out/audio/" "$DOW4_HOST:$P/audio/"
+[ -d "$ART/hud/tyr" ] && rsync -a "$ART/hud/tyr/" "$DOW4_HOST:$P/hud/"
+[ -d "$ART/audio" ] && rsync -a --delete "$ART/audio/" "$DOW4_HOST:$P/audio/"
 CFG=$(mktemp)
 { echo "[General]"; echo "Enabled = true"; echo "[Test]"; echo "Census = true"; for kv in "$@"; do echo "${kv%%=*} = ${kv#*=}"; done; } > "$CFG"
 $SSH "rm -f ~/$G/config/local.dow4.tyranids.cfg"
