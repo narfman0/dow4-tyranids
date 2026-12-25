@@ -35,9 +35,12 @@ affected. Details: dow4-factions `docs/dow-study.md`.
 ### Known issues: upgrades and the skirmish AI (found 2026-12-25 in dow4-factions)
 
 Four faults were found and fixed in dow4-factions (`0c4b73f`; audit and reasoning in its `docs/ai-ids.md`, table in
-`docs/requests.md` "Batch 6 (AI)"). This plugin has the same code paths, so they were ported. **Status of all of
-them: fixed on branch `ai-fix`, compiled (0 errors), not yet run in the game.** 0.1.0 (the download) has faults 1
-and 2.
+`docs/requests.md` "Batch 6 (AI)"). This plugin has the same code paths, so they were ported. **Status: fixed after 0.1.0 and run once
+in the game** (AI match `m01`, 2026-12-25, Tyranids on slot 1 of OrkTest, VeryHard: 3 kinds of production building
+instead of 26 of one, 4 listening post upgrade stages, 8 power generators, 17 squads, no whitelist warning, match
+won in 10.3 min). In that run the AI was on the fallback of fix 2 (books under both ids): the build order copy in
+Tyranid ids did not pass its own read-back check (`a CompositionItem put into a list reads back x0`), as in
+dow4-factions. Fix 3 never triggered (no Ork weapon aimed with a sibling). 0.1.0 (the download) has faults 1 and 2.
 
 | # | Fault | Seen in this plugin's own runs (`out/runs`) | Fix on `ai-fix` |
 |---|---|---|---|

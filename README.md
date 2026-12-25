@@ -120,8 +120,8 @@ send Ork units at them:
 - Biomass from kills, Ork income switched off for Tyranid slots, Ork slots in the same match unaffected.
 - Voices, interface swap, stratagems (Mycetic Spore Drop brings Tyranid units).
 
-Not tested: Windows; a full match played to the end by a person; upgrades of Tyranid buildings and units and a
-Tyranid AI over a whole match with the fixes made after 0.1.0 (`tools/matchrun.sh` is the test for them); other
+Not tested: Windows; a full match played to the end by a person; upgrades of Tyranid buildings and units by a
+person (after 0.1.0 a Tyranid AI upgraded listening posts and built a normal base over one whole match, run `m01`); other
 game versions (an update that renames the game's methods will break the plugin).
 
 ## Building from source
