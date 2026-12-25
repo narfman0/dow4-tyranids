@@ -202,7 +202,13 @@ namespace DoW4Tyranids
             // drop the twins that did not make it
             foreach (var it in items)
             {
-                if (it.Clone != null && Registered(it)) continue;
+                if (it.Clone != null && Registered(it))
+                {
+                    if (it.Kind == "unit") Packs.Tyr.TwinUnits.Add((it.Ork, it.Tyr));
+                    else if (it.Kind == "upgrade") Packs.Tyr.TwinUpgrades.Add(it.Tyr);
+                    continue;
+                }
+
                 ToTyr.Remove(it.Ork);
                 ToOrk.Remove(it.Tyr);
             }

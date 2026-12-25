@@ -48,10 +48,11 @@ namespace DoW4Tyranids
         }
 
         /// <summary>Game.SetupBattle prefix: find Tyranid slots, swap their commanders to the Ork twins.</summary>
-        public static void SetupBattle(Game __instance, BattleSetup __4, bool __5)
+        public static void SetupBattle(Game __instance, ScenarioConfig __1, BattleSetup __4, bool __5)
         {
             CurrentGame = __instance;
             BattleSlots.Clear();
+            Ai.Reset();
             SpawnTest.Reset();
             Biomass.Reset();
             Voices.Reset();
@@ -122,6 +123,14 @@ namespace DoW4Tyranids
             catch (Exception e)
             {
                 Plugin.Note("SetupBattle hook failed: " + e);
+            }
+
+            if (BattleSlots.Count > 0 && Hive.Ready)
+            {
+                // the Tyranid AI gets the Ork build order in Tyranid ids (Ai.cs); the scenario's per-slot whitelists
+                // know stock ids only, so the Tyranid slots' twins are added (Whitelists.cs)
+                Ai.Prepare(Packs.Tyr);
+                Whitelists.Apply(__1);
             }
 
             Faction7.Disarm();
