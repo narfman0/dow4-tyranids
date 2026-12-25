@@ -121,7 +121,7 @@ send Ork units at them:
 - Voices, interface swap, stratagems (Mycetic Spore Drop brings Tyranid units).
 
 Not tested: Windows; a full match played to the end by a person; upgrades of Tyranid buildings and units by a
-person (after 0.1.0 a Tyranid AI upgraded listening posts and built a normal base over one whole match, run `m01`); other
+person (after 0.1.0 a Tyranid AI upgraded listening posts and built a normal base over one whole match); other
 game versions (an update that renames the game's methods will break the plugin).
 
 ## Building from source
