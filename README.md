@@ -150,9 +150,8 @@ What differs:
   effect of the buff stratagem. The list, with what each needs: [notes/pack-port.md](notes/pack-port.md).
 - More than the standalone plugin does, going by what the shared plugin does for its other packs: the numbers
   also hold for squads that took an upgrade, damage scales blast and projectile damage too, prices and build times
-  act on the build options, and the computer player rates Tyranid units by their own numbers. The crash seen when
-  a stock map is started from the lobby with the standalone plugin installed has not been seen with the shared
-  plugin. Carnifex and Trygon count as monsters and Hormagaunts, Genestealers and the Broodlord as melee
+  act on the build options, and the computer player rates Tyranid units by their own numbers. The crash when a
+  stock map was started from the lobby (0.1.0) is fixed in both plugins since 0.2.0. Carnifex and Trygon count as monsters and Hormagaunts, Genestealers and the Broodlord as melee
   specialists (new numbers, see the notes).
 
 Tested: the tables only, without the game (`tools/pack_draft.py`, dow4-factions `tools/pack_check.py` and its
