@@ -33,11 +33,14 @@ namespace DoW4Tyranids
         public float[] BoneW;    // 4 per vertex
         public Matrix4x4[] Bindposes;
         public List<(int tex, int[] idx)> Subs = new List<(int, int[])>();
+        public (int normal, int mask)[] Maps; // per submesh, texture indices or -1; null = colour pictures only
         public Vector3 BMin, BMax;
         public Dictionary<string, Clip> Clips = new Dictionary<string, Clip>(StringComparer.OrdinalIgnoreCase);
 
         public Mesh Mesh;
         public Material[] Materials;
+        Texture2D[] _texes;
+        bool _unitShader, _noUnitShader;
         public int JointCount => JointNames.Length;
         public float Height => BMax.y - BMin.y;
 
@@ -120,6 +123,15 @@ namespace DoW4Tyranids
                 m.Clips[c.Name] = c;
             }
 
+            // optional last part: normal and mask maps (tools/glb2tyrm.py)
+            var tag = r.ReadBytes(4);
+            if (tag.Length == 4 && Encoding.ASCII.GetString(tag) == "MAPS")
+            {
+                var maps = new (int, int)[(int)r.ReadUInt32()];
+                for (int i = 0; i < maps.Length; i++) maps[i] = (r.ReadInt32(), r.ReadInt32());
+                if (maps.Length == ns) m.Maps = maps;
+            }
+
             return m;
         }
 
@@ -143,6 +155,62 @@ namespace DoW4Tyranids
             var v = new Vector3[n];
             for (int i = 0; i < n; i++) v[i] = new Vector3(f[3 * i], f[3 * i + 1], f[3 * i + 2]);
             return v;
+        }
+
+        /// <summary>
+        /// HDRP/Lit is in the game without the variants a unit with normal and mask maps needs: it draws the colour picture
+        /// only. So a submesh that has both maps takes a copy of the donor's own unit material the first time the model is
+        /// put on a donor that has one; everything else keeps HDRP/Lit.
+        /// </summary>
+        public void UseUnitShader(GameObject donor)
+        {
+            if (_unitShader || _noUnitShader || Maps == null || Materials == null) return;
+            try
+            {
+                // a building's own material may be another shader: any unit material in memory will do
+                var unit = Mat.UnitMaterial(donor) ?? Mat.AnyUnitMaterial();
+                if (unit == null) return; // another donor may have one
+                Texture2D Tex(int i) => i >= 0 && i < _texes.Length ? _texes[i] : null;
+                int n = 0;
+                var mats = new Material[Materials.Length];
+                for (int s = 0; s < mats.Length; s++)
+                {
+                    mats[s] = Materials[s];
+                    Texture2D c = Tex(Subs[s].tex), nm = Tex(Maps[s].normal), k = Tex(Maps[s].mask);
+                    if (c == null || nm == null || k == null) continue;
+                    mats[s] = Mat.FromUnit(unit, c, nm, k, Textures[Subs[s].tex].name.EndsWith("|holes", StringComparison.Ordinal));
+                    n++;
+                }
+
+                Materials = mats;
+                _unitShader = true;
+                Plugin.Note($"material {Name}: {n} of {mats.Length} with the unit shader '{unit.shader.name}' of '{unit.name}' on {donor.name}, keywords [{string.Join(" ", unit.shaderKeywords)}]");
+            }
+            catch (Exception e)
+            {
+                _noUnitShader = true;
+                Plugin.Note($"material {Name}: unit shader not used: {e.Message}");
+            }
+        }
+
+        /// <summary>A stored picture as a texture: DXT blocks as they are ("DDS ", tools/glb2tyrm.py), else a PNG.</summary>
+        static Texture2D Picture(byte[] b, bool linear)
+        {
+            if (b.Length > 128 && b[0] == 'D' && b[1] == 'D' && b[2] == 'S' && b[3] == ' ')
+            {
+                int h = BitConverter.ToInt32(b, 12), w = BitConverter.ToInt32(b, 16), mips = BitConverter.ToInt32(b, 28);
+                bool five = b[87] == '5'; // the format's name, "DXT1" or "DXT5"
+                var d = new Texture2D(w, h, five ? TextureFormat.DXT5 : TextureFormat.DXT1, mips > 1, linear);
+                var data = new byte[b.Length - 128];
+                Buffer.BlockCopy(b, 128, data, 0, data.Length);
+                d.LoadRawTextureData(data);
+                d.Apply(false, true);
+                return d;
+            }
+
+            var t = new Texture2D(2, 2, TextureFormat.RGBA32, true, linear);
+            ImageConversion.LoadImage(t, b, false);
+            return t;
         }
 
         /// <summary>Builds the Unity mesh and materials (main thread only).</summary>
@@ -174,11 +242,14 @@ namespace DoW4Tyranids
             mesh.UploadMeshData(false);
             Mesh = mesh;
 
+            // normal and mask maps hold numbers, not colours: they must not go through the sRGB curve
+            var linear = new HashSet<int>();
+            if (Maps != null)
+                foreach (var (n, k) in Maps) { linear.Add(n); linear.Add(k); }
             var texes = new Texture2D[Textures.Count];
             for (int i = 0; i < Textures.Count; i++)
             {
-                var t = new Texture2D(2, 2, TextureFormat.RGBA32, true);
-                ImageConversion.LoadImage(t, Textures[i].png, false);
+                var t = Picture(Textures[i].png, linear.Contains(i));
                 t.name = "tyr_" + Textures[i].name;
                 t.wrapMode = TextureWrapMode.Repeat;
                 t.anisoLevel = 4;
@@ -186,20 +257,95 @@ namespace DoW4Tyranids
                 texes[i] = t;
             }
 
+            _texes = texes;
             Materials = new Material[Subs.Count];
             for (int s = 0; s < Subs.Count; s++)
             {
-                var tex = Subs[s].tex >= 0 && Subs[s].tex < texes.Length ? texes[Subs[s].tex] : null;
-                Materials[s] = Mat.Make(tex);
+                Texture2D Tex(int i) => i >= 0 && i < texes.Length ? texes[i] : null;
+                Materials[s] = Maps == null ? Mat.Make(Tex(Subs[s].tex)) : Mat.Make(Tex(Subs[s].tex), Tex(Maps[s].normal), Tex(Maps[s].mask));
             }
         }
     }
 
     internal static class Mat
     {
+        /// <summary>
+        /// The game's own unit material out of a donor's renderers, or null: an opaque one of the unit shader (it has the
+        /// three pictures and a model state), not the variant with other picture packing.
+        /// </summary>
+        public static Material UnitMaterial(GameObject donor)
+        {
+            foreach (var r in donor.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                var mats = r.sharedMaterials;
+                if (mats == null) continue;
+                foreach (var m in mats)
+                {
+                    if (m == null || m.shader == null || !Usable(m)) continue;
+                    return m;
+                }
+            }
+
+            return null;
+        }
+
+        static Material _any;
+        static float _anyNext;
+
+        /// <summary>A unit material from anywhere in memory (looked for every few seconds until one is there).</summary>
+        public static Material AnyUnitMaterial()
+        {
+            if (_any != null) return _any;
+            if (Time.realtimeSinceStartup < _anyNext) return null;
+            _anyNext = Time.realtimeSinceStartup + 5f;
+            foreach (var o in Resources.FindObjectsOfTypeAll(Il2CppInterop.Runtime.Il2CppType.Of<Material>()))
+            {
+                var m = o.TryCast<Material>();
+                if (m == null || m.shader == null || m.shader.name != "DoW/Models" || !Usable(m)) continue;
+                m = new Material(m) { name = "fac_any_unit", hideFlags = HideFlags.DontUnloadUnusedAsset };
+                return _any = m;
+            }
+
+            return null;
+        }
+
+        static bool Usable(Material m)
+        {
+            if (!m.HasProperty("_MODEL_STATE") || !m.HasProperty("_BaseColorMap") || !m.HasProperty("_NormalMap") || !m.HasProperty("_MaskMap")) return false;
+            if (m.HasProperty("_SurfaceType") && m.GetFloat("_SurfaceType") > 0f) return false;
+            if (m.IsKeywordEnabled("_PACKEDTEXTURES") || m.IsKeywordEnabled("_ALPHATEST_ON")) return false;
+            return m.GetTexture("_NormalMap") != null && m.GetTexture("_MaskMap") != null;
+        }
+
+        /// <summary>A copy of a donor's unit material that shows other pictures; its burn, dissolve and glow are off.
+        /// holes = the colour picture's transparency cuts holes (tools/glb2tyrm.py marks its name with "|holes").</summary>
+        public static Material FromUnit(Material unit, Texture2D baseColor, Texture2D normal, Texture2D mask, bool holes = false)
+        {
+            var m = new Material(unit) { name = "tyr_unit_mat" };
+            m.SetTexture("_BaseColorMap", baseColor);
+            m.SetTexture("_NormalMap", normal);
+            m.SetTexture("_MaskMap", mask);
+            foreach (var k in new[] { "_Dissolve", "_Burned_Effect", "_FresnelPower" })
+                if (m.HasProperty(k)) m.SetFloat(k, 0f);
+            foreach (var k in new[] { "_Fresnel_Color", "_Emission_Color", "_DissolveColor" })
+                if (m.HasProperty(k)) m.SetColor(k, new Color(0f, 0f, 0f, 0f));
+            if (m.HasProperty("_ColorTint")) m.SetColor("_ColorTint", new Color(1f, 1f, 1f, 0f));
+            if (holes)
+            {
+                m.EnableKeyword("_ALPHATEST_ON");
+                if (m.HasProperty("_AlphaCutoffEnable")) m.SetFloat("_AlphaCutoffEnable", 1f);
+                if (m.HasProperty("_ZTestGBuffer")) m.SetFloat("_ZTestGBuffer", 3f); // the depth pass has cut the holes already
+                m.renderQueue = 2450;
+            }
+
+            m.hideFlags = HideFlags.DontUnloadUnusedAsset;
+            return m;
+        }
+
         static Shader _lit;
 
-        public static Material Make(Texture2D baseColor)
+        /// <summary>mask = HDRP's mask map: R metallic, G occlusion, A smoothness.</summary>
+        public static Material Make(Texture2D baseColor, Texture2D normal = null, Texture2D mask = null)
         {
             if (_lit == null) _lit = Shader.Find("HDRP/Lit");
             if (_lit == null) throw new Exception("HDRP/Lit shader not found");
@@ -209,6 +355,26 @@ namespace DoW4Tyranids
             m.SetFloat("_Metallic", 0f);
             m.SetFloat("_Smoothness", 0.35f);
             m.SetFloat("_SmoothnessRemapMax", 0.35f);
+            // ValidateMaterial below switches on the shader keywords for the maps that are set
+            if (normal != null)
+            {
+                m.SetTexture("_NormalMap", normal);
+                m.SetFloat("_NormalScale", 1f);
+            }
+
+            if (mask != null)
+            {
+                m.SetTexture("_MaskMap", mask);
+                // _Metallic stays 0: with the mask map on, the shader reads the map instead, and where the game's build
+                // has no such shader variant a 1 would turn the whole model into dark bare metal
+                m.SetFloat("_MetallicRemapMin", 0f);
+                m.SetFloat("_MetallicRemapMax", 1f);
+                m.SetFloat("_SmoothnessRemapMin", 0f);
+                m.SetFloat("_SmoothnessRemapMax", 1f);
+                m.SetFloat("_AORemapMin", 0f);
+                m.SetFloat("_AORemapMax", 1f);
+            }
+
             try
             {
                 UnityEngine.Rendering.HighDefinition.HDMaterial.ValidateMaterial(m);

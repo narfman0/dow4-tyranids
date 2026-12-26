@@ -1,8 +1,17 @@
 """Convert a skinned, animated GLB (from tools/ua_convert.py) to the plugin's runtime format (.tyrm).
 
-    glb2tyrm.py <in.glb> <out.tyrm> [--clips idle1,move1,...] [--fps 30] [--maxtex 1024]
+    glb2tyrm.py <in.glb> <out.tyrm> [--clips idle1,move1,...] [--clip NAME ...] [--no-clips] [--fps 30] [--maxtex 4096]
 
---clips omitted = every animation; --clips "" = no clips (static model, e.g. a building without idle).
+--clips omitted = every animation; --no-clips (or --clips "") = no clips (static model, e.g. a building without
+idle). --clip NAME, repeatable, names one clip whole, so a name with a comma works; it adds to --clips.
+A clip asked for is the GLB animation of exactly that name, else the one whose name differs only in letter case
+(the source models mix IDLE_1 and idle_1); it is written under the name asked for. Clips asked for and not found
+are listed on stderr and in the "missing" field of the JSON summary printed at the end. A clip loops when its
+lower-cased name contains idle, move, run or walk.
+The bounds written (bind pose) cover the vertices of the triangles in this file and nothing else: every mesh of
+the GLB, which is what the converter exported (hidden wargear and shadow copies never reach the GLB); joints,
+markers and animation poses do not count. The plugin sizes a model by the height of this box, so a banner pole or
+a raised weapon that is part of the exported look is part of the height.
 Rigid input works too: a GLB without a skin gets one identity joint "root"; unskinned primitives in a
 skinned GLB are baked to their node's world transform and bound (weight 1) to the nearest joint ancestor
 of their node (else joint 0).
@@ -10,14 +19,23 @@ of their node (else joint 0).
 Format (little endian, whole file gzip-compressed):
   b"TYRM" u32 version(1)
   u32 nJoints; per joint: str name, i32 parent, f32[3] pos, f32[4] rot(xyzw), f32[3] scale   (rest local TRS)
-  u32 nTex;    per texture: str name, u32 nbytes, png bytes
+  u32 nTex;    per texture: str name, u32 nbytes, the picture: a PNG, or (starting with "DDS ") ready for the graphics
+               card: DXT1 or DXT5 with every smaller size, bottom row first as Unity wants raw data
   u32 nVerts;  f32[3n] pos, f32[3n] normal, f32[2n] uv, u16[4n] joint index, f32[4n] weight
   f32[16 * nJoints] bindposes (Unity Matrix4x4 order m00,m10,m20,m30,m01,... i.e. column-major)
   u32 nSub;    per submesh: i32 texture index, u32 nIdx, u32[nIdx] indices
   f32[3] boundsMin, f32[3] boundsMax (bind pose, Unity space)
   u32 nClips;  per clip: str name, f32 fps, u32 nFrames, u8 loop,
                then nFrames * nJoints * (f32[3] pos, f32[4] rot, f32[3] scale)
+  only when a material has more than a colour picture (a plugin that does not know this part ignores it):
+  b"MAPS" u32 nSub; per submesh: i32 normal map, i32 mask map (texture indices, -1 = none)
 str = u16 length + utf8.
+
+The normal map is the GLB's normalTexture in the channel order 1, y, y, x. The mask map is the one of the game's unit
+shader (R metallic, G occlusion, B glow, A smoothness), made of metallicRoughnessTexture, occlusionTexture, the
+brightness of emissiveTexture and the material's factors. --maxmap limits their size. Pictures whose sides are powers
+of two are stored as DXT (a 2048 set takes 14 MB of graphics memory instead of 64, and nothing has to be unpacked
+while the game runs); --png keeps them as PNG.
 
 Everything is converted from glTF (right-handed) to Unity (left-handed) by mirroring X:
 position/normal x -> -x, quaternion (x,y,z,w) -> (x,-y,-z,w), matrix M -> S M S with S = diag(-1,1,1,1),
@@ -25,6 +43,13 @@ triangle winding reversed, uv v -> 1 - v.
 """
 import argparse, gzip, io, json, struct, sys
 import numpy as np
+
+# Part of every runtime model's stamp (tools/pack_models.py): bump it whenever a change here alters the .tyrm
+# written from the same GLB, so the next build writes every model again.
+# 2: clips found ignoring letter case (they were dropped silently), loop flag for IDLE_1-style names, bounds from
+#    the vertices triangles use
+# 3: pictures as DXT with their smaller sizes; glow in the mask map
+TYRM_VERSION = "3"
 
 CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
@@ -116,6 +141,32 @@ def sample(times, values, t, interp, is_rot):
     return values[k] * (1 - f) + values[k + 1] * f
 
 
+def wanted_clips(csv, single, none, have):
+    """The clip names asked for, in order, once each: None for all three options = every animation of the GLB."""
+    if none:
+        return []
+    if csv is None and not single:
+        return list(have)
+    out = []
+    for c in [c for c in (csv or "").split(",") if c] + list(single or []):
+        if c not in out:
+            out.append(c)
+    return out
+
+
+def find_clip(name, have):
+    """The GLB animation a clip name means: that exact name, else the one that differs only in letter case."""
+    if name in have:
+        return name
+    low = name.lower()
+    return next((h for h in have if h.lower() == low), None)
+
+
+def loops(name):
+    low = name.lower()
+    return any(k in low for k in ("idle", "move", "run", "walk"))
+
+
 def wstr(f, s):
     b = s.encode("utf-8")
     f.write(struct.pack("<H", len(b)))
@@ -127,8 +178,13 @@ def main():
     ap.add_argument("inp")
     ap.add_argument("out")
     ap.add_argument("--clips", default=None)
+    ap.add_argument("--clip", action="append", default=None, help="one clip name, whole (repeatable)")
+    ap.add_argument("--no-clips", action="store_true", help="write no clips")
     ap.add_argument("--fps", type=float, default=30.0)
-    ap.add_argument("--maxtex", type=int, default=1024)
+    ap.add_argument("--maxtex", type=int, default=4096)
+    ap.add_argument("--maxmap", type=int, default=4096, help="largest side of normal and mask maps")
+    ap.add_argument("--no-maps", action="store_true", help="colour pictures only")
+    ap.add_argument("--png", action="store_true", help="keep every picture as PNG")
     ap.add_argument("--keepall", action="store_true", help="keep joints that move no vertex")
     a = ap.parse_args()
     g = Glb(a.inp)
@@ -221,6 +277,7 @@ def main():
     pos, nrm, uv, jn, wt, subs = [], [], [], [], [], []
     tex_of_mat = {}
     textures = []
+    maps = {}  # colour texture index -> (normal map, mask map) texture indices
     base = 0
     for ni, n in enumerate(nodes):
         if "mesh" not in n:
@@ -258,8 +315,19 @@ def main():
                         img = j["textures"][bct["index"]]["source"]
                         b, name, mime = g.image_bytes(img)
                         b = shrink(b, a.maxtex)
+                        if j["materials"][mat].get("alphaMode") == "MASK":
+                            name = (name or "colour") + "|holes"  # the plugin cuts the picture's holes out
                         textures.append((name, b))
                         ti = len(textures) - 1
+                        if not a.no_maps:
+                            nm, mask = surface_maps(g, j["materials"][mat], a.maxmap)
+                            at_ = []
+                            for m_ in (nm, mask):
+                                if m_ is not None:
+                                    textures.append(m_)
+                                at_.append(len(textures) - 1 if m_ is not None else -1)
+                            if max(at_) >= 0:
+                                maps[ti] = tuple(at_)
                 tex_of_mat[mat] = ti
             pos.append(p); nrm.append(nn); uv.append(t); jn.append(jj); wt.append(ww)
             subs.append((tex_of_mat[mat], idx + base))
@@ -310,14 +378,17 @@ def main():
 
     # clips
     anims = {an.get("name", f"anim{i}"): an for i, an in enumerate(j.get("animations", []))}
-    names = list(anims) if a.clips is None else [c for c in a.clips.split(",") if c]
+    names = wanted_clips(a.clips, a.clip, a.no_clips, list(anims))
     clips = []
+    missing = []
     nodeidx_to_joint = {ni: old_to_new[remap[jindex[ni]]] for ni in joints if remap[jindex[ni]] in old_to_new}
     for cname in names:
-        if cname not in anims:
+        src = find_clip(cname, anims)
+        if src is None:
             print(f"warn: clip {cname} missing", file=sys.stderr)
+            missing.append(cname)
             continue
-        an = anims[cname]
+        an = anims[src]
         chans = {}
         tmax = 0.0
         for ch in an["channels"]:
@@ -346,10 +417,13 @@ def main():
                 frames[fi, ji, 0:3] = to_u_t(tv)
                 frames[fi, ji, 3:7] = to_u_q(rv)
                 frames[fi, ji, 7:10] = sv
-        loop = 1 if any(k in cname for k in ("idle", "move", "run", "walk")) else 0
+        loop = 1 if loops(cname) else 0
         clips.append((cname, a.fps, nf, loop, frames))
 
-    bmin = P.min(0); bmax = P.max(0)
+    # the box the plugin sizes the model by: the vertices the triangles use (bind pose), nothing else
+    drawn = np.unique(np.concatenate([idx for _, idx in subs])) if subs else np.arange(len(P))
+    box = P[drawn] if len(drawn) else P
+    bmin = box.min(0); bmax = box.max(0)
     f = io.BytesIO()
     f.write(b"TYRM"); f.write(struct.pack("<I", 1))
     f.write(struct.pack("<I", len(jt)))
@@ -357,6 +431,9 @@ def main():
         wstr(f, nm); f.write(struct.pack("<i", pj))
         f.write(to_u_t(t).tobytes()); f.write(to_u_q(r).tobytes()); f.write(np.asarray(s_, np.float32).tobytes())
     f.write(struct.pack("<I", len(textures)))
+    if not a.png:
+        masks = {k for v in maps.values() for k in v}
+        textures = [(n, dds(b, i in masks or n.endswith("|holes"))) for i, (n, b) in enumerate(textures)]
     for name, b in textures:
         wstr(f, name); f.write(struct.pack("<I", len(b))); f.write(b)
     f.write(struct.pack("<I", len(P)))
@@ -371,12 +448,91 @@ def main():
     f.write(struct.pack("<I", len(clips)))
     for cname, fps, nf, loop, frames in clips:
         wstr(f, cname); f.write(struct.pack("<fIB", fps, nf, loop)); f.write(frames.tobytes())
+    if maps:
+        f.write(b"MAPS"); f.write(struct.pack("<I", len(subs)))
+        for ti, _ in subs:
+            f.write(struct.pack("<ii", *maps.get(ti, (-1, -1))))
     raw = f.getvalue()
     with gzip.open(a.out, "wb", compresslevel=6) as fo:
         fo.write(raw)
     print(json.dumps({"out": a.out, "joints": len(jt), "verts": int(len(P)), "tris": int(sum(len(i) for _, i in subs) // 3),
                       "textures": [(n, len(b)) for n, b in textures], "clips": [(c[0], c[2]) for c in clips],
+                      "maps": len(maps), "missing": missing, "height": round(float(bmax[1] - bmin[1]), 3),
                       "bounds": [bmin.round(3).tolist(), bmax.round(3).tolist()], "raw_bytes": len(raw)}))
+
+
+def surface_maps(g, mat, maxsize):
+    """-> (name, png) of the normal map and of the HDRP mask map of a glTF material, None where it has none"""
+    try:
+        from PIL import Image
+    except ImportError:
+        return None, None
+
+    def picture(ref):
+        b, name, _ = g.image_bytes(g.j["textures"][ref["index"]]["source"])
+        im = Image.open(io.BytesIO(b)).convert("RGB")
+        im.thumbnail((maxsize, maxsize))
+        return name, im
+
+    def as_png(im):
+        o = io.BytesIO(); im.save(o, "PNG")
+        return o.getvalue()
+
+    normal = mask = None
+    if "normalTexture" in mat:
+        name, im = picture(mat["normalTexture"])
+        # laid out as Unity's compressed normal maps are (1, y, y, x): the game's own unit shader and HDRP/Lit both read it
+        a = np.asarray(im)
+        a = np.stack([np.full_like(a[..., 0], 255), a[..., 1], a[..., 1], a[..., 0]], -1)
+        normal = (name, as_png(Image.fromarray(a, "RGBA")))
+    pbr = mat.get("pbrMetallicRoughness", {})
+    mr, ao = pbr.get("metallicRoughnessTexture"), mat.get("occlusionTexture")
+    if mr or ao:
+        name, im = picture(mr or ao)
+        a = np.asarray(im, np.float32)
+        out = np.zeros(a.shape[:2] + (4,), np.float32)
+        out[..., 0] = (a[..., 2] if mr else 255) * pbr.get("metallicFactor", 1.0)
+        out[..., 1] = 255
+        if ao:
+            out[..., 1] = np.asarray(picture(ao)[1].resize(im.size), np.float32)[..., 0]
+        if "emissiveTexture" in mat:
+            glow = picture(mat["emissiveTexture"])[1].resize(im.size)
+            out[..., 2] = np.asarray(glow, np.float32).max(-1) * max(mat.get("emissiveFactor", [0]))
+        out[..., 3] = 255 - (a[..., 1] if mr else 255) * pbr.get("roughnessFactor", 1.0)
+        mask = (name + "_mask", as_png(Image.fromarray(np.clip(np.round(out), 0, 255).astype(np.uint8), "RGBA")))
+    return normal, mask
+
+
+def dds(png, four):
+    """A PNG as DXT1 (DXT5 when four channels count) with every smaller size; the PNG itself when it cannot be."""
+    try:
+        from PIL import Image
+        im = Image.open(io.BytesIO(png)).convert("RGBA")
+        w, h = im.size
+        if min(w, h) < 8 or w & (w - 1) or h & (h - 1):
+            return png
+        kind = "DXT5" if four else "DXT1"
+        im = im.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        head, body, n = None, b"", 0
+        while True:
+            # blocks are 4 x 4: the last sizes are stored as one block each
+            o = io.BytesIO()
+            block = im if min(im.size) >= 4 else im.resize((max(4, im.size[0]), max(4, im.size[1])), Image.NEAREST)
+            (block if four else block.convert("RGB")).save(o, "DDS", pixel_format=kind)
+            b = o.getvalue()
+            if b[84:88] != kind.encode():  # a Pillow before 11.2 writes these unpacked
+                return png
+            head = head or b[:128]
+            body += b[128:]
+            n += 1
+            if im.size == (1, 1):
+                break
+            im = im.resize((max(1, im.size[0] // 2), max(1, im.size[1] // 2)), Image.BOX)
+        head = bytearray(head)
+        struct.pack_into("<I", head, 28, n)
+        return bytes(head) + body
+    except (ImportError, ValueError, OSError, KeyError):
+        return png
 
 
 def shrink(png, maxsize):

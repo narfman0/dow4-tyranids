@@ -2,6 +2,7 @@
   "race": "tyranids",
   "speech": "tyranids",
   "teamcolour": "tyranids_race/Leviathan.teamcolour",
+  "surface": {"organic": true, "building": false},
   "cards": {
     "chopaboy": "hormagaunt",
     "choppaboy": "hormagaunt",

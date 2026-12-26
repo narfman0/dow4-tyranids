@@ -26,7 +26,10 @@ def main():
             for c in spec.get(k, []):
                 if c not in clips:
                     clips.append(c)
-        src = os.path.join(ROOT, "out", "ua", spec.get("source", name) + ".glb")
+        # with its surface maps (dow4-factions tools/pack_surface.py) when they are made, else the colour-only conversion
+        src = os.path.join(ROOT, "out", "surface", spec.get("source", name) + ".glb")
+        if not os.path.exists(src):
+            src = os.path.join(ROOT, "out", "ua", spec.get("source", name) + ".glb")
         dst = os.path.join(ROOT, "out", "tyrm", spec.get("file", name + ".tyrm"))
         r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "glb2tyrm.py"), src, dst, "--clips", ",".join(clips)],
                            capture_output=True, text=True)
