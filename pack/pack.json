@@ -3,7 +3,7 @@
   "id": "tyr",
   "name": "Tyranids",
   "_value": "The standalone plugin uses lobby value 7. The pack loader takes 8..30 only (it keeps 7 free for the standalone plugin, which may be installed beside it), so the pack takes the first value no other pack uses.",
-  "value": 15,
+  "value": 23,
   "donor": "Ork",
   "_hud": "Own frame art is supplied: tools/make_hud.py builds 86 sprites (purple frames, the faction badge, the BIOMASS meter letters) into out/hud/tyr/, and the plugin reads them from packs/tyr/hud/<sprite name>.png, where a file wins over the recolour. The hud block is the recolour for every Ork sprite and tint without a prepared picture, with the standalone plugin's numbers (hue 10-70 becomes 285, saturation x0.85, value x0.8).",
   "hud": { "sprites": ["ORK_", "OKR_", "WAAAGH"], "from": [10, 70], "to": 285, "sat": 0.85, "val": 0.8 },
