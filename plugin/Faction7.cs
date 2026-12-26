@@ -52,12 +52,11 @@ namespace DoW4Tyranids
             P("AsFlag", nameof(AsFlag));
             P("FactionNameLocaKey", nameof(NameLocaKey));
             P("Icon", nameof(Icon));
-            // ShowBuildButton is not in this list and must not be: its code is "return true", which the compiler shares between
-            // about 1100 methods of the game, so a patch on it lands in all of them, on every thread. With it, lobby starts
-            // of the stock Labyrinth map crashed while loading (0.1.0).
-            foreach (var n in new[] { "GetFactionDefaultColor", "GetFactionDefaultSubfaction", "GetFactionDefaultUnitCardSubfaction", "GetShortcutName",
-                         "HasResourceType", "IngameHUDAtlasIconPrefix" })
-                P(n, nameof(AsOrk));
+            // Only these three. The other helpers are not asked for the lobby's rows, and a patch on them breaks the game:
+            // GetFactionDefaultSubfaction, ...UnitCardSubfaction, GetFactionDefaultColor, HasResourceType, GetShortcutName and
+            // IngameHUDAtlasIconPrefix begin with short jumps inside the bytes a patch overwrites (first jump: Space Marines),
+            // and PrewarmPoolsTask asks the first of them while a battle loads: stock Labyrinth from the lobby crashed there.
+            // ShowBuildButton is "return true", code that the compiler shares between about 1100 methods.
             Plugin.Note($"faction 7: lobby helpers armed ({Armed.Count})");
         }
 
@@ -155,15 +154,6 @@ namespace DoW4Tyranids
             Asked++;
             __result = Cards.Prefix + "faction";
             return false;
-        }
-
-        public static void AsOrk(ref Faction __0)
-        {
-            if (__0 == Tyranids)
-            {
-                Asked++;
-                __0 = Faction.Ork;
-            }
         }
     }
 }
