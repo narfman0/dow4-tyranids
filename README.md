@@ -8,7 +8,9 @@ the Dawn of War (2004) fan mods Tyranid Mod and Ultimate Apocalypse (see [Credit
 (build 27447005). Single-player skirmish only; the plugin switches itself off in multiplayer. See
 [What is and is not tested](#what-is-and-is-not-tested).
 
-![Tyranid base in battle: Hive Node, Evolution Chamber, Regeneration Sac, purple interface](docs/hud.jpg)
+![Tyranid buildings and units with the 0.2.0 surfaces, placed on the map in a test run](docs/base.jpg)
+
+![The purple interface in a battle (picture from 0.1.0)](docs/hud.jpg)
 
 ## What you get
 
