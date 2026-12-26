@@ -110,7 +110,7 @@ game's assets.
 
 ## As a pack of dow4-factions
 
-*On branch `pack`; nothing of it has run in the game yet.* The same faction is also written as a faction pack
+*Run on 2026-12-25 with dow4-factions `3d61017`: one showcase (29 of 32 models photographed, the three others are spares no unit uses; purple HUD and BIOMASS meter art shown) and three AI matches (won; a normal base, 17-23 squads, Biomass granted from kills with the Ork income off). Not yet played by a person.* The same faction is also written as a faction pack
 for the shared plugin [dow4-factions](https://github.com/narfman0/dow4-factions), which loads any number of extra
 factions (Eldar, Tau, Chaos Daemons ...) into one lobby, so Tyranids can share a match with them. The standalone
 plugin above and its 0.1.0 download are unchanged; use one or the other, never both at once (both would make
