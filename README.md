@@ -141,9 +141,10 @@ models, sizes and animations (`pack/mapping.json` is generated and compared with
 
 What differs:
 
-- The lobby entry is faction value 15, not 7 (the shared plugin takes 8 to 30).
-- **Biomass needs a version of dow4-factions with faction resources** (`"resource"` in `pack.json`; being written).
-  Without it a Tyranid player has the Ork Waaagh! income under the Biomass name.
+- The lobby entry's number is not 7: the shared plugin hands the numbers out when the game starts (`"value": 23` in
+  `pack.json` is a wish) and moves a faction to a free one if another mod holds it.
+- **Biomass needs dow4-factions from 2026-12-25 or later** (faction resources, `"resource"` in `pack.json`). With an
+  older one a Tyranid player has the Ork Waaagh! income under the Biomass name.
 - Not available to a pack yet: purple shots and effects, the purple hero selection circle, the replaced screen
   effect of the buff stratagem. The list, with what each needs: [notes/pack-port.md](notes/pack-port.md).
 - More than the standalone plugin does, going by what the shared plugin does for its other packs: the numbers
