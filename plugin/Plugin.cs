@@ -16,7 +16,7 @@ namespace DoW4Tyranids
     /// player's units (overlay on the hidden donor puppet, own skeleton and clips) and renames them.
     /// Models and clips live in BepInEx/plugins/DoW4Tyranids/models/*.tyrm, the donor->model table in mapping.json.
     /// </summary>
-    [BepInPlugin("narfman0.dow4.tyranids", "DoW4 Tyranids", "0.1.0")]
+    [BepInPlugin("narfman0.dow4.tyranids", "DoW4 Tyranids", "0.2.0")]
     public sealed class Plugin : BasePlugin
     {
         internal static ManualLogSource Log;
