@@ -93,7 +93,8 @@ To remove the mod, delete `BepInEx/plugins/DoW4Tyranids/` and `BepInEx/config/na
   in a test; they probably still look like Ork structures.
 - Part of the unit bar's outer border stays Ork yellow, and the opening objective hint still says
   "Build a Boyz Fort!".
-- No team colours on Tyranid models: they keep the Leviathan paint of the original mod.
+- No colour schemes in this standalone plugin: the models keep the Leviathan paint of the original mod. As a pack of
+  dow4-factions (below) they have schemes of their own, in the game's Army Painter too.
 - The art is DoW1 models from 2004-2020, scaled up; since 0.2.0 with normal, shine, glow and occlusion maps, made from
   the mod's own shine and glow maps and the shape of the models. You can put better models of your own in their place
   (below).
@@ -143,6 +144,9 @@ models, sizes and animations (`pack/mapping.json` is generated and compared with
 
 What differs:
 
+- **Colour schemes**: the pack has presets of its own, and schemes of your own can be made in the Army Painter
+  ([dow4-factions, Colour schemes](https://github.com/narfman0/dow4-factions#colour-schemes)). It needs the art built
+  with `.paint` files; without them the painter does not offer the faction.
 - The lobby entry's number is not 7: the shared plugin hands the numbers out when the game starts (`"value": 23` in
   `pack.json` is a wish) and moves a faction to a free one if another mod holds it.
 - **Biomass needs dow4-factions from 2026-12-25 or later** (faction resources, `"resource"` in `pack.json`). With an
