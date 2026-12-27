@@ -1,0 +1,11 @@
+[
+  {"id": "leviathan", "name": "Leviathan", "primary": [205, 183, 156], "secondary": [110, 68, 109], "trim": [97, 183, 1]},
+  {"id": "moloch", "name": "Moloch", "primary": [157, 33, 27], "secondary": [39, 39, 39], "trim": [85, 160, 71]},
+  {"id": "behemoth", "name": "Behemoth", "primary": [141, 58, 55], "secondary": [36, 87, 97], "trim": [129, 211, 235]},
+  {"id": "daedalus", "name": "Daedalus", "primary": [33, 139, 58], "secondary": [235, 205, 140], "trim": [119, 51, 117]},
+  {"id": "giger", "name": "Giger", "primary": [93, 93, 93], "secondary": [40, 40, 40], "trim": [128, 130, 132]},
+  {"id": "harbringer", "name": "Harbinger", "primary": [167, 95, 159], "secondary": [40, 40, 40], "trim": [250, 94, 210]},
+  {"id": "hargax", "name": "Hargax", "primary": [127, 118, 82], "secondary": [52, 47, 40], "trim": [200, 151, 158]},
+  {"id": "kraken", "name": "Kraken", "primary": [186, 169, 143], "secondary": [119, 35, 35], "trim": [52, 14, 14]},
+  {"id": "titan", "name": "Titan", "primary": [63, 63, 64], "secondary": [133, 39, 39], "trim": [45, 194, 79]}
+]
