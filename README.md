@@ -99,16 +99,17 @@ To remove the mod, delete `BepInEx/plugins/DoW4Tyranids/` and `BepInEx/config/na
   (below).
 - Single-player skirmish only. Campaign, Last Stand and multiplayer are untouched.
 
-## Better models, if you own Battlesector
+## Better models, if you own Battlesector or Space Marine 2
 
 `python better_models.py` replaces 11 units (Zoanthrope, Lictor, Ravener, Rippers and the buildings keep the pack's models)
 with models made from your own copy of Warhammer 40,000: Battlesector. It finds both games through
 Steam (and offers to open Steam's install window if Battlesector is missing), asks before it does anything, and puts the
 models into this pack's `models/override/` folder in the game. `--check` only looks, `--remove` brings the pack's own models
-back. It needs Python 3 and [dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository.
+back. If you own Warhammer 40,000: Space Marine 2, the Tyranid Warrior is made from that instead; this also needs the game's
+free Mod Tools (in Steam under Tools) and the .NET 8 SDK. The script needs Python 3 and [dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository.
 
-Nothing of Battlesector is in this repository. Its licence (section 3.4 of the End Users Agreement in its folder) does not
-allow copying or reusing its content, so using this is your decision; do not pass the converted models on.
+Nothing of either game is in this repository. Their licences (Battlesector: section 3.4 of the End Users Agreement in its
+folder; Space Marine 2: its EULA in Steam) do not allow copying or reusing their content, so using this is your decision; do not pass the converted models on.
 
 ## Your own models
 

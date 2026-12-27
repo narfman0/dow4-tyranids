@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Better Tyranid models, made from your own copy of Warhammer 40,000: Battlesector.
+"""Better Tyranid models, made from your own copy of Warhammer 40,000: Battlesector or Space Marine 2.
 
     python better_models.py             find the games through Steam, convert, put the models into Dawn of War IV
     python better_models.py --check     say what was found, change nothing
