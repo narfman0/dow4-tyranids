@@ -13,9 +13,12 @@
     { "id": "unit_tyr_trygon", "donor": "unit_ork_gorkanaut_megashoota_default", "card": "trygon", "squad": 1.0, "hp": 1.1, "speed": 1.15, "damage": 1.0, "cost": 1.0, "time": 1.0, "tag": "Monster" },
     { "id": "unit_tyr_hivetyrant", "donor": "unit_ork_warbossuniq_default", "card": "hive_tyrant", "hp": 1.2, "speed": 0.95, "damage": 1.15, "cost": 1.0, "time": 1.0 },
     { "id": "unit_tyr_broodlord", "donor": "unit_ork_bbossuniq_default", "card": "broodlord", "hp": 0.85, "speed": 1.3, "damage": 1.3, "cost": 1.0, "time": 1.0, "melee": true },
-    { "id": "unit_tyr_swarmlord", "donor": "unit_ork_bbosssquiguniq_default", "card": "hive_tyrant", "hp": 1.35, "speed": 1.0, "damage": 1.25, "cost": 1.1, "time": 1.0 },
+    { "id": "unit_tyr_swarmlord", "donor": "unit_ork_bbosssquiguniq_default", "card": "swarmlord", "hp": 1.35, "speed": 1.0, "damage": 1.25, "cost": 1.1, "time": 1.0 },
     { "id": "unit_tyr_neurothrope", "donor": "unit_ork_wurrboyuniq_default", "card": "zoanthrope", "hp": 0.85, "speed": 1.05, "damage": 1.2, "cost": 1.0, "time": 1.0 }
   ],
+  "upgrades": {
+    "upg_ork_deffdread_melee": { "cost": 2.0, "time": 1.5 }
+  },
   "stats": {
     "unit_ork_shootaboy": { "squad": 1.5, "hp": 0.6, "speed": 1.15, "damage": 0.7, "cost": 0.9, "time": 0.85 },
     "unit_ork_choppaboy": { "squad": 1.5, "hp": 0.6, "speed": 1.3, "damage": 0.7, "cost": 0.9, "time": 0.85, "melee": true },
@@ -24,11 +27,13 @@
     "unit_ork_flashgitz": { "hp": 1.25 },
     "unit_ork_stormboy": { "squad": 1.5, "hp": 0.6, "speed": 1.2, "damage": 0.75, "cost": 0.9, "time": 0.9 },
     "unit_ork_squighogboy": { "speed": 1.1, "damage": 1.1 },
+    "unit_ork_deffdread_melee": { "hp": 1.6, "speed": 1.05, "damage": 1.3, "cost": 1.05, "tag": "Monster", "melee": true },
     "unit_ork_deffdread": { "hp": 1.3, "speed": 0.95, "damage": 1.15, "cost": 1.05, "tag": "Monster" },
     "unit_ork_gunwagon": { "hp": 0.8, "speed": 0.8, "damage": 1.2 },
     "unit_ork_gorkanaut": { "hp": 1.1, "speed": 1.15, "tag": "Monster" },
     "unit_ork_warbossuniq": { "hp": 1.2, "speed": 0.95, "damage": 1.15 },
     "unit_ork_bbossuniq": { "hp": 0.85, "speed": 1.3, "damage": 1.3, "melee": true },
+    "unit_ork_alphasquiguniq": { "speed": 0.5 },
     "unit_ork_bbosssquiguniq": { "hp": 1.35, "damage": 1.25, "cost": 1.1 },
     "unit_ork_wurrboyuniq": { "hp": 0.85, "speed": 1.05, "damage": 1.2 }
   },

@@ -40,7 +40,7 @@
       "id": "unit_tyr_swarmlord",
       "donor": "unit_ork_bbosssquiguniq_default",
       "name": "Swarmlord",
-      "card": "hive_tyrant",
+      "card": "swarmlord",
       "blurb": "The Hive Mind's general (Beastboss on Squigosaur rules)."
     },
     {

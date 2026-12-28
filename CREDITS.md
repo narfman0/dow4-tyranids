@@ -8,6 +8,11 @@ Warhammer 40,000: Dawn of War (2004), converted by this project's tools:
 - **Tyranid Mod** v0.5b3 by the Tyranid Mod team: https://www.moddb.com/mods/tyranid-mod
 - **Ultimate Apocalypse** (Tyranid models added by its THB module): https://www.moddb.com/mods/ultimate-apocalypse-mod
 
+**Four units are made from 3D-print sculpts**, coloured, rigged to the skeletons above and converted by this project:
+
+- Zoanthrope / Neurothrope, Swarmlord and Old One Eye: sculpts by VOD.
+- Norn: sculpt by Kaitech.
+
 All rights to that art and audio stay with their authors. This project claims none of it.
 
 **Interface pictures** are Dawn of War IV's own Ork HUD sprites, recoloured.

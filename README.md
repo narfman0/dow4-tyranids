@@ -20,6 +20,7 @@ Made and tested on Linux (Proton), game Patch 2 (build 27447005).
   Broodlord, Swarmlord and Neurothrope.
 - **Own units and buildings** by name and numbers (squad size, health, speed, damage, cost): swarms are bigger and frailer,
   structures cost 10 % less, grow 20 % faster and have 15 % less health than the Ork ones.
+- **The Carnifex can grow into a Norn**: a bigger melee monster in place of the donor's melee refit.
 - **Biomass instead of Waaagh!** The meter fills from enemies killed (model, vehicle, building, hero) and from nothing else.
 
   ![The Biomass meter](docs/biomass.jpg)
@@ -40,7 +41,7 @@ Pictures are from test runs of 0.1.0 and 0.2.0. The buildings have been remodell
 <!-- units -->
 | | |
 |---|---|
-| ![Hive Tyrant (hero; the Swarmlord uses this model too)](docs/units/hive_tyrant.jpg)<br>Hive Tyrant (hero; the Swarmlord uses this model too) | ![Broodlord (hero)](docs/units/broodlord.jpg)<br>Broodlord (hero) |
+| ![Hive Tyrant (hero)](docs/units/hive_tyrant.jpg)<br>Hive Tyrant (hero) | ![Broodlord (hero)](docs/units/broodlord.jpg)<br>Broodlord (hero) |
 | ![Neurothrope (hero) / Zoanthrope](docs/units/zoanthrope.jpg)<br>Neurothrope (hero) / Zoanthrope | ![Termagants](docs/units/termagant.jpg)<br>Termagants |
 | ![Hormagaunts](docs/units/hormagaunt.jpg)<br>Hormagaunts | ![Rippers](docs/units/ripper_swarm.jpg)<br>Rippers |
 | ![Genestealers](docs/units/genestealer.jpg)<br>Genestealers | ![Tyranid Warriors](docs/units/tyranid_warrior.jpg)<br>Tyranid Warriors |
@@ -76,8 +77,8 @@ Pictures are from test runs of 0.1.0 and 0.2.0. The buildings have been remodell
 
 On Linux/Proton the BepInEx pack needs the Steam launch option `WINEDLLOVERRIDES="winhttp=n,b" %command%`.
 
-The models, pictures and voices in the download are converted from Tyranid Mod and Ultimate Apocalypse and are not ours: see
-[CREDITS.md](CREDITS.md). To build them yourself: [dow4-factions, Art](https://github.com/narfman0/dow4-factions#art), and
+The models, pictures and voices in the download are converted from Tyranid Mod, Ultimate Apocalypse and
+four 3D-print sculpts (Zoanthrope, Swarmlord, Old One Eye, Norn) and are not ours: see [CREDITS.md](CREDITS.md). To build them yourself: [dow4-factions, Art](https://github.com/narfman0/dow4-factions#art), and
 `notes/ua-tyranids.md` for this race.
 
 ## Known limits
