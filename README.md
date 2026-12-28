@@ -8,7 +8,7 @@ Made and tested on Linux (Proton), game Patch 2 (build 27447005).
 
 > **The standalone Tyranid plugin (`DoW4Tyranids`, up to 0.2.0) is discontinued.** Since 0.3.0 the Tyranids are a pack of the
 > shared plugin, like the other seven factions. Coming from the old plugin, **delete `BepInEx/plugins/DoW4Tyranids/` first**: the
-> two make the same identifiers and clash. The new download holds no models or voices (see [Install](#install)); the old one did.
+> two make the same identifiers and clash.
 
 ![Tyranid buildings and units, placed on the map in a test run](docs/base.jpg)
 
@@ -25,15 +25,15 @@ Made and tested on Linux (Proton), game Patch 2 (build 27447005).
   ![The Biomass meter](docs/biomass.jpg)
 - **Purple interface** in place of the Ork colours.
 - **Nine colour schemes** (Leviathan, Behemoth, Kraken and others), in the game's Army Painter too, where you can make your own
-  ([Colour schemes](https://github.com/narfman0/dow4-factions#colour-schemes)). Schemes need the models.
+  ([Colour schemes](https://github.com/narfman0/dow4-factions#colour-schemes)).
 - **The skirmish AI plays Tyranids too.**
-- With the art built (below): Tyranid models and animations, unit pictures, voices, and the BIOMASS lettering of the meter.
+- **Tyranid models and animations, unit pictures, voices**, and the BIOMASS lettering of the meter.
 
 Underneath they still use the Ork rules: the same shape of tech tree, research, abilities and weapons, with Tyranid numbers.
 
 ## Screenshots
 
-Pictures are from test runs of 0.1.0 and 0.2.0 with the art built. The buildings have been remodelled since.
+Pictures are from test runs of 0.1.0 and 0.2.0. The buildings have been remodelled since.
 
 ### Heroes and units
 
@@ -69,16 +69,16 @@ Pictures are from test runs of 0.1.0 and 0.2.0 with the art built. The buildings
    game once.
 2. If you have the old standalone plugin, delete `BepInEx/plugins/DoW4Tyranids/` and
    `BepInEx/config/narfman0.dow4.tyranids.cfg`.
-3. Download `DoW4Tyranids-<version>.zip` (0.3.0 or newer) from this repository's Releases page and unpack it into the game
+3. Download `DoW4Tyranids-<version>.zip` (0.3.1 or newer; 0.3.0 has no models) from this repository's Releases page and unpack it into the game
    folder, next to `DawnOfWar4.exe`. It holds the shared plugin and this pack (`BepInEx/plugins/DoW4Factions/packs/tyr/`). The
    zips of several factions go over each other.
 4. Pick **Tyranids** in the skirmish lobby's faction list.
 
 On Linux/Proton the BepInEx pack needs the Steam launch option `WINEDLLOVERRIDES="winhttp=n,b" %command%`.
 
-The download is code and tables only: it brings no models, unit pictures or voices, so the faction looks and sounds like the
-Orks, whose rules it uses. The look in the pictures here comes from files you build yourself from your own copy of the source
-mods ([dow4-factions, Art](https://github.com/narfman0/dow4-factions#art); `notes/ua-tyranids.md` has the details for this race).
+The models, pictures and voices in the download are converted from Tyranid Mod and Ultimate Apocalypse and are not ours: see
+[CREDITS.md](CREDITS.md). To build them yourself: [dow4-factions, Art](https://github.com/narfman0/dow4-factions#art), and
+`notes/ua-tyranids.md` for this race.
 
 ## Known limits
 
@@ -120,8 +120,8 @@ share files converted from another game's assets.
 
 ## What is in this repository
 
-Data tables (`pack/*.json`), the Tyranid part of the art tools (`tools/`) and the research behind the faction (`notes/`). No
-models, pictures or audio are included or distributed; the screenshots in `docs/` are captures of the running game. The plugin,
+Data tables (`pack/*.json`), the Tyranid part of the art tools (`tools/`) and the research behind the faction (`notes/`). Models,
+pictures and audio are in the release zips only; the screenshots in `docs/` are captures of the running game. The plugin,
 its tests and its packaging are in [dow4-factions](https://github.com/narfman0/dow4-factions). The code of the old standalone
 plugin is in this repository's history, last at tag `v0.2.0`.
 
