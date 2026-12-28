@@ -3,7 +3,7 @@
 
 Input: out/hud/ork/*.png  (Ork HUD sprites, extracted from the game's IngameHUDAtlas with
        ~/.hermes/cache/scratch/hud_extract.py; game data, git-ignored)
-Output: out/hud/tyr/<same name>.png, loaded by plugin/Hud.cs for a Tyranid local player.
+Output: out/hud/tyr/<same name>.png, loaded by dow4-factions plugin/Hud.cs for a Tyranid local player.
 
 - frames: Ork hazard yellow/orange -> hive purple, rust -> bone; greys kept
 - Ork glyph emblems (resource header, stratagem head icon) -> the faction badge (out/cards/faction.png)

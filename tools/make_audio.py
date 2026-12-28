@@ -3,7 +3,7 @@
 
 Output (git-ignored, third-party audio): out/audio/<kind>/<unit>/<event>/<name>.ogg + out/audio/index.json
   kind = speech (unit voice lines) | sfx (weapon/body/structure sounds)
-The plugin (plugin/Voices.cs) loads them with UnityWebRequestMultimedia (OGG) from BepInEx/plugins/DoW4Tyranids/audio.
+The shared plugin (dow4-factions plugin/Voices.cs) reads them from packs/tyr/audio/.
 Decoding: vgmstream-cli (Relic codec) -> ffmpeg (mono, 24 kHz, Vorbis q3, peak-normalised a little).
 usage: tools/make_audio.py [-j N]
 """

@@ -1,6 +1,6 @@
 # Credits
 
-**Code** (plugin, tools, data tables): narfman0, MIT licence (see `LICENSE`).
+**Code** (tools, data tables): narfman0, MIT licence (see `LICENSE`).
 
 **Tyranid models, animations, unit pictures and voices** come from two fan-made mods for the original
 Warhammer 40,000: Dawn of War (2004), converted by this project's tools:
@@ -15,7 +15,6 @@ All rights to that art and audio stay with their authors. This project claims no
 **Tools and libraries**
 - [blender_dow](https://github.com/amorgun/blender_dow) by amorgun: reading Dawn of War `.whm` models in Blender.
 - [vgmstream](https://github.com/vgmstream/vgmstream): decoding Dawn of War `.fda` audio.
-- [NVorbis](https://github.com/NVorbis/NVorbis) (MIT): Ogg Vorbis decoding in the plugin, shipped as `NVorbis.dll`.
 - [Cpp2IL](https://github.com/SamboyCoding/Cpp2IL): reading the game's code.
 - DoW4 BepInEx Pack (Nexus Mods): the loader.
 
