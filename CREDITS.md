@@ -15,6 +15,8 @@ Warhammer 40,000: Dawn of War (2004), converted by this project's tools:
 
 All rights to that art and audio stay with their authors. This project claims none of it.
 
+**Icons** of upgrades, research and stratagems (`pack/icons/`) are this project's own drawings, MIT licence like the code.
+
 **Interface pictures** are Dawn of War IV's own Ork HUD sprites, recoloured.
 
 **Tools and libraries**
