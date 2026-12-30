@@ -105,7 +105,7 @@ The Broodlord has his head, its horn and the claws of his upper arms since then;
 
 On Linux/Proton the BepInEx pack needs the Steam launch option `WINEDLLOVERRIDES="winhttp=n,b" %command%`.
 
-The models, pictures and voices in the download are converted from Ultimate Apocalypse and
+The models, pictures and voices in the download are converted from Tyranid Mod, Ultimate Apocalypse and
 four 3D-print sculpts (Zoanthrope, Swarmlord, Old One Eye, Norn) and are not ours: see [CREDITS.md](CREDITS.md). To build them yourself: [dow4-factions, Art](https://github.com/narfman0/dow4-factions#art), and
 `notes/ua-tyranids.md` for this race.
 
