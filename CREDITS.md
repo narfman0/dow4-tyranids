@@ -2,11 +2,9 @@
 
 **Code** (tools, data tables): narfman0, MIT licence (see `LICENSE`).
 
-**Tyranid models, animations, unit pictures and voices** come from two fan-made mods for the original
-Warhammer 40,000: Dawn of War (2004), converted by this project's tools:
-
-- **Tyranid Mod** v0.5b3 by the Tyranid Mod team: https://www.moddb.com/mods/tyranid-mod
-- **Ultimate Apocalypse** (Tyranid models added by its THB module): https://www.moddb.com/mods/ultimate-apocalypse-mod
+**Tyranid models, animations, unit pictures and voices** come from **Ultimate Apocalypse**, a fan-made mod for the original
+Warhammer 40,000: Dawn of War (2004), by the Ultimate Apocalypse mod team, with their permission:
+https://www.moddb.com/mods/ultimate-apocalypse-mod. Converted by this project's tools.
 
 **Four units are made from 3D-print sculpts**, coloured, rigged to the skeletons above and converted by this project:
 
