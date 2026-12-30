@@ -30,7 +30,7 @@ EXTRA=(
   "Tyranids_Art $T/carnifex_khazi.whm carnifex_khazi"
   "Tyranids_Art $T/carnifex_skiller.whm carnifex_skiller"
   "Tyranids_Art $T/OldOneEye.whm old_one_eye"
-  "UltimateApocalypse_THB art/ebps/races/ua_tyranids/troops/broodlord.whm broodlord"
+  "UltimateApocalypse_THB art/ebps/races/ua_tyranids/troops/broodlord.whm broodlord vis_base,vis_head1,vis_w_claws"   # the look UA itself starts with (.whe: vis_body, vis_head, vis_claws)
   "UltimateApocalypse_THB $T/gargoyle.whm gargoyle"   # fails in blender_dow (mesh chunk), see notes
   "Tyranids_Art $T/gargoyle.whm gargoyle_tm05"
   "UltimateApocalypse_THB $T/carnifex_uber.whm carnifex_uber_tervigon"

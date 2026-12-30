@@ -112,6 +112,12 @@ What `tools/ua_convert.py` does per model:
    loadout (auto: the `.whe` clause whose weapon equals the default weapon, else first `vis_*`;
    override with `--vis`), `<unit>_allparts.glb` keeps every mesh. Per-animation mesh visibility
    and the parsed `.whe` (motions -> animations, clauses, conditions, events) are in `<unit>.json`.
+   The automatic choice takes ONE `vis_*`, which is wrong for a model whose body, head and claws have one each: the
+   Broodlord went without head, horn and upper claws until 2026-12-30. Right are the `vis` motions of the `.whe` that no
+   condition asks for (`vis_body`, `vis_head`, `vis_claws`). Checked for every other model of the pack that day: what they
+   leave out is other weapons, random crests, later tiers and damage stages, and the dirt mound of the Ravener; no body part.
+   The horn has a see-through skirt that is drawn black (one picture per model, no blending), so the surface step leaves
+   those 12 triangles out: `"surface": {"trim": 0.5}` in `pack/sources.json`.
 
 ## Tyranid roster (UA 1.89.53)
 
@@ -189,7 +195,7 @@ Counts below come from the sidecar `.json` (loader side) and `tools/glb_check.py
 | GLB | source .whm | bones | glTF joints | tris shown / all | anims (whm) | anims (glb) | textured mats | size | default loadout (vis anims) |
 |---|---|---|---|---|---|---|---|---|---|
 | biovore | `Tyranids_Art/Data/art/ebps/races/tyranids/troops/biovore.whm` | 52 | 52 | 2395 / 2395 | 33 | 33 | 1/1 | 6.8 MB | - |
-| broodlord | `UltimateApocalypse_THB/data/art/ebps/races/ua_tyranids/troops/broodlord.whm` | 66 | 66 | 3239 / 6789 | 30 | 30 | 3/3 | 6.1 MB | vis_base |
+| broodlord | `UltimateApocalypse_THB/data/art/ebps/races/ua_tyranids/troops/broodlord.whm` | 66 | 66 | 4334 / 6789 | 30 | 30 | 5/5 | 6.2 MB | vis_base,vis_head1,vis_w_claws |
 | carnifex_khazi | `Tyranids_Art/Data/art/ebps/races/tyranids/troops/carnifex_khazi.whm` | 129 | 129 | 5001 / 13775 | 24 | 24 | 2/2 | 11.0 MB | vis_bs |
 | carnifex_skiller | `Tyranids_Art/Data/art/ebps/races/tyranids/troops/carnifex_skiller.whm` | 129 | 129 | 5001 / 13775 | 24 | 24 | 2/2 | 11.0 MB | vis_bs |
 | carnifex_uber_tervigon | `UltimateApocalypse_THB/data/art/ebps/races/tyranids/troops/carnifex_uber.whm` | 106 | 106 | 8432 / 10717 | 70 | 65 | 6/6 | 27.0 MB | vis_barbed_strangler |
