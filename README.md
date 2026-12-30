@@ -119,7 +119,7 @@ four 3D-print sculpts (Zoanthrope, Swarmlord, Old One Eye, Norn) and are not our
   plugin.
 - Campaign, Last Stand and multiplayer are untouched.
 
-## Better models, if you own Battlesector or Space Marine 2
+## Better models, if you own Dawn of War II: Retribution, Battlesector or Space Marine 2
 
 `python better_models.py` makes better models from your own copy of these games:
 
@@ -127,18 +127,22 @@ four 3D-print sculpts (Zoanthrope, Swarmlord, Old One Eye, Norn) and are not our
 |---|---|
 | Warhammer 40,000: Space Marine 2 | 13: Termagant, Hormagaunt, Warrior, Gargoyle, Rippers, Ravener, Lictor, Zoanthrope, Biovore, Spore Mines, Carnifex, Trygon, Hive Tyrant |
 | Warhammer 40,000: Battlesector | 11: Termagant, Hormagaunt, Warrior, Gargoyle, Genestealer, Broodlord, Biovore, Spore Mines, Carnifex, Trygon, Hive Tyrant |
+| Warhammer 40,000: Dawn of War II: Retribution | 17, all but the Gargoyle: Termagant, Hormagaunt, Genestealer, Broodlord, Warrior, Zoanthrope, Lictor, Rippers, Spore Mines, Ravener, Trygon, Carnifex, Old One Eye, Hive Tyrant, Swarmlord, Biovore, Norn. Also all 14 buildings |
 
-One of them is enough. With both, Space Marine 2 makes its 13 and Battlesector the Genestealer and the Broodlord.
-Buildings keep the pack's models.
+One of them is enough. With several, each model comes from the first game in this list that has it;
+`python better_models.py --first dow2` takes Dawn of War II's first, so the whole army has one look. Its Broodlord, Trygon,
+Biovore and Norn are that game's nearest relatives (Genestealer, Ravener, a small Carnifex, Tyrant Guard). Only Dawn of
+War II has buildings; without it they keep the pack's models. Voices and unit pictures always stay the pack's.
 
 The script finds the games through Steam, asks before it does anything, and puts the models into this pack's
 `models/override/` folder in the game. `--check` only looks, `--remove` brings the pack's own models back, `--without
-sm2` or `--without battlesector` leaves a game out. It needs Python 3 and
+sm2`, `--without battlesector` or `--without dow2` leaves a game out. It needs Python 3 and
 [dow4-factions](https://github.com/narfman0/dow4-factions) cloned next to this repository. Space Marine 2 also needs its
 free Mod Tools (in Steam under Tools) and the .NET 8 SDK.
 
-Nothing of either game is in this repository. Their licences (Battlesector: section 3.4 of the End Users Agreement in
-its folder; Space Marine 2: its EULA in Steam) do not allow copying or reusing their content, so using this is your
+Nothing of these games is in this repository. Their licences (Battlesector: section 3.4 of the End Users Agreement in
+its folder; Space Marine 2: its EULA in Steam; Dawn of War II:
+[Modding Terms 2 and 3(c)](https://store.steampowered.com/eula/15620_eula_0)) do not allow copying or reusing their content, so using this is your
 decision; do not pass the converted models on.
 
 ## Your own models

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Better Tyranid models, made from your own copy of Warhammer 40,000: Battlesector or Space Marine 2.
+"""Better Tyranid models, made from your own copy of Dawn of War II: Retribution, Battlesector or Space Marine 2.
 
     python better_models.py             find the games through Steam, convert, put the models into Dawn of War IV
+    python better_models.py --first dow2    the same, Dawn of War II's models before the others'
     python better_models.py --check     say what was found, change nothing
     python better_models.py --remove    back to this pack's own models
 
