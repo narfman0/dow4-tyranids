@@ -27,28 +27,28 @@
       "donor": "unit_ork_warbossuniq_default",
       "name": "Hive Tyrant",
       "card": "hive_tyrant",
-      "blurb": "Synapse beast commanding the swarm; the swarm feeds on Biomass (Warboss rules)."
+      "blurb": "Synapse beast commanding the swarm; the swarm feeds on Biomass."
     },
     {
       "id": "unit_tyr_broodlord",
       "donor": "unit_ork_bbossuniq_default",
       "name": "Broodlord",
       "card": "broodlord",
-      "blurb": "Genestealer patriarch (Beastboss rules)."
+      "blurb": "Genestealer patriarch."
     },
     {
       "id": "unit_tyr_swarmlord",
       "donor": "unit_ork_bbosssquiguniq_default",
       "name": "Swarmlord",
       "card": "swarmlord",
-      "blurb": "The Hive Mind's general (Beastboss on Squigosaur rules)."
+      "blurb": "The Hive Mind's general."
     },
     {
       "id": "unit_tyr_neurothrope",
       "donor": "unit_ork_wurrboyuniq_default",
       "name": "Neurothrope",
       "card": "zoanthrope",
-      "blurb": "Psychic synapse node of the swarm (Weirdboy rules)."
+      "blurb": "Psychic synapse node of the swarm."
     }
   ]
 }
