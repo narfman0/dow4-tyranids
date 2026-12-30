@@ -30,7 +30,34 @@ Made and tested on Linux (Proton), game Patch 2 (build 27447005).
 - **The skirmish AI plays Tyranids too.**
 - **Tyranid models and animations, unit pictures, voices**, and the BIOMASS lettering of the meter.
 
-Underneath they still use the Ork rules: the same shape of tech tree, research, abilities and weapons, with Tyranid numbers.
+- **Abilities of their own** for almost every unit and commander ([list](#abilities)), used by the computer player too.
+
+Underneath they still use the Ork rules: the same shape of tech tree, research and weapons, with Tyranid numbers.
+
+### Abilities
+
+*On `main`, not in a release yet; it needs a shared plugin newer than 0.4.7.* Built from abilities of the stock game (all factions) with own numbers, names and texts; their pictures and effects are stock.
+
+| Who | Ability |
+|---|---|
+| Termagants | **Restless Brood** (always on): lost members come back for free. Spore Sac (grenade) with the leader upgrade |
+| Hormagaunts | **Leaping Assault** with the leader upgrade: a jump of up to 25 m onto the enemy |
+| Genestealers | **Tearing Frenzy**: faster attacks that pierce more armour for 8 s |
+| Tyranid Warriors (both kinds), Neurothrope | **Synaptic Web** (always on): Tyranids within 20 m deal 10 % more and take 10 % less damage |
+| Raveners | **Burrow**: down, and up again within 45 m |
+| Zoanthropes | **Mind Lance**: one strong psychic hit |
+| Carnifex, Norn | **Battering Charge**: up to 35 m, knocks enemies down |
+| Harpy | **Shrill Cry**: enemies around it deal 20 % less damage for 8 s |
+| Biovore | **Birth Spore Mines** |
+| Lictor | **Scent Trail**: Tyranids around it are faster and deal more damage for 10 s. It no longer repairs; Rippers do (Knit Flesh) |
+| Trygon | **Undermining Charge**; **Static Discharge**: area damage, stops vehicles for 4 s |
+| Hive Tyrant | **Hive Will**: +30 % damage, +20 % speed around him for 10 s (in place of the teleport home); **Mind Shriek** (equipment): enemies around him deal 35 % less damage |
+| Broodlord | **Brood Fury**: more damage around him; **Unseen Approach** (equipment): vanish and appear within 45 m |
+| Swarmlord | **Rising Frenzy**: more damage around him |
+| Neurothrope | **Mind Storm**: psychic lightning on an area |
+
+A squad can buy its leader once it has its first veterancy level, as with the Orks. Tyranid Warriors cost 20 % more than before,
+for the Synaptic Web.
 
 ## Screenshots
 
