@@ -46,7 +46,7 @@ for the Synaptic Web.
 
 ## In-game gallery
 
-Captured in Dawn of War IV with the local Retribution conversion. The close-ups use the test camera; the final picture shows the normal battle view.
+Captured in Dawn of War IV with the local Retribution conversion. The close-ups use the test camera. The last two pictures show the normal battle view.
 
 ### Broods and commanders
 
@@ -66,6 +66,12 @@ Captured in Dawn of War IV with the local Retribution conversion. The close-ups 
 | ![Hive Node](docs/buildings/hive-node.jpg)<br>Hive Node | ![Spawning Pool](docs/buildings/spawning-pool.jpg)<br>Spawning Pool |
 | ![Bio-Artillery Node](docs/buildings/bio-artillery.jpg)<br>Bio-Artillery Node | ![Chitin Barricade](docs/buildings/chitin-barricade.jpg)<br>Chitin Barricade |
 | ![Evolution Chamber](docs/buildings/evolution-chamber.jpg)<br>Evolution Chamber | ![Power Node](docs/buildings/power-node.jpg)<br>Power Node |
+
+### In battle
+
+Hormagaunts in the red and black of Hive Fleet Moloch, with the build menu and Leaping Assault on the unit panel:
+
+![Moloch Hormagaunts and the Tyranid interface](docs/hud.jpg)
 
 ![Tyranids fighting over a capture point](docs/battle.jpg)
 
