@@ -119,9 +119,11 @@ What `tools/ua_convert.py` does per model:
    The horn has a see-through skirt that is drawn black (one picture per model, no blending), so the surface step leaves
    those 12 triangles out: `"surface": {"trim": 0.5}` in `pack/sources.json`.
    The Tyranid Warrior's hood keeps his head in the dark, so the surface step makes the head lighter: `"surface": {"lighten": "head:1.9:18"}`.
-   **Colour shares** (`pack_paint.py`): the Warrior's GLB comes from this repository's own converter (`tools/convert_all.sh`). While the
-   generated, git-ignored `pack/art.tsv` lies there, `pack_paint.py` converts him with the other one, whose picture is laid out differently: green ribs
-   in Moloch, without an error. Move `pack/art.tsv` aside first, for every model of `convert_all.sh` that was not converted again since.
+   **Colour shares** (`pack_paint.py`): this repository's models come from its own converter (`tools/convert_all.sh`), which reads the pictures of the
+   Tyranid Mod. Until 2026-12-30 `pack_paint.py` measured them through dow4-factions' converter instead whenever the generated, git-ignored `pack/art.tsv`
+   lay there; that one finds Ultimate Apocalypse's repainted pictures first (Warrior, Carnifex, their weapons), and the shares did not fit: green ribs in
+   Moloch, without an error. It now goes by how the model was made (no `out/glb/<model>.job` = `convert_all.sh`), so `pack/art.tsv` can stay, and
+   refuses a model whose shares do not give its own picture back. All shipped shares of this pack were checked: none was made with the fault.
 
 ## Tyranid roster (UA 1.89.53)
 
