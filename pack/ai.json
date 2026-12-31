@@ -1,0 +1,36 @@
+{
+  "_comment": "Tyranids: a swarm from the first minute. Termagants, Hormagaunts, Genestealers.",
+  "phases": [
+    {"gaunts": 1, "hormagaunts": 0.6},
+    {"gaunts": 1, "hormagaunts": 0.6, "termagants": 0.6},
+    {"gaunts": 1, "termagants": 0.4, "stealers": 1.2, "brood": 0.3},
+    {"gaunts": 0.4, "termagants": 0.2, "stealers": 1.2, "brood": 0.8, "warriors": 0.8, "raveners": 0.5, "gargoyles": 0.5, "zoans": 0.4, "mines": 0.2, "harpies": 0.8},
+    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "gargoyles": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "harpies": 0.15, "carnifex": 0.15, "biovore": 0.15},
+    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "gargoyles": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "harpies": 0.15, "carnifex": 0.15, "biovore": 0.15},
+    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "gargoyles": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "harpies": 0.15, "carnifex": 0.15, "biovore": 0.15}
+  ],
+  "lateFrom": 4,
+  "late": {
+    "beasts": {"carnifex": 1.8, "warriors": 1, "biovore": 0.6},
+    "swarm": {"gaunts": 1, "hormagaunts": 0.8, "stealers": 1.6, "gargoyles": 0.8, "carnifex": 0.8, "harpies": 0.5},
+    "synapse": {"brood": 1.4, "warriors": 1.4, "zoans": 0.7, "biovore": 1.2, "harpies": 0.7}
+  },
+  "income": [[0, 0], [500, 15], [505, 30], [700, 40], [800, 45], [900, 50], [1030, 60]],
+  "attack": 2,
+  "lists": {
+    "gaunts": {"tier": 0, "units": {"unit_ork_choppaboy_choppa_default": 2, "unit_ork_shootaboy_shoota_default": 1}},
+    "termagants": {"tier": 0, "units": {"unit_ork_shootaboy_shoota_default": 2}},
+    "hormagaunts": {"tier": 0, "units": {"unit_ork_choppaboy_choppa_default": 3}},
+    "stealers": {"tier": 1, "units": {"unit_ork_beastboy_choppa_default": 3}},
+    "raveners": {"tier": 1, "units": {"unit_ork_squighogboy_standard_default": 2}},
+    "gargoyles": {"tier": 1, "units": {"unit_ork_stormboy_choppa_default": 2}},
+    "brood": {"tier": 1, "units": {"unit_ork_flashgitz_snazzgun_default": 2, "unit_ork_shootaboy_shoota_default": [1, 2]}},
+    "warriors": {"tier": 1, "units": {"unit_ork_meganob_kustomshoota_default": 1, "unit_ork_choppaboy_choppa_default": [1, 2]}},
+    "zoans": {"tier": 1, "units": {"unit_ork_wurrboybase_default": 1, "unit_ork_shootaboy_shoota_default": 1}},
+    "mines": {"tier": 1, "units": {"unit_ork_bombsquig_standard_default": 2}},
+    "lictor": {"tier": 1, "units": {"unit_ork_mekboy_standard_default": 1, "unit_ork_beastboy_choppa_default": [1, 2]}},
+    "harpies": {"tier": 1, "units": {"unit_ork_deffkopta_rokkit_default": 2}},
+    "carnifex": {"tier": 2, "units": {"unit_ork_deffdread_bigshoota_default": 1, "unit_ork_choppaboy_choppa_default": [1, 2]}},
+    "biovore": {"tier": 2, "units": {"unit_ork_gunwagon_kannon_default": 1, "unit_ork_shootaboy_shoota_default": [1, 2]}}
+  }
+}
