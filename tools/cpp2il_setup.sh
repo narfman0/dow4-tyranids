@@ -17,7 +17,7 @@ dotnet build Cpp2IL/Cpp2IL/Cpp2IL.csproj -c Release -f net9.0 -v q -nologo 2>&1 
 DLL=$(find Cpp2IL/Cpp2IL/bin/Release -name Cpp2IL.dll | head -1); echo "DLL=$DLL"
 mkdir -p game
 G='~/.local/share/Steam/steamapps/common/DawnOfWar4/DawnOfWar4'
-rsync -a "9900x:$G/GameAssembly.dll" "9900x:$G/DawnOfWar4_Data/il2cpp_data/Metadata/global-metadata.dat" game/
+rsync -a "mars:$G/GameAssembly.dll" "mars:$G/DawnOfWar4_Data/il2cpp_data/Metadata/global-metadata.dat" game/
 for fmt in diffable-cs isil; do
   [ -d out-$fmt ] && continue
   dotnet "$DLL" --force-binary-path game/GameAssembly.dll --force-metadata-path game/global-metadata.dat \
