@@ -133,7 +133,9 @@ four 3D-print sculpts (Zoanthrope, Swarmlord, Old One Eye, Norn) and are not our
 One of them is enough. With several, each model comes from the first game in this list that has it;
 `python better_models.py --first dow2` takes Dawn of War II's first, so the whole army has one look. Its Broodlord, Trygon,
 Biovore and Norn are that game's nearest relatives (Genestealer, Ravener, a small Carnifex, Tyrant Guard). Only Dawn of
-War II has buildings; without it they keep the pack's models. Voices and unit pictures always stay the pack's.
+War II has buildings; without it they keep the pack's models. It also replaces the voices: its creature calls for the units
+and its Tyranid announcer ("Our base building is under attack") as the advisor; `--no-voices` keeps the pack's. The voices
+need a plugin newer than 0.5.0. Unit pictures always stay the pack's.
 
 The script finds the games through Steam, asks before it does anything, and puts the models into this pack's
 `models/override/` folder in the game. `--check` only looks, `--remove` brings the pack's own models back, `--without
