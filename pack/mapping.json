@@ -184,7 +184,16 @@
       "die": [
         "die_1",
         "die_2"
-      ]
+      ],
+      "muzzle": {
+        "aim_target": ["bone31", 0.1432, -0.4308, 0.9237],
+        "eff_rokkit_01": ["bone31", 0.1432, -0.4308, 0.9237],
+        "eff_rokkit_02": ["bone31", 0.1432, -0.4308, 0.9237],
+        "eff_rokkit_03": ["bone31", 0.1432, -0.4308, 0.9237],
+        "eff_rokkit_04": ["bone31", 0.1432, -0.4308, 0.9237],
+        "eff_rokkit_05": ["bone31", 0.1432, -0.4308, 0.9237],
+        "eff_rokkit_06": ["bone31", 0.1432, -0.4308, 0.9237]
+      }
     },
     "ripper_swarm": {
       "source": "ripper_swarm",
@@ -267,7 +276,16 @@
         "die2"
       ],
       "height": 3.0,
-      "moveSpeed": 3.0
+      "moveSpeed": 3.0,
+      "muzzle": {
+        "eff_kannon": ["biovorechest", -0.01098, 2.743, 1.829],
+        "eff_mounted_bigshoota": ["biovorechest", -0.01098, 2.743, 1.829],
+        "eff_L_bigshoota": ["biovorechest", -0.01098, 2.743, 1.829],
+        "eff_R_bigshoota": ["biovorechest", -0.01098, 2.743, 1.829],
+        "eff_lobba_gun": ["biovorechest", -0.01098, 2.743, 1.829],
+        "eff_bigshoota": ["biovorechest", -0.01098, 2.743, 1.829],
+        "eff_zzapgun": ["biovorechest", -0.01098, 2.743, 1.829]
+      }
     },
     "carnifex": {
       "source": "carnifex",
@@ -290,7 +308,19 @@
       ],
       "height": 5.0,
       "moveSpeed": 1.6,
-      "maxRate": 3.4
+      "maxRate": 3.4,
+      "muzzle": {
+        "eff_skorcha_L_01": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
+        "eff_skorcha_R_01": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
+        "eff_kustommegablasta_L": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
+        "eff_kustommegablasta_R": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
+        "eff_rokkit_L_01": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
+        "eff_rokkit_L_02": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
+        "eff_rokkit_R_01": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
+        "eff_rokkit_R_02": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
+        "eff_bigshoota_L": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
+        "eff_bigshoota_R": ["carnifexvenomr2", 0.3636, 0.8104, 4.204]
+      }
     },
     "hive_tyrant": {
       "source": "hive_tyrant",
@@ -334,7 +364,24 @@
       ],
       "height": 9.0,
       "moveSpeed": 4.0,
-      "fire": []
+      "fire": [],
+      "muzzle": {
+        "eff_skorcha": ["trygon_head", 0.0134, 9.389, 8.371],
+        "eff_weapon_twinBigShoota_01": ["trygon_head", 0.0134, 9.389, 8.371],
+        "eff_weapon_twinBigShoota_02": ["trygon_head", 0.0134, 9.389, 8.371],
+        "eff_weapon_twinBigShoota_03": ["trygon_head", 0.0134, 9.389, 8.371],
+        "eff_weapon_twinBigShoota_04": ["trygon_head", 0.0134, 9.389, 8.371],
+        "eff_weapon_gatling1": ["trygon_head", 0.0134, 9.389, 8.371],
+        "eff_weapon_gatling2": ["trygon_head", 0.0134, 9.389, 8.371],
+        "eff_weapon_gatling3": ["trygon_head", 0.0134, 9.389, 8.371],
+        "eff_weapon_gatling4": ["trygon_head", 0.0134, 9.389, 8.371],
+        "eff_weapon_gatling5": ["trygon_head", 0.0134, 9.389, 8.371],
+        "eff_weapon_gatling6": ["trygon_head", 0.0134, 9.389, 8.371],
+        "eff_weapon_rokkitLauncha_01": ["trygon_head", 0.0134, 9.389, 8.371],
+        "eff_weapon_rokkitLauncha_02": ["trygon_head", 0.0134, 9.389, 8.371],
+        "eff_weapon_rokkitLauncha_03": ["trygon_head", 0.0134, 9.389, 8.371],
+        "eff_weapon_rokkitLauncha_04": ["trygon_head", 0.0134, 9.389, 8.371]
+      }
     },
     "bld_hq": {
       "source": "bld_hq",
@@ -546,7 +593,10 @@
       "run": [
         "run_charge_forward"
       ],
-      "runSpeed": 5.3
+      "runSpeed": 5.3,
+      "muzzle": {
+        "eff_bigkustomshoota": ["bip01 head", -0.01221, 4.987, 2.75]
+      }
     },
     "norn": {
       "source": "stl_norn",
