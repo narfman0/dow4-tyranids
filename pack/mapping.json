@@ -229,6 +229,7 @@
       "aim": []
     },
     "trygon": {
+      "title": "Ravener Alpha",
       "idle": [
         "melee_talons_talons/fb_idle_stand_01",
         "melee_talons_talons/fb_idle_stand_02",
@@ -346,6 +347,7 @@
       "aim": []
     },
     "biovore": {
+      "title": "Barbed Strangler Carnifex",
       "idle": [
         "talons_venomcannon/fb_idle_stand_01",
         "talons_venomcannon/fb_idle_stand_02",
@@ -370,6 +372,7 @@
       "aim": []
     },
     "norn": {
+      "title": "Tyrant Guard",
       "idle": [
         "melee_blade/fb_idle_stand_01",
         "melee_blade/fb_idle_stand_02",
