@@ -1,6 +1,6 @@
 # Tyranids for Dawn of War IV
 
-Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/dow4-factions). The **0.7.0 development version** converts Tyranid models, pictures and voices from **Dawn of War II: Retribution** on your computer. The old art downloads have been retired. Do not use the 0.6.0 plugin with these tables.
+Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/dow4-factions). Since 0.7.0 its creatures, buildings, unit pictures and voices are those of **Dawn of War II: Retribution**, and they are in the download. The older downloads, with other art, have been withdrawn.
 
 ![Ravener Alpha leading the swarm in Dawn of War IV](docs/swarm.jpg)
 
@@ -8,16 +8,16 @@ Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/do
 
 ## Install or upgrade
 
-1. Close the game. Install the DoW4 BepInEx Pack, the matching DoW4 Factions plugin and these pack tables. Move any discontinued standalone `DoW4Tyranids` plugin outside `BepInEx/plugins` first.
-2. Use matching checkouts of `dow4-factions` and `dow4-tyranids` side by side. In `dow4-tyranids`, run `python better_models.py --check`. If Steam cannot find the games, supply `--dow2 DIR` and `--dow4 DIR` with the respective installation directories.
-3. Run `python better_models.py` (Python 3.10+, NumPy, UnityPy and Pillow 11.2 or newer; no Blender). For an upgrade, add `--force`: the installer **moves all previous models, cards, audio and HUD files**, including custom overrides, to `BepInEx/DoW4-art-backups/tyr-*` before installing clean directories. It does not change other factions. No previous art is needed.
-4. Pick Tyranids in skirmish. The plugin skips the faction if the conversion is missing or old art remains. `--build-only` writes to `out/override` without touching the game. `--remove` archives the art and disables the pack. To roll back, restore the previous plugin, pack tables and matching archived directories together.
+1. Close the game. Install the [DoW4 BepInEx Pack](https://www.nexusmods.com/warhammer40000dawnofwariv/mods/2) if you do not have it, and start the game once.
+2. **If you have any older version of the Tyranids, delete the folder `BepInEx/plugins/DoW4Factions/packs/tyr` first.** Unpacking does not remove its old files, and with them the faction stays out of the lobby. The discontinued standalone plugin (`BepInEx/plugins/DoW4Tyranids`) has to go too: the two clash.
+3. Unpack `DoW4Tyranids-<version>.zip` from the [Releases page](https://github.com/narfman0/dow4-tyranids/releases) into the game folder, next to `DawnOfWar4.exe`. It holds the shared plugin and this faction. Update the plugin and all your factions together: 0.7.0 needs the plugin 0.7.0.
+4. Pick **Tyranids** in the skirmish lobby's faction list.
 
 ## Roster
 
-Hive Tyrant, Broodlord, Swarmlord and Neurothrope lead the swarm. The Broodlord is a Genestealer variant. The Ravener Alpha wears epic armour and fires from its mouth. The Barbed Strangler Carnifex provides artillery, distinct from the Venom Cannon Carnifex. That Carnifex can be replaced with a Tyrant Guard via its melee upgrade. Internal IDs for these roles remain stable; start a new match after upgrading.
+Hive Tyrant, Broodlord, Swarmlord and Neurothrope lead the swarm. The Broodlord is a Genestealer variant. The Ravener Alpha wears epic armour and fires from its mouth. The Barbed Strangler Carnifex provides artillery, distinct from the Venom Cannon Carnifex. That Carnifex can be replaced with a Tyrant Guard via its melee upgrade. Internal IDs for these roles remain stable.
 
-Gargoyles and Harpy are retired. Ravener Alpha, Barbed Strangler Carnifex and Tyrant Guard take the places of Trygon, Biovore and Norn. All 17 creature and 14 structure models, animated clips, portraits and voice sets use Retribution. Army Painter uses the original team masks where available, estimating zones on four scenery textures. The interface, ability effects and weapon sounds use Dawn of War IV. The underlying technology tree is adapted from the Orks, with bigger, more fragile broods and a Biomass meter filled by kills.
+Gargoyles and Harpy are retired. Ravener Alpha, Barbed Strangler Carnifex and Tyrant Guard take the places of Trygon, Biovore and Norn. All 17 creature and 14 structure models, their animations, pictures and voices come from Retribution. Army Painter uses the original team masks where available, estimating zones on four scenery textures. The interface, ability effects and weapon sounds use Dawn of War IV. The underlying technology tree is adapted from the Orks, with bigger, more fragile broods and a Biomass meter filled by kills.
 
 ### Abilities
 
@@ -45,7 +45,7 @@ for the Synaptic Web.
 
 ## In-game gallery
 
-Captured in Dawn of War IV with the local Retribution conversion. The close-ups use the test camera. The last two pictures show the normal battle view.
+Captured in Dawn of War IV. The close-ups use the test camera. The last two pictures show the normal battle view.
 
 ### Broods and commanders
 
@@ -73,5 +73,9 @@ Hormagaunts in the red and black of Hive Fleet Moloch, with the build menu and L
 ![Moloch Hormagaunts and the Tyranid interface](docs/hud.jpg)
 
 ![Tyranids fighting over a capture point](docs/battle.jpg)
+
+## Making the art again
+
+For work on the pack, not for playing: with this repository and `dow4-factions` side by side, `python better_models.py --build-only` makes the models, pictures and voices in `out/override` from an installed Retribution (Python 3.10+, NumPy, UnityPy, Pillow 11.2 or newer; no Blender). `--check` says what it finds.
 
 See [Credits](CREDITS.md).

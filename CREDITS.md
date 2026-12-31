@@ -2,7 +2,7 @@
 
 **Code** (tools, data tables): narfman0, MIT licence (see `LICENSE`).
 
-**Art and sound:** The automated conversion reads the player's own installation of Dawn of War II: Retribution (Relic Entertainment). The interface and battle effects use Dawn of War IV at runtime, and the gallery shows in-game screenshots. Game assets and screenshots remain the property of their respective owners and are not covered by the code licence.
+**Art and sound:** Creatures, buildings, their animations, unit pictures and voices are from Warhammer 40,000: Dawn of War II: Retribution by Relic Entertainment, converted for this mod. The interface, battle effects and weapon sounds are those of Dawn of War IV by KING Art Games. They remain the property of their respective owners and are not covered by the code licence.
 
 **Icons** of upgrades, research and stratagems (`pack/icons/`) are this project's own drawings, MIT licence like the code.
 
