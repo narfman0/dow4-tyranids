@@ -13,9 +13,9 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-places = [os.environ.get("DOW4_FACTIONS"), os.path.join(HERE, "..", "dow4-factions")]
+places = [os.path.expanduser(os.environ.get("DOW4_FACTIONS", "")), os.path.join(HERE, "..", "dow4-factions")]
 for place in filter(None, places):
-    tool = os.path.join(os.path.expanduser(place), "tools", "better_models.py")
+    tool = os.path.join(place, "tools", "better_models.py")
     if os.path.isfile(tool) and os.path.isfile(os.path.join(place, "tools", "retribution.py")):
         try:
             sys.exit(subprocess.run([sys.executable, tool, HERE] + sys.argv[1:]).returncode)

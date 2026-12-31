@@ -249,8 +249,8 @@
         "melee_talons_talons/fb_die_normal_b",
         "melee_talons_talons/fb_die_normal_f"
       ],
-      "moveSpeed": 5.0,
-      "height": 5.368,
+      "moveSpeed": 7.03,
+      "height": 7.549,
       "aim": []
     },
     "carnifex": {
@@ -461,7 +461,7 @@
         7.81,
         7.68
       ],
-      "height": 7.046,
+      "height": 10.498,
       "aim": []
     },
     "bld_capillarytower": {
@@ -495,9 +495,7 @@
       "aim": []
     },
     "bld_capillary_vein": {
-      "idle": [
-        "base/idle_2"
-      ],
+      "idle": [],
       "move": [],
       "fire": [],
       "melee": [],
@@ -506,7 +504,7 @@
         7.8,
         6.58
       ],
-      "height": 8.65,
+      "height": 10.081,
       "aim": []
     },
     "bld_sporechimney": {
@@ -519,7 +517,7 @@
         7.99,
         8.38
       ],
-      "height": 4.691,
+      "height": 5.856,
       "aim": []
     },
     "bld_improved_nest": {
@@ -547,7 +545,7 @@
         8.14,
         8.91
       ],
-      "height": 2.279,
+      "height": 5.89,
       "aim": []
     },
     "bld_reclamationpool": {
