@@ -118,6 +118,10 @@ What `tools/ua_convert.py` does per model:
    leave out is other weapons, random crests, later tiers and damage stages, and the dirt mound of the Ravener; no body part.
    The horn has a see-through skirt that is drawn black (one picture per model, no blending), so the surface step leaves
    those 12 triangles out: `"surface": {"trim": 0.5}` in `pack/sources.json`.
+   The Tyranid Warrior's hood keeps his head in the dark, so the surface step makes the head lighter: `"surface": {"lighten": "head:1.9:18"}`.
+   **Colour shares** (`pack_paint.py`): the Warrior's GLB comes from this repository's own converter (`tools/convert_all.sh`). While the
+   generated, git-ignored `pack/art.tsv` lies there, `pack_paint.py` converts him with the other one, whose picture is laid out differently: green ribs
+   in Moloch, without an error. Move `pack/art.tsv` aside first, for every model of `convert_all.sh` that was not converted again since.
 
 ## Tyranid roster (UA 1.89.53)
 

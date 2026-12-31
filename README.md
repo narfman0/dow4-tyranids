@@ -61,8 +61,9 @@ for the Synaptic Web.
 
 ## Screenshots
 
-Pictures are from test runs of 0.1.0 and 0.2.0, the Broodlord's from 2026-12-30. The buildings have been remodelled since.
+Pictures are from test runs of 0.1.0 and 0.2.0, the Broodlord's and the Warriors' from 2026-12-30. The buildings have been remodelled since.
 The Broodlord has his head, its horn and the claws of his upper arms since then; up to 0.5.0 all three were missing.
+The Tyranid Warriors' heads are lighter since then: under the hood nobody could make them out from the game camera.
 
 ### Heroes and units
 
