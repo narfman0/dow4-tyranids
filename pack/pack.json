@@ -1,11 +1,12 @@
 {
   "_comment": "The Tyranids as a faction pack of dow4-factions (https://github.com/narfman0/dow4-factions): how the tables came about: notes/pack-port.md. Keys starting with _ are notes; the plugin does not read them.",
   "id": "tyr",
+  "localArt": "retribution",
   "name": "Tyranids",
   "_value": "A wish: the plugin hands the lobby numbers out when the game starts.",
   "value": 23,
   "donor": "Ork",
-  "_hud": "Own frame art is supplied: tools/make_hud.py builds 86 sprites (purple frames, the faction badge, the BIOMASS meter letters) into out/hud/tyr/, and the plugin reads them from packs/tyr/hud/<sprite name>.png, where a file wins over the recolour. The hud block is the recolour for every Ork sprite and tint without a prepared picture (hue 10-70 becomes 285, saturation x0.85, value x0.8).",
+  "_hud": "Use the game HUD recolour. No borrowed faction emblems.",
   "hud": { "sprites": ["ORK_", "OKR_", "WAAAGH"], "from": [10, 70], "to": 285, "sat": 0.85, "val": 0.8 },
   "_hideEffects": "The Waaagh! fire of the buff stratagem samples the hidden donor's mesh. The shared plugin takes these three statuses off Ork-donor packs by default.",
   "hideEffects": ["UnleashTheWaaagh", "WaaaghCry", "WaaaaghOverload"],

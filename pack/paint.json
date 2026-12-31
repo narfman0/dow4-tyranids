@@ -1,4 +1,0 @@
-{
-  "buildings": {"bone": 0, "ivory": 0, "ringed": 0, "chitin": 1, "flesh": 1, "hood": 1, "head": 1, "horn": 1, "petal": 2, "stripe": 2, "green": 2},
-  "only": {"bld_improved_nest": {"skin": 1}}
-}

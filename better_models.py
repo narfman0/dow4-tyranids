@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Better Tyranid models (and voices, from Dawn of War II), made from your own copy of Dawn of War II: Retribution, Battlesector or Space Marine 2.
+"""Build Tyranid models, paint masks, cards and voices from your own Retribution install.
 
-    python better_models.py             find the games through Steam, convert, put the models into Dawn of War IV
-    python better_models.py --first dow2    the same, Dawn of War II's models before the others'
-    python better_models.py --check     say what was found, change nothing
-    python better_models.py --remove    back to this pack's own models
+    python better_models.py --check
+    python better_models.py --build-only
+    python better_models.py --force     archive old art before replacing it
+    python better_models.py --remove    archive all art and disable the pack
 
-Needs dow4-factions next to this folder (git clone https://github.com/narfman0/dow4-factions), or its place in the
-environment variable DOW4_FACTIONS. The work is done by its tools/better_models.py; all options: --help.
+Set DOW4_FACTIONS if the matching converter checkout is not beside this one.
 """
 import os
 import subprocess
@@ -17,11 +16,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 places = [os.environ.get("DOW4_FACTIONS"), os.path.join(HERE, "..", "dow4-factions")]
 for place in filter(None, places):
     tool = os.path.join(os.path.expanduser(place), "tools", "better_models.py")
-    if os.path.isfile(tool):
+    if os.path.isfile(tool) and os.path.isfile(os.path.join(place, "tools", "retribution.py")):
         try:
             sys.exit(subprocess.run([sys.executable, tool, HERE] + sys.argv[1:]).returncode)
         except KeyboardInterrupt:
             sys.exit(1)
-sys.exit("dow4-factions was not found next to this folder. Get it with\n"
+sys.exit("A Retribution-ready dow4-factions was not found next to this folder. Get it with\n"
          "    git clone https://github.com/narfman0/dow4-factions\n"
          "in the folder that holds this one, or set DOW4_FACTIONS to where it is.")

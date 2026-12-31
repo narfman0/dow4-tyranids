@@ -1,646 +1,597 @@
 {
   "models": {
     "termagant": {
-      "source": "termagant",
       "idle": [
-        "idle1",
-        "idle2",
-        "idle3"
+        "devourer/idle_stand_01",
+        "devourer/idle_stand_02",
+        "devourer/idle_stand_03"
       ],
       "move": [
-        "move1"
-      ],
-      "melee": [
-        "melee1",
-        "melee2",
-        "melee3"
+        "devourer/run"
       ],
       "fire": [
-        "idle_fire_fleshborer"
+        "devourer/fire_stand"
+      ],
+      "melee": [
+        "devourer/melee_attack_01",
+        "devourer/melee_attack_03"
       ],
       "die": [
-        "die1",
-        "die2",
-        "die3",
-        "die4"
+        "devourer/die_normal_b",
+        "devourer/die_normal_f",
+        "devourer/die_normal_l"
       ],
-      "height": 1.25,
-      "moveSpeed": 4.0
+      "height": 1.409,
+      "moveSpeed": 3.74,
+      "aim": []
     },
     "hormagaunt": {
-      "source": "hormagaunt",
       "idle": [
-        "idle_1",
-        "idle_2",
-        "idle_3"
+        "melee_blade/idle_stand_01",
+        "melee_blade/idle_stand_02",
+        "melee_blade/idle_stand_03"
       ],
       "move": [
-        "move_1"
+        "melee_blade/run"
       ],
+      "fire": [],
       "melee": [
-        "melee_attack_1",
-        "melee_attack_2",
-        "melee_attack_3",
-        "melee_attack_4"
+        "melee_blade/melee_attack_01",
+        "melee_blade/melee_attack_02",
+        "melee_blade/melee_attack_03"
       ],
       "die": [
-        "die_normal_1",
-        "die_normal_2",
-        "die_normal_3"
+        "melee_blade/die_normal_b",
+        "melee_blade/die_normal_f",
+        "melee_blade/die_normal_l"
       ],
-      "height": 1.4,
-      "moveSpeed": 4.0,
-      "fire": []
+      "height": 1.45,
+      "moveSpeed": 3.85,
+      "aim": []
     },
     "genestealer": {
-      "source": "genestealer",
       "idle": [
-        "fb_idle_stand_01",
-        "fb_idle_stand_02",
-        "fb_idle_stand_03"
+        "melee_claw/fb_idle_stand_01",
+        "melee_claw/fb_idle_stand_02",
+        "melee_claw/fb_idle_stand_03"
       ],
       "move": [
-        "fb_run"
+        "melee_claw/fb_run"
       ],
+      "fire": [],
       "melee": [
-        "fb_melee_01",
-        "fb_melee_02",
-        "fb_melee_03",
-        "fb_melee_04"
+        "melee_claw/fb_melee_01",
+        "melee_claw/fb_melee_02",
+        "melee_claw/fb_melee_03"
       ],
       "die": [
-        "fb_death_01",
-        "fb_death_02"
+        "melee_claw/fb_death_01",
+        "melee_claw/fb_death_02"
       ],
-      "height": 1.9,
-      "moveSpeed": 4.0,
-      "fire": []
+      "height": 1.924,
+      "moveSpeed": 4.87,
+      "aim": []
     },
     "broodlord": {
-      "source": "broodlord",
       "idle": [
-        "fb_idle_stand_01",
-        "fb_idle_stand_02"
+        "melee_claw/fb_idle_stand_01",
+        "melee_claw/fb_idle_stand_02",
+        "melee_claw/fb_idle_stand_03"
       ],
       "move": [
-        "fb_run"
+        "melee_claw/fb_run"
       ],
+      "fire": [],
       "melee": [
-        "fb_melee_01",
-        "fb_melee_02",
-        "fb_melee_03"
+        "melee_claw/fb_melee_01",
+        "melee_claw/fb_melee_02",
+        "melee_claw/fb_melee_04"
       ],
       "die": [
-        "fb_death_01",
-        "fb_death_02"
+        "melee_claw/fb_death_01",
+        "melee_claw/fb_death_02"
       ],
-      "height": 2.4,
-      "moveSpeed": 4.0,
-      "fire": []
+      "height": 2.694,
+      "moveSpeed": 6.82,
+      "aim": []
     },
     "tyranid_warrior": {
-      "source": "tyranid_warrior",
       "idle": [
-        "idle_all_1",
-        "idle_all_2"
+        "melee_talons_ranged_burst/fb_idle_stand_01",
+        "melee_talons_ranged_burst/fb_idle_stand_02",
+        "melee_talons_ranged_burst/fb_idle_stand_03"
       ],
       "move": [
-        "move_all_1"
-      ],
-      "melee": [
-        "melee_attack_st_1",
-        "melee_attack_st_2",
-        "melee_attack_st_3"
+        "melee_talons_ranged_burst/fb_run"
       ],
       "fire": [
-        "idle_firing_dv"
+        "melee_talons_ranged_burst/fb_fire_stand_02"
+      ],
+      "melee": [
+        "melee_talons_ranged_burst/fb_melee_attack01",
+        "melee_talons_ranged_burst/fb_melee_attack02",
+        "melee_talons_ranged_burst/fb_melee_attack03"
       ],
       "die": [
-        "die_normal_all_1",
-        "die_normal_all_2",
-        "die_normal_all_3"
+        "melee_talons_ranged_burst/fb_die_b",
+        "melee_talons_ranged_burst/fb_die_f"
       ],
-      "height": 2.9,
-      "moveSpeed": 3.5
+      "height": 2.952,
+      "moveSpeed": 3.5,
+      "aim": []
     },
     "zoanthrope": {
-      "source": "stl_zoanthrope",
       "idle": [
-        "idle_1",
-        "idle_2"
+        "mouth/fb_idle_stand_01",
+        "mouth/fb_idle_stand_02",
+        "mouth/fb_idle_stand_03"
       ],
       "move": [
-        "move_1"
+        "mouth/fb_sprint"
+      ],
+      "fire": [
+        "mouth/fb_special_attack_01"
       ],
       "melee": [
-        "melee_attack_1",
-        "melee_attack_2"
+        "mouth/fb_melee_01",
+        "mouth/fb_melee_02"
       ],
       "die": [
-        "die_normal_1"
+        "mouth/fb_die_normal_b",
+        "mouth/fb_die_normal_f"
       ],
-      "height": 2.6,
       "moveSpeed": 3.0,
-      "fire": []
+      "height": 3.234,
+      "aim": []
     },
     "lictor": {
-      "source": "lictor",
       "idle": [
-        "idle_1",
-        "idle_2"
+        "talons_claws/fb_idle_stand_01",
+        "talons_claws/fb_idle_stand_02",
+        "talons_claws/fb_idle_stand_03"
       ],
       "move": [
-        "move_1"
+        "talons_claws/fb_run_01"
       ],
+      "fire": [],
       "melee": [
-        "melee_attack_1",
-        "melee_attack_2",
-        "melee_attack_3"
+        "talons_claws/fb_melee_attack_01",
+        "talons_claws/fb_melee_attack_02",
+        "talons_claws/fb_melee_attack_03"
       ],
       "die": [
-        "die_normal_1",
-        "die_normal_2"
+        "talons_claws/fb_die_normal_b",
+        "talons_claws/fb_die_normal_l"
       ],
-      "height": 3.4,
-      "moveSpeed": 4.0,
-      "fire": []
-    },
-    "gargoyle_tm05": {
-      "source": "gargoyle_tm05",
-      "height": 1.6,
-      "moveSpeed": 5.0,
-      "lift": 2.5,
-      "idle": [
-        "idle1",
-        "idle2"
-      ],
-      "move": [
-        "move1"
-      ],
-      "melee": [],
-      "fire": [
-        "fire_gun_1"
-      ],
-      "die": [
-        "die_1",
-        "die_2"
-      ],
-      "muzzle": {
-        "aim_target": ["bone31", 0.1432, -0.4308, 0.9237],
-        "eff_rokkit_01": ["bone31", 0.1432, -0.4308, 0.9237],
-        "eff_rokkit_02": ["bone31", 0.1432, -0.4308, 0.9237],
-        "eff_rokkit_03": ["bone31", 0.1432, -0.4308, 0.9237],
-        "eff_rokkit_04": ["bone31", 0.1432, -0.4308, 0.9237],
-        "eff_rokkit_05": ["bone31", 0.1432, -0.4308, 0.9237],
-        "eff_rokkit_06": ["bone31", 0.1432, -0.4308, 0.9237]
-      }
+      "height": 3.821,
+      "moveSpeed": 3.75,
+      "aim": []
     },
     "ripper_swarm": {
-      "source": "ripper_swarm",
       "idle": [
-        "idle_1",
-        "idle_2"
+        "ripper/fb_idle_01",
+        "ripper/fb_idle_02"
       ],
       "move": [
-        "run_1"
+        "ripper/fb_run"
       ],
+      "fire": [],
       "melee": [
-        "melee_1"
+        "ripper/fb_melee_attack_01",
+        "ripper/fb_melee_attack_02"
       ],
       "die": [
-        "die_1",
-        "die_2"
+        "ripper/fb_death_b01",
+        "ripper/fb_death_f01"
       ],
-      "height": 0.7,
       "moveSpeed": 3.0,
-      "fire": []
+      "height": 1.2,
+      "aim": []
     },
     "spore_mines": {
-      "source": "spore_mines",
       "idle": [
-        "idle_1"
+        "base/idle",
+        "base/idle2"
       ],
       "move": [
-        "move"
+        "base/moving"
       ],
-      "die": [
-        "die_1"
-      ],
-      "height": 1.2,
-      "moveSpeed": 3.0,
-      "lift": 0.8,
+      "fire": [],
       "melee": [],
-      "fire": []
+      "die": [],
+      "moveSpeed": 3.0,
+      "height": 1.851,
+      "aim": []
     },
     "ravener": {
-      "source": "ravener",
       "idle": [
-        "idle1",
-        "idle2"
+        "melee_talons_talons/fb_idle_stand_01",
+        "melee_talons_talons/fb_idle_stand_02",
+        "melee_talons_talons/fb_idle_stand_03"
       ],
       "move": [
-        "move1"
-      ],
-      "melee": [
-        "melee1",
-        "melee2",
-        "melee3"
+        "melee_talons_talons/fb_run"
       ],
       "fire": [
-        "idlefire1"
-      ],
-      "die": [
-        "die1",
-        "die2"
-      ],
-      "height": 2.4,
-      "moveSpeed": 5.0
-    },
-    "biovore": {
-      "source": "biovore",
-      "idle": [
-        "idle1",
-        "idle2"
-      ],
-      "move": [
-        "move1"
+        "melee_talons_talons/fb_fire_stand"
       ],
       "melee": [
-        "melee1"
-      ],
-      "fire": [
-        "fire1"
-      ],
-      "die": [
-        "die1",
-        "die2"
-      ],
-      "height": 3.0,
-      "moveSpeed": 3.0,
-      "muzzle": {
-        "eff_kannon": ["biovorechest", -0.01098, 2.743, 1.829],
-        "eff_mounted_bigshoota": ["biovorechest", -0.01098, 2.743, 1.829],
-        "eff_L_bigshoota": ["biovorechest", -0.01098, 2.743, 1.829],
-        "eff_R_bigshoota": ["biovorechest", -0.01098, 2.743, 1.829],
-        "eff_lobba_gun": ["biovorechest", -0.01098, 2.743, 1.829],
-        "eff_bigshoota": ["biovorechest", -0.01098, 2.743, 1.829],
-        "eff_zzapgun": ["biovorechest", -0.01098, 2.743, 1.829]
-      }
-    },
-    "carnifex": {
-      "source": "carnifex",
-      "idle": [
-        "idle_all_1",
-        "idle_all_2"
-      ],
-      "move": [
-        "move_all_1"
-      ],
-      "melee": [
-        "melee_attack_ccst_1",
-        "melee_attack_stfr_1"
-      ],
-      "fire": [
-        "idle_firing_vc"
+        "melee_talons_talons/fb_melee_attack_01",
+        "melee_talons_talons/fb_melee_attack_02",
+        "melee_talons_talons/fb_melee_attack_03"
       ],
       "die": [
-        "die_normal_all_1"
+        "melee_talons_talons/fb_die_normal_b",
+        "melee_talons_talons/fb_die_normal_f"
       ],
-      "height": 5.0,
-      "moveSpeed": 1.6,
-      "maxRate": 3.4,
-      "muzzle": {
-        "eff_skorcha_L_01": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
-        "eff_skorcha_R_01": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
-        "eff_kustommegablasta_L": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
-        "eff_kustommegablasta_R": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
-        "eff_rokkit_L_01": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
-        "eff_rokkit_L_02": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
-        "eff_rokkit_R_01": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
-        "eff_rokkit_R_02": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
-        "eff_bigshoota_L": ["carnifexvenomr2", 0.3636, 0.8104, 4.204],
-        "eff_bigshoota_R": ["carnifexvenomr2", 0.3636, 0.8104, 4.204]
-      }
-    },
-    "hive_tyrant": {
-      "source": "hive_tyrant",
-      "idle": [
-        "idle_1",
-        "idle_2"
-      ],
-      "move": [
-        "move"
-      ],
-      "melee": [
-        "melee_1",
-        "melee_2",
-        "melee_3"
-      ],
-      "fire": [
-        "fire_top"
-      ],
-      "die": [
-        "die"
-      ],
-      "height": 4.6,
-      "moveSpeed": 3.5
+      "moveSpeed": 5.0,
+      "height": 2.852,
+      "aim": []
     },
     "trygon": {
-      "source": "trygon",
       "idle": [
-        "idle_1",
-        "idle_2"
+        "melee_talons_talons/fb_idle_stand_01",
+        "melee_talons_talons/fb_idle_stand_02",
+        "melee_talons_talons/fb_idle_stand_03"
       ],
       "move": [
-        "move_1_1"
+        "melee_talons_talons/fb_run"
+      ],
+      "fire": [
+        "melee_talons_talons/fb_fire_stand"
       ],
       "melee": [
-        "melee_attack_1",
-        "melee_attack_2",
-        "melee_attack_3"
+        "melee_talons_talons/fb_melee_attack_01",
+        "melee_talons_talons/fb_melee_attack_02",
+        "melee_talons_talons/fb_melee_attack_03"
       ],
       "die": [
-        "die_normal_1"
+        "melee_talons_talons/fb_die_normal_b",
+        "melee_talons_talons/fb_die_normal_f"
       ],
-      "height": 9.0,
-      "moveSpeed": 4.0,
+      "moveSpeed": 5.0,
+      "height": 5.368,
+      "aim": []
+    },
+    "carnifex": {
+      "idle": [
+        "talons_venomcannon/fb_idle_stand_01",
+        "talons_venomcannon/fb_idle_stand_02",
+        "talons_venomcannon/fb_idle_stand_03"
+      ],
+      "move": [
+        "talons_venomcannon/fb_melee_run"
+      ],
+      "fire": [
+        "talons_venomcannon/fb_fire_stand"
+      ],
+      "melee": [
+        "talons_venomcannon/fb_melee_attack_01",
+        "talons_venomcannon/fb_melee_attack_02",
+        "talons_venomcannon/fb_melee_attack_03"
+      ],
+      "die": [
+        "talons_venomcannon/fb_die_01"
+      ],
+      "height": 5.115,
+      "moveSpeed": 2.6,
+      "aim": []
+    },
+    "old_one_eye": {
+      "idle": [
+        "talons_crushing/fb_idle_stand_01",
+        "talons_crushing/fb_idle_stand_02",
+        "talons_crushing/fb_idle_stand_03"
+      ],
+      "move": [
+        "talons_crushing/fb_run"
+      ],
       "fire": [],
-      "muzzle": {
-        "eff_skorcha": ["trygon_head", 0.0134, 9.389, 8.371],
-        "eff_weapon_twinBigShoota_01": ["trygon_head", 0.0134, 9.389, 8.371],
-        "eff_weapon_twinBigShoota_02": ["trygon_head", 0.0134, 9.389, 8.371],
-        "eff_weapon_twinBigShoota_03": ["trygon_head", 0.0134, 9.389, 8.371],
-        "eff_weapon_twinBigShoota_04": ["trygon_head", 0.0134, 9.389, 8.371],
-        "eff_weapon_gatling1": ["trygon_head", 0.0134, 9.389, 8.371],
-        "eff_weapon_gatling2": ["trygon_head", 0.0134, 9.389, 8.371],
-        "eff_weapon_gatling3": ["trygon_head", 0.0134, 9.389, 8.371],
-        "eff_weapon_gatling4": ["trygon_head", 0.0134, 9.389, 8.371],
-        "eff_weapon_gatling5": ["trygon_head", 0.0134, 9.389, 8.371],
-        "eff_weapon_gatling6": ["trygon_head", 0.0134, 9.389, 8.371],
-        "eff_weapon_rokkitLauncha_01": ["trygon_head", 0.0134, 9.389, 8.371],
-        "eff_weapon_rokkitLauncha_02": ["trygon_head", 0.0134, 9.389, 8.371],
-        "eff_weapon_rokkitLauncha_03": ["trygon_head", 0.0134, 9.389, 8.371],
-        "eff_weapon_rokkitLauncha_04": ["trygon_head", 0.0134, 9.389, 8.371]
-      }
+      "melee": [
+        "talons_crushing/fb_melee_attack_01",
+        "talons_crushing/fb_melee_attack_02",
+        "talons_crushing/fb_melee_attack_03"
+      ],
+      "die": [
+        "talons_crushing/fb_die_01"
+      ],
+      "height": 5.705,
+      "moveSpeed": 2.75,
+      "aim": []
+    },
+    "hive_tyrant": {
+      "idle": [
+        "melee_talons_range_venomcannon/fb_idle_stand_01",
+        "melee_talons_range_venomcannon/fb_idle_stand_02",
+        "melee_talons_range_venomcannon/fb_idle_stand_03"
+      ],
+      "move": [
+        "melee_talons_range_venomcannon/fb_run"
+      ],
+      "fire": [
+        "melee_talons_range_venomcannon/fb_fire_stand"
+      ],
+      "melee": [
+        "melee_talons_range_venomcannon/fb_melee_attack_01",
+        "melee_talons_range_venomcannon/fb_melee_attack_02",
+        "melee_talons_range_venomcannon/fb_melee_attack_03"
+      ],
+      "die": [
+        "melee_talons_range_venomcannon/fb_death_die"
+      ],
+      "height": 5.035,
+      "moveSpeed": 2.8,
+      "aim": []
+    },
+    "swarmlord": {
+      "idle": [
+        "melee_blade/fb_idle_stand_01",
+        "melee_blade/fb_idle_stand_02",
+        "melee_blade/fb_idle_stand_03"
+      ],
+      "move": [
+        "melee_blade/fb_run"
+      ],
+      "fire": [],
+      "melee": [
+        "melee_blade/fb_melee_attack_01",
+        "melee_blade/fb_melee_attack_02",
+        "melee_blade/fb_melee_attack_03"
+      ],
+      "die": [
+        "melee_blade/fb_death_die"
+      ],
+      "height": 5.315,
+      "moveSpeed": 2.96,
+      "aim": []
+    },
+    "biovore": {
+      "idle": [
+        "talons_venomcannon/fb_idle_stand_01",
+        "talons_venomcannon/fb_idle_stand_02",
+        "talons_venomcannon/fb_idle_stand_03"
+      ],
+      "move": [
+        "talons_venomcannon/fb_melee_run"
+      ],
+      "fire": [
+        "talons_venomcannon/fb_fire_stand_bstrangler"
+      ],
+      "melee": [
+        "talons_venomcannon/fb_melee_attack_01",
+        "talons_venomcannon/fb_melee_attack_02",
+        "talons_venomcannon/fb_melee_attack_03"
+      ],
+      "die": [
+        "talons_venomcannon/fb_die_01"
+      ],
+      "height": 4.814,
+      "moveSpeed": 2.44,
+      "aim": []
+    },
+    "norn": {
+      "idle": [
+        "melee_blade/fb_idle_stand_01",
+        "melee_blade/fb_idle_stand_02",
+        "melee_blade/fb_idle_stand_03"
+      ],
+      "move": [
+        "melee_blade/fb_run"
+      ],
+      "fire": [],
+      "melee": [
+        "melee_blade/fb_melee_attack_01",
+        "melee_blade/fb_melee_attack_02",
+        "melee_blade/fb_melee_attack_03"
+      ],
+      "die": [
+        "melee_blade/fb_die"
+      ],
+      "height": 4.562,
+      "moveSpeed": 5.09,
+      "aim": []
     },
     "bld_hq": {
-      "source": "bld_hq",
       "idle": [
-        "idle"
+        "base/idle_01"
       ],
-      "height": 26,
+      "move": [],
+      "fire": [],
+      "melee": [],
+      "die": [],
       "footprint": [
         10.0,
         7.07
       ],
-      "_note": "tier-1 look (vis_vis_1); tiers 2/3 (vis_vis_2/3) only in bld_hq_allparts.glb"
+      "height": 24.624,
+      "aim": []
     },
     "bld_troophive": {
-      "source": "bld_troophive",
       "idle": [
-        "idle_1"
+        "brood_nest_01/fb_breath_01"
       ],
-      "height": 12,
+      "move": [],
+      "fire": [],
+      "melee": [],
+      "die": [],
       "footprint": [
         6.86,
         7.41
-      ]
-    },
-    "bld_capillarytower": {
-      "source": "bld_capillarytower",
-      "idle": [
-        "idle1"
       ],
-      "height": 18,
-      "footprint": [
-        9.9,
-        12.76
-      ]
-    },
-    "bld_elitehive": {
-      "source": "bld_elitehive",
-      "idle": [
-        "idle_1"
-      ],
-      "height": 12,
-      "footprint": [
-        8.14,
-        8.91
-      ]
-    },
-    "bld_heavyhive": {
-      "source": "bld_heavyhive",
-      "idle": [
-        "idle"
-      ],
-      "height": 18,
-      "footprint": [
-        8.1,
-        10.1
-      ]
-    },
-    "bld_magmavent": {
-      "source": "bld_magmavent",
-      "idle": [
-        "idle_1"
-      ],
-      "height": 12,
-      "footprint": [
-        6.2,
-        5.91
-      ]
-    },
-    "bld_reclamationpool": {
-      "source": "bld_reclamationpool",
-      "idle": [
-        "idle"
-      ],
-      "height": 10,
-      "footprint": [
-        8.93,
-        8.08
-      ]
-    },
-    "bld_relichive": {
-      "source": "bld_relichive",
-      "idle": [
-        "idle_1"
-      ],
-      "height": 10,
-      "footprint": [
-        10.74,
-        9.37
-      ]
-    },
-    "bld_sporechimney": {
-      "source": "bld_sporechimney",
-      "idle": [
-        "idle_1"
-      ],
-      "height": 10,
-      "footprint": [
-        7.99,
-        8.38
-      ]
+      "height": 5.877,
+      "aim": []
     },
     "bld_stealerhive": {
-      "source": "bld_stealerhive",
-      "height": 11,
       "idle": [],
+      "move": [],
+      "fire": [],
+      "melee": [],
+      "die": [],
       "footprint": [
         8.16,
         7.13
-      ]
+      ],
+      "height": 8.713,
+      "aim": []
+    },
+    "bld_heavyhive": {
+      "idle": [
+        "base/captured_idle"
+      ],
+      "move": [],
+      "fire": [],
+      "melee": [],
+      "die": [],
+      "footprint": [
+        8.1,
+        10.1
+      ],
+      "height": 16.578,
+      "aim": []
     },
     "bld_warriorhive": {
-      "source": "bld_warriorhive",
       "idle": [
-        "idle1"
+        "base/idle"
       ],
-      "height": 12,
+      "move": [],
+      "fire": [],
+      "melee": [],
+      "die": [],
       "footprint": [
         7.81,
         7.68
-      ]
-    },
-    "bld_drop": {
-      "source": "bld_drop",
-      "height": 0.08,
-      "idle": [],
-      "footprint": [
-        0.09,
-        0.13
       ],
-      "_note": "drop_building.whm is an invisible 0.1 m marker (motion 'invisible!') 45 m above the origin, not a visible building; do not map a structure to it"
+      "height": 7.046,
+      "aim": []
     },
-    "bld_tyranid_base": {
-      "source": "bld_tyranid_base",
+    "bld_capillarytower": {
       "idle": [
-        "idle_01"
+        "base/idle_2"
       ],
-      "height": 22,
+      "move": [],
+      "fire": [],
+      "melee": [],
+      "die": [],
       "footprint": [
-        14.7,
-        14.7
-      ]
+        9.9,
+        12.76
+      ],
+      "height": 16.578,
+      "aim": []
+    },
+    "bld_magmavent": {
+      "idle": [
+        "base/idle_01"
+      ],
+      "move": [],
+      "fire": [],
+      "melee": [],
+      "die": [],
+      "footprint": [
+        6.2,
+        5.91
+      ],
+      "height": 11.002,
+      "aim": []
     },
     "bld_capillary_vein": {
-      "source": "bld_capillary_vein",
       "idle": [
-        "idle1"
+        "base/idle_2"
       ],
-      "height": 13,
+      "move": [],
+      "fire": [],
+      "melee": [],
+      "die": [],
       "footprint": [
         7.8,
         6.58
-      ]
-    },
-    "bld_hive_nest": {
-      "source": "bld_hive_nest",
-      "idle": [
-        "idle"
       ],
-      "height": 4,
-      "footprint": [
-        7.57,
-        7.75
-      ]
+      "height": 8.65,
+      "aim": []
     },
-    "bld_hive_nest_big": {
-      "source": "bld_hive_nest_big",
-      "height": 3.36,
-      "idle": [
-        "idle"
-      ],
+    "bld_sporechimney": {
+      "idle": [],
+      "move": [],
+      "fire": [],
+      "melee": [],
+      "die": [],
       "footprint": [
-        7.57,
-        7.75
-      ]
+        7.99,
+        8.38
+      ],
+      "height": 4.691,
+      "aim": []
     },
     "bld_improved_nest": {
-      "source": "bld_improved_nest",
       "idle": [
-        "idle"
+        "base/idle"
       ],
-      "height": 9,
+      "move": [],
+      "fire": [],
+      "melee": [],
+      "die": [],
       "footprint": [
         15.13,
         15.49
-      ]
+      ],
+      "height": 4.026,
+      "aim": []
     },
-    "swarmlord": {
-      "source": "stl_swarmlord",
-      "height": 5.2,
-      "moveSpeed": 3.2,
-      "idle": [
-        "fb_idle_stand_01",
-        "fb_idle_stand_02",
-        "fb_idle_stand_03"
-      ],
-      "move": [
-        "fb_run"
-      ],
-      "melee": [
-        "fb_melee_attack_01",
-        "fb_melee_attack_02",
-        "fb_melee_attack_03",
-        "fb_melee_attack_04"
-      ],
+    "bld_elitehive": {
+      "idle": [],
+      "move": [],
       "fire": [],
-      "die": [
-        "fb_death_die"
+      "melee": [],
+      "die": [],
+      "footprint": [
+        8.14,
+        8.91
       ],
-      "run": [
-        "run_charge_forward"
-      ],
-      "runSpeed": 5.3,
-      "muzzle": {
-        "eff_bigkustomshoota": ["bip01 head", -0.01221, 4.987, 2.75]
-      }
+      "height": 2.279,
+      "aim": []
     },
-    "norn": {
-      "source": "stl_norn",
-      "height": 8.0,
-      "moveSpeed": 3.75,
-      "idle": [
-        "fb_idle_stand_01",
-        "fb_idle_stand_02",
-        "fb_idle_stand_03"
-      ],
-      "move": [
-        "fb_run"
-      ],
-      "melee": [
-        "fb_melee_attack_01",
-        "fb_melee_attack_02",
-        "fb_melee_attack_03",
-        "fb_melee_attack_04"
-      ],
+    "bld_reclamationpool": {
+      "idle": [],
+      "move": [],
       "fire": [],
-      "die": [
-        "fb_death_die"
-      ]
+      "melee": [],
+      "die": [],
+      "footprint": [
+        8.93,
+        8.08
+      ],
+      "height": 5.433,
+      "aim": []
     },
-    "old_one_eye": {
-      "source": "stl_old_one_eye",
-      "height": 4.8,
-      "moveSpeed": 1.55,
+    "bld_relichive": {
       "idle": [
-        "idle_all_1",
-        "idle_all_2"
+        "base/uncaptured_idle"
       ],
-      "move": [
-        "move_all_1"
-      ],
-      "melee": [
-        "melee_attack_ccst_1",
-        "melee_attack_stfr_1"
-      ],
+      "move": [],
       "fire": [],
-      "die": [
-        "die_normal_all_1"
+      "melee": [],
+      "die": [],
+      "footprint": [
+        10.74,
+        9.37
       ],
-      "maxRate": 3.4
+      "height": 10.812,
+      "aim": []
+    },
+    "bld_hive_nest": {
+      "idle": [
+        "base/capillary_vein_idle_01"
+      ],
+      "move": [],
+      "fire": [],
+      "melee": [],
+      "die": [],
+      "footprint": [
+        7.57,
+        7.75
+      ],
+      "height": 3.662,
+      "aim": []
     }
   },
   "units": {
@@ -671,12 +622,6 @@
     "ork_mekboy*": "lictor",
     "mod_ork_mekboy*": "lictor",
     "tyr_mekboy*": "lictor",
-    "ork_stormboy*": "gargoyle_tm05",
-    "mod_ork_stormboy*": "gargoyle_tm05",
-    "tyr_stormboy*": "gargoyle_tm05",
-    "ork_deffkopta*": "gargoyle_tm05",
-    "mod_ork_deffkopta*": "gargoyle_tm05",
-    "tyr_deffkopta*": "gargoyle_tm05",
     "ork_gretchin*": "ripper_swarm",
     "mod_ork_gretchin*": "ripper_swarm",
     "tyr_gretchin*": "ripper_swarm",
@@ -734,8 +679,6 @@
     "nob": "tyranid_warrior",
     "meganob": "tyranid_warrior",
     "flashgit": "tyranid_warrior",
-    "stormboy": "gargoyle_tm05",
-    "deffkopta": "gargoyle_tm05",
     "wurrboy": "zoanthrope",
     "weirdboy": "zoanthrope",
     "mekboy": "lictor",
@@ -749,7 +692,7 @@
     "gorkanaut": "trygon",
     "gunwagon": "biovore",
     "squiggoth": "carnifex",
-    "icon_strat_ork_attack_rokdrop": "bld_tyranid_base",
+    "icon_strat_ork_attack_rokdrop": "bld_hq",
     "icon_strat_ork_attack_bombsquig": "spore_mines",
     "icon_strat_ork_buff_bannerovercharge": "bld_capillarytower",
     "icon_strat_ork_buff_moredakka": "biovore",
