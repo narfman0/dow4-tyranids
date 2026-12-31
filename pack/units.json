@@ -37,6 +37,8 @@
   "upgrades": {
     "upg_ork_deffdread_melee": { "cost": 2.0, "time": 1.5 }
   },
+  "dropAiCompositions": ["comp_ork_t2_stormBoyz"],
+  "dropAiUpgrades": ["upg_ork_stormboy_moremodels", "upg_ork_stormboy_moremodels2", "upg_ork_deffkopta_moremodels", "upg_ork_deffkopta_moremodels2"],
   "dropUnits": ["unit_ork_stormboy_choppa_default", "unit_ork_deffkopta_rokkit_default"],
   "dropResearch": ["res_ork_boost_waaagh_1"],
   "stats": {
