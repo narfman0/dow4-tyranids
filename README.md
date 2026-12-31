@@ -1,6 +1,10 @@
 # Tyranids for Dawn of War IV
 
-Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/dow4-factions). This development version needs **Dawn of War II: Retribution**. The archive contains tables and original icons, not converted game assets. Earlier downloads are different.
+Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/dow4-factions). The **0.7.0 development version** uses **Dawn of War II: Retribution** for all Tyranid models, pictures and voices. These are converted on your computer, not bundled with the pack. The old art downloads have been retired. Do not use the 0.6.0 plugin with these tables.
+
+![Ravener Alpha leading the swarm in Dawn of War IV](docs/swarm.jpg)
+
+[Installation](#install-or-upgrade) · [Roster](#roster) · [In-game gallery](#in-game-gallery)
 
 ## Install or upgrade
 
@@ -14,7 +18,7 @@ Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/do
 
 Hive Tyrant, Broodlord, Swarmlord and Neurothrope lead the swarm. The Broodlord is a Genestealer variant. The Ravener Alpha wears epic armour and fires from its mouth. The Barbed Strangler Carnifex provides artillery, distinct from the Venom Cannon Carnifex. That Carnifex can be replaced with a Tyrant Guard via its melee upgrade. Internal IDs for these roles remain stable; start a new match after upgrading.
 
-The roster has no flying broods. All 17 creature and 14 structure models, animated clips, portraits and voice sets use Retribution. Army Painter uses the original team masks where available, estimating zones on four scenery textures. The interface, ability effects and weapon sounds use Dawn of War IV. The underlying technology tree is adapted from the Orks, with bigger, more fragile broods and a Biomass meter filled by kills.
+Gargoyles and Harpy are retired. Ravener Alpha, Barbed Strangler Carnifex and Tyrant Guard take the places of Trygon, Biovore and Norn. All 17 creature and 14 structure models, animated clips, portraits and voice sets use Retribution. Army Painter uses the original team masks where available, estimating zones on four scenery textures. The interface, ability effects and weapon sounds use Dawn of War IV. The underlying technology tree is adapted from the Orks, with bigger, more fragile broods and a Biomass meter filled by kills.
 
 ### Abilities
 
@@ -39,5 +43,30 @@ The roster has no flying broods. All 17 creature and 14 structure models, animat
 
 A squad can buy its leader once it has its first veterancy level, as with the Orks. Tyranid Warriors cost 20 % more than before,
 for the Synaptic Web.
+
+## In-game gallery
+
+Captured in Dawn of War IV with the local Retribution conversion. The close-ups use the test camera; the final picture shows the normal battle view.
+
+### Broods and commanders
+
+| | |
+|---|---|
+| ![Ravener Alpha](docs/units/ravener-alpha.jpg)<br>Ravener Alpha | ![Tyrant Guard](docs/units/tyrant-guard.jpg)<br>Tyrant Guard |
+| ![Barbed Strangler Carnifex](docs/units/barbed-strangler.jpg)<br>Barbed Strangler Carnifex | ![Old One Eye](docs/units/old-one-eye.jpg)<br>Old One Eye |
+| ![Swarmlord](docs/units/swarmlord.jpg)<br>Swarmlord | ![Venom Cannon Carnifex](docs/units/venom-cannon.jpg)<br>Venom Cannon Carnifex |
+| ![Termagants](docs/units/termagants.jpg)<br>Termagants | ![Hormagaunts](docs/units/hormagaunts.jpg)<br>Hormagaunts |
+| ![Genestealers](docs/units/genestealers.jpg)<br>Genestealers | ![Zoanthrope](docs/units/zoanthrope.jpg)<br>Zoanthrope |
+| ![Warrior Brood](docs/units/warriors.jpg)<br>Warrior Brood | ![Lictor](docs/units/lictor.jpg)<br>Lictor |
+
+### Structures
+
+| | |
+|---|---|
+| ![Hive Node](docs/buildings/hive-node.jpg)<br>Hive Node | ![Spawning Pool](docs/buildings/spawning-pool.jpg)<br>Spawning Pool |
+| ![Bio-Artillery Node](docs/buildings/bio-artillery.jpg)<br>Bio-Artillery Node | ![Chitin Barricade](docs/buildings/chitin-barricade.jpg)<br>Chitin Barricade |
+| ![Evolution Chamber](docs/buildings/evolution-chamber.jpg)<br>Evolution Chamber | ![Power Node](docs/buildings/power-node.jpg)<br>Power Node |
+
+![Tyranids fighting over a capture point](docs/battle.jpg)
 
 See [credits](CREDITS.md) and [licence](LICENSE).
