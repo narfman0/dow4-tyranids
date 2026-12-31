@@ -36,7 +36,7 @@ Underneath they still use the Ork rules: the same shape of tech tree, research a
 
 ### Abilities
 
-*On `main`, not in a release yet; it needs a shared plugin newer than 0.4.7.* Built from abilities of the stock game (all factions) with own numbers, names and texts; their pictures and effects are stock.
+*Since 0.5.0; pictures of their own for all of them since 0.6.0.* Built from abilities of the stock game (all factions) with own numbers, names and texts; their effects are stock.
 
 | Who | Ability |
 |---|---|
@@ -62,8 +62,8 @@ for the Synaptic Web.
 ## Screenshots
 
 Pictures are from test runs of 0.1.0 and 0.2.0, the Broodlord's and the Warriors' from 2026-12-30. The buildings have been remodelled since.
-The Broodlord has his head, its horn and the claws of his upper arms since then; up to 0.5.0 all three were missing.
-The Tyranid Warriors' heads are lighter since then: under the hood nobody could make them out from the game camera.
+The Broodlord has his head, its horn and the claws of his upper arms since 0.6.0; up to 0.5.0 all three were missing.
+The Tyranid Warriors' heads are lighter since 0.6.0: under the hood nobody could make them out from the game camera.
 
 ### Heroes and units
 
@@ -118,7 +118,7 @@ four 3D-print sculpts (Zoanthrope, Swarmlord, Old One Eye, Norn) and are not our
 - Part of the unit bar's outer border stays Ork yellow, and the opening objective hint still says "Build a Boyz Fort!".
 - The faction has not been played by a person, nor on Windows. A game update that renames the game's methods will break the
   plugin.
-- Campaign, Last Stand and multiplayer are untouched.
+- Campaign and Last Stand are untouched. Private multiplayer lobbies are experimental.
 
 ## Better models, if you own Dawn of War II: Retribution, Battlesector or Space Marine 2
 
@@ -135,7 +135,7 @@ One of them is enough. With several, each model comes from the first game in thi
 Biovore and Norn are that game's nearest relatives (Genestealer, Ravener, a small Carnifex, Tyrant Guard). Only Dawn of
 War II has buildings; without it they keep the pack's models. It also replaces the voices: its creature calls for the units
 and its Tyranid announcer ("Our base building is under attack") as the advisor; `--no-voices` keeps the pack's. The voices
-need a plugin newer than 0.5.0. Unit pictures always stay the pack's.
+need the plugin 0.6.0 or newer. Unit pictures always stay the pack's.
 
 The script finds the games through Steam, asks before it does anything, and puts the models into this pack's
 `models/override/` folder in the game. `--check` only looks, `--remove` brings the pack's own models back, `--without
