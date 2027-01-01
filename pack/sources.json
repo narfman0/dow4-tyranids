@@ -27,7 +27,9 @@
     "icon_strat_ork_attack_bombsquig": "spore_mines",
     "icon_strat_ork_buff_bannerovercharge": "bld_capillarytower",
     "icon_strat_ork_buff_moredakka": "biovore",
-    "deffdread_melee": "norn",
+    "deffdread_melee": "carnifex_claws",
+    "tyrant_guard": "norn",
+    "warrior_talons": "warrior_talons",
     "alphasquig": "old_one_eye",
     "bbosssquig": "swarmlord"
   },

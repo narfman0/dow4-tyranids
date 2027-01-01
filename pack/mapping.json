@@ -120,6 +120,31 @@
       "moveSpeed": 3.5,
       "aim": []
     },
+    "warrior_talons": {
+      "title": "Tyranid Warrior (Talons)",
+      "idle": [
+        "talons_rending/fb_idle_stand_01",
+        "talons_rending/fb_idle_stand_02",
+        "talons_rending/fb_idle_stand_03"
+      ],
+      "move": [
+        "talons_rending/fb_sprint"
+      ],
+      "fire": [],
+      "melee": [
+        "talons_rending/fb_melee_attack01",
+        "talons_rending/fb_melee_attack02",
+        "talons_rending/fb_melee_attack03",
+        "talons_rending/fb_melee_attack04"
+      ],
+      "die": [
+        "talons_rending/fb_die_b",
+        "talons_rending/fb_die_f"
+      ],
+      "height": 2.952,
+      "moveSpeed": 4.47,
+      "aim": []
+    },
     "zoanthrope": {
       "idle": [
         "mouth/fb_idle_stand_01",
@@ -278,6 +303,29 @@
       "moveSpeed": 2.6,
       "aim": []
     },
+    "carnifex_claws": {
+      "title": "Carnifex (Crushing Claws)",
+      "idle": [
+        "talons_crushing/fb_idle_stand_01",
+        "talons_crushing/fb_idle_stand_02",
+        "talons_crushing/fb_idle_stand_03"
+      ],
+      "move": [
+        "talons_crushing/fb_run"
+      ],
+      "fire": [],
+      "melee": [
+        "talons_crushing/fb_melee_attack_01",
+        "talons_crushing/fb_melee_attack_02",
+        "talons_crushing/fb_melee_attack_03"
+      ],
+      "die": [
+        "talons_crushing/fb_die_01"
+      ],
+      "height": 5.115,
+      "moveSpeed": 2.6,
+      "aim": []
+    },
     "old_one_eye": {
       "idle": [
         "talons_crushing/fb_idle_stand_01",
@@ -414,8 +462,9 @@
       "die": [
         "melee_blade/fb_die"
       ],
-      "height": 4.562,
-      "moveSpeed": 5.09,
+      "height": 3.041,
+      "moveSpeed": 3.4,
+      "cast": { "abi_tyr_guardian_organism": "melee_blade/fb_ability_01" },
       "aim": []
     },
     "bld_hq": {
@@ -696,9 +745,13 @@
     "bdg_tyr_cover*": "bld_hive_nest",
     "bdg_tyr_mekgun*": "bld_improved_nest",
     "tls_bdg_tyr_mekgun*": "bld_improved_nest",
-    "ork_deffdread_melee*": "norn",
-    "mod_ork_deffdread_melee*": "norn",
-    "tyr_deffdread_melee*": "norn",
+    "ork_deffdread_melee*": "carnifex_claws",
+    "mod_ork_deffdread_melee*": "carnifex_claws",
+    "tyr_deffdread_melee*": "carnifex_claws",
+    "tyr_tyrant_guard": "norn",
+    "tyr_tyrant_guard*": "norn",
+    "tyr_warrior_talons": "warrior_talons",
+    "tyr_warrior_talons*": "warrior_talons",
     "tyr_norn_emissary": "norn_emissary",
     "tyr_norn_emissary*": "norn_emissary"
   },
@@ -729,7 +782,9 @@
     "icon_strat_ork_attack_bombsquig": "spore_mines",
     "icon_strat_ork_buff_bannerovercharge": "bld_capillarytower",
     "icon_strat_ork_buff_moredakka": "biovore",
-    "deffdread_melee": "norn",
+    "deffdread_melee": "carnifex_claws",
+    "tyrant_guard": "norn",
+    "warrior_talons": "warrior_talons",
     "norn_emissary": "norn_emissary",
     "alphasquig": "old_one_eye",
     "bbosssquig": "swarmlord"

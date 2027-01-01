@@ -19,9 +19,9 @@ Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/do
 
 ## Roster
 
-Hive Tyrant, Broodlord, Swarmlord and Neurothrope lead the swarm. The Broodlord is a Genestealer variant. The Ravener Alpha wears epic armour and fires from its mouth. The Barbed Strangler Carnifex provides artillery, distinct from the Venom Cannon Carnifex. That Carnifex can be replaced with a Tyrant Guard via its melee upgrade. The **Norn Emissary** is the swarm's giant: an 8 m melee monster from the Hive Cyst for 750 requisition and 90 power. It is slow, has no ranged attack, and breaks walkers, tanks and monsters. Internal IDs for these roles remain stable.
+Hive Tyrant, Broodlord, Swarmlord and Neurothrope lead the swarm. The Broodlord is a Genestealer variant. The Ravener Alpha wears epic armour and fires from its mouth. The Barbed Strangler Carnifex provides artillery, distinct from the Venom Cannon Carnifex. That Carnifex can trade his cannon for **Crushing Claws**. The **Norn Emissary** is the swarm's giant: an 8 m melee monster from the Hive Cyst for 750 requisition and 90 power. It is slow, has no ranged attack, and breaks walkers, tanks and monsters. **Tyrant Guard**, a squad of three from the Hive Cyst for 400 requisition and 40 power, are a slow wall that shields the swarm around it. **Tyranid Warriors (Talons)**, a squad of four from the Spawning Pool for 360 requisition and 40 power, have no gun and run down what they are sent at. Internal IDs for these roles remain stable.
 
-Gargoyles and Harpy are retired. Ravener Alpha, Barbed Strangler Carnifex and Tyrant Guard take the places of Trygon, Biovore and Norn. All 17 creature and 14 structure models, their animations, pictures and voices come from Retribution. An 18th creature, the Norn Emissary, is Kaitech's sculpt on a Retribution skeleton, with its animations and voice. Army Painter uses the original team masks where available, estimating zones on four scenery textures. The interface, ability effects and weapon sounds use Dawn of War IV. The underlying technology tree is adapted from the Orks, with bigger, more fragile broods and a Biomass meter filled by kills.
+Gargoyles and Harpy are retired. Ravener Alpha and Barbed Strangler Carnifex take the places of Trygon and Biovore. All 19 creature and 14 structure models, their animations, pictures and voices come from Retribution. A 20th creature, the Norn Emissary, is Kaitech's sculpt on a Retribution skeleton, with its animations and voice. Army Painter uses the original team masks where available, estimating zones on four scenery textures. The interface, ability effects and weapon sounds use Dawn of War IV. The underlying technology tree is adapted from the Orks, with bigger, more fragile broods and a Biomass meter filled by kills.
 
 ### Abilities
 
@@ -32,10 +32,12 @@ Gargoyles and Harpy are retired. Ravener Alpha, Barbed Strangler Carnifex and Ty
 | Termagants | **Restless Brood** (always on): lost members come back for free. Spore Sac (grenade) with the leader upgrade |
 | Hormagaunts | **Leaping Assault** with the leader upgrade: a jump of up to 25 m onto the enemy |
 | Genestealers | **Tearing Frenzy**: faster attacks that pierce more armour for 8 s |
-| Tyranid Warriors (both kinds), Neurothrope | **Synaptic Web** (always on): Tyranids within 20 m deal 10 % more and take 10 % less damage |
+| Tyranid Warriors (both kinds with guns), Neurothrope | **Synaptic Web** (always on): Tyranids within 20 m deal 10 % more and take 10 % less damage |
 | Raveners | **Burrow**: down, and up again within 45 m |
 | Zoanthropes | **Mind Lance**: one strong psychic hit |
-| Carnifex, Tyrant Guard | **Battering Charge**: up to 35 m, knocks enemies down |
+| Carnifex, with either weapon | **Battering Charge**: up to 35 m, knocks enemies down |
+| Tyrant Guard | **Guardian Organism**: Tyranids within 20 m take 25 % less damage for 10 s |
+| Tyranid Warriors (Talons) | **Adrenal Surge**: 40 % faster and 20 % more damage for 8 s |
 | Barbed Strangler Carnifex | **Birth Spore Mines** |
 | Lictor | **Scent Trail**: Tyranids around it are faster and deal more damage for 10 s. It no longer repairs; Rippers do (Knit Flesh) |
 | Ravener Alpha | **Undermining Charge**; **Static Discharge**: area damage, stops vehicles for 4 s |
@@ -58,6 +60,7 @@ Captured in Dawn of War IV. The close-ups use the test camera. The last two pict
 |---|---|
 | ![Ravener Alpha](docs/units/ravener-alpha.jpg)<br>Ravener Alpha | ![Tyrant Guard](docs/units/tyrant-guard.jpg)<br>Tyrant Guard |
 | ![Barbed Strangler Carnifex](docs/units/barbed-strangler.jpg)<br>Barbed Strangler Carnifex | ![Old One Eye](docs/units/old-one-eye.jpg)<br>Old One Eye |
+| ![Tyranid Warriors (Talons)](docs/units/warriors-talons.jpg)<br>Tyranid Warriors (Talons) | ![Carnifex with Crushing Claws](docs/units/carnifex-claws.jpg)<br>Carnifex with Crushing Claws |
 | ![Swarmlord](docs/units/swarmlord.jpg)<br>Swarmlord | ![Venom Cannon Carnifex](docs/units/venom-cannon.jpg)<br>Venom Cannon Carnifex |
 | ![Termagants](docs/units/termagants.jpg)<br>Termagants | ![Hormagaunts](docs/units/hormagaunts.jpg)<br>Hormagaunts |
 | ![Genestealers](docs/units/genestealers.jpg)<br>Genestealers | ![Zoanthrope](docs/units/zoanthrope.jpg)<br>Zoanthrope |

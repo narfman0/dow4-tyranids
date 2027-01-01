@@ -4,16 +4,16 @@
     {"gaunts": 1, "hormagaunts": 0.6},
     {"gaunts": 1, "hormagaunts": 0.6, "termagants": 0.6},
     {"gaunts": 1, "termagants": 0.4, "stealers": 1.2, "brood": 0.3},
-    {"gaunts": 0.4, "termagants": 0.2, "stealers": 1.2, "brood": 0.8, "warriors": 0.8, "raveners": 0.5, "zoans": 0.4, "mines": 0.2},
-    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "carnifex": 0.15, "biovore": 0.15, "emissary": 0.15},
-    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "carnifex": 0.15, "biovore": 0.15, "emissary": 0.15},
-    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "carnifex": 0.15, "biovore": 0.15, "emissary": 0.15}
+    {"gaunts": 0.4, "termagants": 0.2, "stealers": 1.2, "brood": 0.8, "warriors": 0.5, "talons": 0.6, "raveners": 0.5, "zoans": 0.4, "mines": 0.2},
+    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "carnifex": 0.15, "biovore": 0.15, "emissary": 0.15, "talons": 0.15, "guard": 0.15},
+    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "carnifex": 0.15, "biovore": 0.15, "emissary": 0.15, "talons": 0.15, "guard": 0.15},
+    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "carnifex": 0.15, "biovore": 0.15, "emissary": 0.15, "talons": 0.15, "guard": 0.15}
   ],
   "lateFrom": 4,
   "late": {
-    "beasts": {"carnifex": 1.8, "emissary": 1.2, "warriors": 1, "biovore": 0.6},
-    "swarm": {"gaunts": 1, "hormagaunts": 0.8, "stealers": 1.6, "carnifex": 0.8},
-    "synapse": {"brood": 1.4, "warriors": 1.4, "zoans": 0.7, "biovore": 1.2}
+    "beasts": {"carnifex": 1.8, "emissary": 1.2, "guard": 1, "talons": 0.6, "warriors": 0.5, "biovore": 0.6},
+    "swarm": {"gaunts": 1, "hormagaunts": 0.8, "stealers": 1.6, "talons": 0.8, "carnifex": 0.8},
+    "synapse": {"brood": 1.4, "warriors": 1.2, "guard": 0.8, "zoans": 0.7, "biovore": 1.2}
   },
   "income": [[0, 0], [500, 15], [505, 30], [700, 40], [800, 45], [900, 50], [1030, 60]],
   "attack": 2,
@@ -25,22 +25,24 @@
     "raveners": {"tier": 1, "units": {"unit_ork_squighogboy_standard_default": 2}},
     "brood": {"tier": 1, "units": {"unit_ork_flashgitz_snazzgun_default": 2, "unit_ork_shootaboy_shoota_default": [1, 2]}},
     "warriors": {"tier": 1, "units": {"unit_ork_meganob_kustomshoota_default": 1, "unit_ork_choppaboy_choppa_default": [1, 2]}},
+    "talons": {"tier": 1, "units": {"unit_tyr_warrior_talons": 1, "unit_ork_choppaboy_choppa_default": [1, 2]}},
     "zoans": {"tier": 1, "units": {"unit_ork_wurrboybase_default": 1, "unit_ork_shootaboy_shoota_default": 1}},
     "mines": {"tier": 1, "units": {"unit_ork_bombsquig_standard_default": 2}},
     "lictor": {"tier": 1, "units": {"unit_ork_mekboy_standard_default": 1, "unit_ork_beastboy_choppa_default": [1, 2]}},
     "carnifex": {"tier": 2, "units": {"unit_ork_deffdread_bigshoota_default": 1, "unit_ork_choppaboy_choppa_default": [1, 2]}},
     "emissary": {"tier": 2, "units": {"unit_tyr_norn_emissary": 1, "unit_ork_choppaboy_choppa_default": [1, 2]}},
+    "guard": {"tier": 2, "units": {"unit_tyr_tyrant_guard": 1, "unit_ork_shootaboy_shoota_default": [1, 2]}},
     "biovore": {"tier": 2, "units": {"unit_ork_gunwagon_kannon_default": 1, "unit_ork_shootaboy_shoota_default": [1, 2]}}
   },
   "wargear": {
-    "beasts": ["upg_ork_deffdread_megablasta", "upg_ork_deffdread_melee", "upg_ork_deffdread_rokkit", "upg_ork_deffdread_skorcha", "upg_ork_boy_nob", "upg_ork_meganob_moremodels", "upg_ork_meganob_moremodels2", "upg_ork_gunwagon_killkannon", "upg_ork_gunwagon_zzapgun", "upg_ork_boy_moremodels", "upg_ork_choppaboy_burna", "upg_ork_choppaboy_moremodels", "upg_ork_choppaboy_moremodels2"],
-    "swarm": ["upg_ork_beastboy_moremodels", "upg_ork_beastboy_moremodels2", "upg_ork_beastboy_thumpgun", "upg_ork_boy_nob", "upg_ork_boy_moremodels", "upg_ork_deffdread_megablasta", "upg_ork_deffdread_melee", "upg_ork_deffdread_rokkit", "upg_ork_deffdread_skorcha", "upg_ork_choppaboy_burna", "upg_ork_choppaboy_moremodels", "upg_ork_choppaboy_moremodels2", "upg_ork_shootaboy_bigshoota", "upg_ork_shootaboy_moremodels", "upg_ork_shootaboy_moremodels2"],
-    "synapse": ["upg_ork_flashgitz_moremodels", "upg_ork_flashgitz_moremodels2", "upg_ork_gunwagon_killkannon", "upg_ork_gunwagon_zzapgun", "upg_ork_meganob_moremodels", "upg_ork_meganob_moremodels2", "upg_ork_boy_nob", "upg_ork_boy_moremodels", "upg_ork_shootaboy_bigshoota", "upg_ork_shootaboy_moremodels", "upg_ork_shootaboy_moremodels2"]
+    "beasts": ["upg_ork_meganob_moremodels", "upg_ork_meganob_moremodels2", "upg_ork_deffdread_megablasta", "upg_ork_deffdread_melee", "upg_ork_deffdread_rokkit", "upg_ork_deffdread_skorcha", "upg_ork_boy_nob", "upg_ork_boy_moremodels", "upg_ork_gunwagon_killkannon", "upg_ork_gunwagon_zzapgun", "upg_ork_choppaboy_burna", "upg_ork_choppaboy_moremodels", "upg_ork_choppaboy_moremodels2"],
+    "swarm": ["upg_ork_beastboy_moremodels", "upg_ork_beastboy_moremodels2", "upg_ork_beastboy_thumpgun", "upg_ork_boy_nob", "upg_ork_boy_moremodels", "upg_ork_meganob_moremodels", "upg_ork_meganob_moremodels2", "upg_ork_choppaboy_burna", "upg_ork_choppaboy_moremodels", "upg_ork_choppaboy_moremodels2", "upg_ork_deffdread_megablasta", "upg_ork_deffdread_melee", "upg_ork_deffdread_rokkit", "upg_ork_deffdread_skorcha"],
+    "synapse": ["upg_ork_meganob_moremodels", "upg_ork_meganob_moremodels2", "upg_ork_flashgitz_moremodels", "upg_ork_flashgitz_moremodels2", "upg_ork_gunwagon_killkannon", "upg_ork_gunwagon_zzapgun", "upg_ork_boy_nob", "upg_ork_boy_moremodels", "upg_ork_shootaboy_bigshoota", "upg_ork_shootaboy_moremodels", "upg_ork_shootaboy_moremodels2"]
   },
   "research": {
-    "beasts": ["res_ork_boost_meleedamage_1", "res_ork_mekvehicles_armor_1", "res_ork_boost_infantry_armor_1", "res_ork_unitcostreduction_prod1_advanced_1", "res_ork_productionspeed_overall_1", "res_ork_unitcostreduction_prod2_1", "res_ork_shoota_strength_1", "res_ork_selfheal_vehicle_1", "res_ork_productionspeed_prod1_all_1", "res_ork_gunwagon_health_1", "res_ork_choppa_toughness_1", "res_ork_boost_xp_1", "res_ork_veterancy_basicboys_1", "res_ork_beastsnaggas_ap_1", "res_ork_construction_price_reduced_1", "res_ork_turrets_damage_1"],
-    "swarm": ["res_ork_boost_meleedamage_1", "res_ork_unitcostreduction_prod2_1", "res_ork_boost_infantry_armor_1", "res_ork_beastsnaggas_ap_1", "res_ork_productionspeed_overall_1", "res_ork_choppa_toughness_1", "res_ork_shoota_strength_1", "res_ork_veterancy_basicboys_1", "res_ork_boost_xp_1", "res_ork_productionspeed_prod1_all_1", "res_ork_unitcostreduction_prod1_advanced_1", "res_ork_mekvehicles_armor_1", "res_ork_selfheal_vehicle_1", "res_ork_turrets_damage_1", "res_ork_gunwagon_health_1", "res_ork_construction_price_reduced_1"],
-    "synapse": ["res_ork_shoota_strength_1", "res_ork_unitcostreduction_prod1_advanced_1", "res_ork_boost_meleedamage_1", "res_ork_boost_infantry_armor_1", "res_ork_gunwagon_health_1", "res_ork_productionspeed_prod1_all_1", "res_ork_unitcostreduction_prod2_1", "res_ork_productionspeed_overall_1", "res_ork_boost_xp_1", "res_ork_veterancy_basicboys_1", "res_ork_mekvehicles_armor_1", "res_ork_beastsnaggas_ap_1", "res_ork_choppa_toughness_1", "res_ork_construction_price_reduced_1", "res_ork_selfheal_vehicle_1", "res_ork_turrets_damage_1"]
+    "beasts": ["res_ork_boost_meleedamage_1", "res_ork_unitcostreduction_prod1_advanced_1", "res_ork_boost_infantry_armor_1", "res_ork_mekvehicles_armor_1", "res_ork_productionspeed_overall_1", "res_ork_productionspeed_prod1_all_1", "res_ork_shoota_strength_1", "res_ork_unitcostreduction_prod2_1", "res_ork_choppa_toughness_1", "res_ork_boost_xp_1", "res_ork_veterancy_basicboys_1", "res_ork_selfheal_vehicle_1", "res_ork_beastsnaggas_ap_1", "res_ork_gunwagon_health_1", "res_ork_construction_price_reduced_1", "res_ork_turrets_damage_1"],
+    "swarm": ["res_ork_boost_meleedamage_1", "res_ork_unitcostreduction_prod2_1", "res_ork_boost_infantry_armor_1", "res_ork_beastsnaggas_ap_1", "res_ork_unitcostreduction_prod1_advanced_1", "res_ork_productionspeed_overall_1", "res_ork_choppa_toughness_1", "res_ork_shoota_strength_1", "res_ork_productionspeed_prod1_all_1", "res_ork_veterancy_basicboys_1", "res_ork_boost_xp_1", "res_ork_mekvehicles_armor_1", "res_ork_selfheal_vehicle_1", "res_ork_turrets_damage_1", "res_ork_gunwagon_health_1", "res_ork_construction_price_reduced_1"],
+    "synapse": ["res_ork_unitcostreduction_prod1_advanced_1", "res_ork_boost_meleedamage_1", "res_ork_shoota_strength_1", "res_ork_boost_infantry_armor_1", "res_ork_productionspeed_prod1_all_1", "res_ork_gunwagon_health_1", "res_ork_productionspeed_overall_1", "res_ork_unitcostreduction_prod2_1", "res_ork_boost_xp_1", "res_ork_veterancy_basicboys_1", "res_ork_choppa_toughness_1", "res_ork_beastsnaggas_ap_1", "res_ork_mekvehicles_armor_1", "res_ork_construction_price_reduced_1", "res_ork_selfheal_vehicle_1", "res_ork_turrets_damage_1"]
   },
   "stratagems": {
     "beasts": ["strat_ork_buff_bannerovercharge", "strat_ork_attack_rokdrop", "strat_ork_attack_bombsquig"],
