@@ -32,7 +32,7 @@ Gargoyles and Harpy are retired. Ravener Alpha and Barbed Strangler Carnifex tak
 | Termagants | **Restless Brood** (always on): lost members come back for free. Spore Sac (grenade) with the leader upgrade |
 | Hormagaunts | **Leaping Assault** with the leader upgrade: a jump of up to 25 m onto the enemy |
 | Genestealers | **Tearing Frenzy**: faster attacks that pierce more armour for 8 s |
-| Tyranid Warriors (both kinds with guns), Neurothrope | **Synaptic Web** (always on): Tyranids within 20 m deal 10 % more and take 10 % less damage |
+| Tyranid Warriors (both kinds with guns and those with talons), Neurothrope | **Synaptic Web** (always on): Tyranids within 20 m deal 10 % more and take 10 % less damage |
 | Raveners | **Burrow**: down, and up again within 45 m |
 | Zoanthropes | **Mind Lance**: one strong psychic hit |
 | Carnifex, with either weapon | **Battering Charge**: up to 35 m, knocks enemies down |

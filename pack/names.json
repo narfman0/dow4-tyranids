@@ -24,7 +24,7 @@
     "tooltip_abi_tyr_adrenal_surge_content": "Moves faster and deals more damage for a duration.",
     "upg_tyr_adrenal_surge_name": "Adrenal Surge",
     "upg_tyr_adrenal_surge_description": "Moves faster and deals more damage for a duration.",
-    "res_tyr_boost_infantry_armor_1_description": "Increases Armour for Tyranid infantry except Raveners and Tyranid Warriors.",
+    "res_tyr_boost_infantry_armor_1_description": "Increases Armour for Tyranid infantry except Raveners, Tyranid Warriors and Tyrant Guard.",
     "res_tyr_gunwagon_health_1_description": "Increases maximum HP for Barbed Strangler Carnifexes.",
     "res_tyr_choppa_toughness_1_description": "Increases Armour for Hormagaunts.",
     "res_tyr_selfheal_vehicle_1_description": "Increases HP regain rate for monsters while out of combat.",
