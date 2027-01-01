@@ -1,6 +1,15 @@
 {
   "_comment": "Texts of the Tyranid pack. names: exact text key -> text (keys with _tyr_ always; Ork keys while the local player plays the pack). prefixes: twin id prefix -> name for every <id>_name key starting with it. words: Ork words replaced in texts borrowed from the donor (resource, stratagems, descriptions); one pass, longest first. Moved from the standalone plugin's data/names.json and plugin/Names.cs; what is new is listed in notes/pack-port.md.",
   "names": {
+    "unit_tyr_norn_emissary_name": "Norn Emissary",
+    "unit_tyr_norn_emissary_role": "Giant Melee Monster",
+    "unit_tyr_norn_emissary_description": "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>",
+    "upg_tyr_norn_emissary_name": "Monstrous Talons",
+    "upg_tyr_norn_emissary_description": "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>",
+    "tooltip_abi_tyr_singular_purpose_title": "Singular Purpose",
+    "tooltip_abi_tyr_singular_purpose_content": "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.",
+    "upg_tyr_singular_purpose_name": "Singular Purpose",
+    "upg_tyr_singular_purpose_description": "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.",
     "res_tyr_boost_infantry_armor_1_description": "Increases Armour for Tyranid infantry except Raveners and Tyranid Warriors.",
     "res_tyr_gunwagon_health_1_description": "Increases maximum HP for Barbed Strangler Carnifexes.",
     "res_tyr_choppa_toughness_1_description": "Increases Armour for Hormagaunts.",

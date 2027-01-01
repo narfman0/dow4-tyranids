@@ -16,6 +16,13 @@
     { "id": "unit_tyr_swarmlord", "donor": "unit_ork_bbosssquiguniq_default", "card": "swarmlord", "hp": 1.35, "speed": 1.0, "damage": 1.25, "cost": 1.1, "time": 1.0 },
     { "id": "unit_tyr_neurothrope", "donor": "unit_ork_wurrboyuniq_default", "card": "zoanthrope", "hp": 0.85, "speed": 1.05, "damage": 1.2, "cost": 1.0, "time": 1.0 }
   ],
+  "extra": {
+    "unit_tyr_norn_emissary": { "donor": "unit_ork_deffdread_melee", "card": "norn_emissary", "hp": 2.4, "armor": 1, "speed": 0.85, "damage": 1.6, "tag": "Monster", "melee": true, "population": 15, "upkeep": 104, "equipment": "upg_tyr_norn_emissary" }
+  },
+  "offers": [
+    { "at": "bdg_ork_production3", "like": "unit_ork_deffdread_bigshoota_default", "unit": "unit_tyr_norn_emissary", "price": [750, 90], "time": 40, "rating": 25 }
+  ],
+  "drop": { "unit_tyr_norn_emissary": ["*"] },
   "abilities": {
     "abi_tyr_restless_brood": { "like": "abi_spm_infiltrator_restore_model", "give": ["unit_ork_shootaboy"] },
     "abi_tyr_leaping_assault": { "like": "abi_ork_stormboy_rocketjump", "give": ["unit_ork_choppaboy"], "by": "upg_ork_boy_nob", "range": 25, "cooldown": 35 },
@@ -24,7 +31,8 @@
     "abi_tyr_synaptic_web": { "like": "abi_adm_skimarshaluniq_aurabuff", "give": ["unit_ork_flashgitz", "unit_ork_meganob", "unit_ork_wurrboyuniq"], "radius": 20, "stack": false, "buff": {"AllDamage": 0.1, "IncomingDamageMultiplier": -0.1} },
     "abi_ork_squighogboy_stikka_throw": { "like": "abi_nec_deathmark_teleportjump", "range": 45, "cooldown": 40, "auto": "general_charge" },
     "abi_ork_wurrboybase_spawn_jaw": { "like": "abi_spm_chflibruniq_smite", "damage": 0.6, "cooldown": 30 },
-    "abi_tyr_battering_charge": { "like": "abi_ork_gorkanaut_charge", "give": ["unit_ork_deffdread"], "range": 35, "cooldown": 35 },
+    "abi_tyr_battering_charge": { "like": "abi_ork_gorkanaut_charge", "give": ["unit_ork_deffdread"], "take": ["unit_tyr_norn_emissary"], "range": 35, "cooldown": 35 },
+    "abi_tyr_singular_purpose": { "like": "abi_ork_bbosssquiguniq_squigbite", "give": ["unit_tyr_norn_emissary"], "range": 12, "cooldown": 40, "auto": "ranged_damage_model_count_prio" },
     "abi_tyr_shrill_cry": { "like": "abi_spm_termcptuniq_offense_debuff", "give": ["unit_ork_deffkopta"], "radius": 50, "duration": 8, "cooldown": 45, "buff": {"AllDamage": -0.2}, "auto": "gorkanaut_selfDmgBuff" },
     "abi_tyr_birth_mines": { "like": "abi_ork_bbossuniq_bombsquig_spawn", "give": ["unit_ork_gunwagon"], "cooldown": 70 },
     "abi_ork_mekboy_repair": { "like": "abi_spm_termcptuniq_battlecry", "radius": 25, "duration": 10, "cooldown": 45, "buff": {"AllDamage": 0.15}, "with": [["buff_nec_chronomancuniq_timefreeze_bubble_debuff", "MotionSpeed", 0.2]], "auto": "combat_aoe_buff", "without": ["TriggerStatusEffect", "StopStatusEffect"] },

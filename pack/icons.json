@@ -75,6 +75,8 @@
     "abi_ork_wurrboybase_spawn_jaw": "mind_lance",
     "upg_ork_wurrboybase_jaw": "mind_lance",
     "abi_tyr_battering_charge": "abi_charge",
+    "abi_tyr_singular_purpose": "abi_devour",
+    "upg_tyr_norn_emissary": "crushing_claw",
     "abi_tyr_birth_mines": "abi_summon",
     "abi_ork_mekboy_repair": "abi_rally",
     "upg_ork_mekboy_repair_ability": "abi_rally",

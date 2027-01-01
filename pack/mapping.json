@@ -371,6 +371,30 @@
       "moveSpeed": 2.44,
       "aim": []
     },
+    "norn_emissary": {
+      "title": "Norn Emissary",
+      "idle": [
+        "melee_blade/fb_idle_stand_01",
+        "melee_blade/fb_idle_stand_02",
+        "melee_blade/fb_idle_stand_03"
+      ],
+      "move": [
+        "melee_blade/fb_run"
+      ],
+      "fire": [],
+      "melee": [
+        "melee_blade/fb_melee_attack_01",
+        "melee_blade/fb_melee_attack_02",
+        "melee_blade/fb_melee_attack_03",
+        "melee_blade/fb_melee_attack_04"
+      ],
+      "die": [
+        "melee_blade/fb_death_die"
+      ],
+      "height": 7.992,
+      "moveSpeed": 3.68,
+      "aim": []
+    },
     "norn": {
       "title": "Tyrant Guard",
       "idle": [
@@ -674,7 +698,9 @@
     "tls_bdg_tyr_mekgun*": "bld_improved_nest",
     "ork_deffdread_melee*": "norn",
     "mod_ork_deffdread_melee*": "norn",
-    "tyr_deffdread_melee*": "norn"
+    "tyr_deffdread_melee*": "norn",
+    "tyr_norn_emissary": "norn_emissary",
+    "tyr_norn_emissary*": "norn_emissary"
   },
   "cards": {
     "chopaboy": "hormagaunt",
@@ -704,6 +730,7 @@
     "icon_strat_ork_buff_bannerovercharge": "bld_capillarytower",
     "icon_strat_ork_buff_moredakka": "biovore",
     "deffdread_melee": "norn",
+    "norn_emissary": "norn_emissary",
     "alphasquig": "old_one_eye",
     "bbosssquig": "swarmlord"
   }

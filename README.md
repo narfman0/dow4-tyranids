@@ -1,6 +1,6 @@
 # Tyranids for Dawn of War IV
 
-Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/dow4-factions). Since 0.7.0 its creatures, buildings, unit pictures and voices are those of **Dawn of War II: Retribution**, and they are in the download. The older downloads, with other art, have been withdrawn.
+Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/dow4-factions). Since 0.7.0 its creatures, buildings, unit pictures and voices are those of **Dawn of War II: Retribution**, and they are in the download.<!-- with norn_emissary:  One creature has another maker's shape: the Norn Emissary is a sculpt by Kaitech, moved by Retribution's skeleton and animations. --> The older downloads, with other art, have been withdrawn.
 
 ![Ravener Alpha leading the swarm in Dawn of War IV](docs/swarm.jpg)
 
@@ -15,9 +15,9 @@ Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/do
 
 ## Roster
 
-Hive Tyrant, Broodlord, Swarmlord and Neurothrope lead the swarm. The Broodlord is a Genestealer variant. The Ravener Alpha wears epic armour and fires from its mouth. The Barbed Strangler Carnifex provides artillery, distinct from the Venom Cannon Carnifex. That Carnifex can be replaced with a Tyrant Guard via its melee upgrade. Internal IDs for these roles remain stable.
+Hive Tyrant, Broodlord, Swarmlord and Neurothrope lead the swarm. The Broodlord is a Genestealer variant. The Ravener Alpha wears epic armour and fires from its mouth. The Barbed Strangler Carnifex provides artillery, distinct from the Venom Cannon Carnifex. That Carnifex can be replaced with a Tyrant Guard via its melee upgrade.<!-- with norn_emissary:  The **Norn Emissary** is the swarm's giant: an 8 m melee monster from the Hive Cyst for 750 requisition and 90 power. It is slow, has no ranged attack, and breaks walkers, tanks and monsters. --> Internal IDs for these roles remain stable.
 
-Gargoyles and Harpy are retired. Ravener Alpha, Barbed Strangler Carnifex and Tyrant Guard take the places of Trygon, Biovore and Norn. All 17 creature and 14 structure models, their animations, pictures and voices come from Retribution. Army Painter uses the original team masks where available, estimating zones on four scenery textures. The interface, ability effects and weapon sounds use Dawn of War IV. The underlying technology tree is adapted from the Orks, with bigger, more fragile broods and a Biomass meter filled by kills.
+Gargoyles and Harpy are retired. Ravener Alpha, Barbed Strangler Carnifex and Tyrant Guard take the places of Trygon, Biovore and Norn. All 17 creature and 14 structure models, their animations, pictures and voices come from Retribution.<!-- with norn_emissary:  An 18th creature, the Norn Emissary, is Kaitech's sculpt on a Retribution skeleton, with its animations and voice. --> Army Painter uses the original team masks where available, estimating zones on four scenery textures. The interface, ability effects and weapon sounds use Dawn of War IV. The underlying technology tree is adapted from the Orks, with bigger, more fragile broods and a Biomass meter filled by kills.
 
 ### Abilities
 
@@ -39,6 +39,7 @@ Gargoyles and Harpy are retired. Ravener Alpha, Barbed Strangler Carnifex and Ty
 | Broodlord | **Brood Fury**: more damage around him; **Unseen Approach** (equipment): vanish and appear within 45 m |
 | Swarmlord | **Rising Frenzy**: more damage around him |
 | Neurothrope | **Mind Storm**: psychic lightning on an area |
+<!-- with norn_emissary: | Norn Emissary | **Singular Purpose**: tears into one enemy within 12 m, kills a member and heals itself; machines take damage instead | -->
 
 A squad can buy its leader once it has its first veterancy level, as with the Orks. Tyranid Warriors cost 20 % more than before,
 for the Synaptic Web.
@@ -76,6 +77,6 @@ Hormagaunts in the red and black of Hive Fleet Moloch, with the build menu and L
 
 ## Making the art again
 
-For work on the pack, not for playing: with this repository and `dow4-factions` side by side, `python better_models.py --build-only` makes the models, pictures and voices in `out/override` from an installed Retribution (Python 3.10+, NumPy, UnityPy, Pillow 11.2 or newer; no Blender). `--check` says what it finds.
+For work on the pack, not for playing: with this repository and `dow4-factions` side by side, `python better_models.py --build-only` makes the models, pictures and voices in `out/override` from an installed Retribution (Python 3.10+, NumPy, UnityPy, Pillow 11.2 or newer; no Blender). `--check` says what it finds.<!-- with norn_emissary:  The Norn Emissary's sculpt is not in Retribution and not in this repository: without it the finished model from the download stays. -->
 
 See [Credits](CREDITS.md).
