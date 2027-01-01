@@ -23,6 +23,8 @@ Hive Tyrant, Broodlord, Swarmlord and Neurothrope lead the swarm. The Broodlord 
 
 Gargoyles and Harpy are retired. Ravener Alpha and Barbed Strangler Carnifex take the places of Trygon and Biovore. All 19 creature and 14 structure models, their animations, pictures and voices come from Retribution. A 20th creature, the Norn Emissary, is Kaitech's sculpt on a Retribution skeleton, with its animations and voice. Army Painter uses the original team masks where available, estimating zones on four scenery textures. The interface, ability effects and weapon sounds use Dawn of War IV. The underlying technology tree is adapted from the Orks, with bigger, more fragile broods and a Biomass meter filled by kills.
 
+**Zoomed in**, the Hormagaunts show a denser mesh of this project's own (since 0.9.0; 13,995 triangles instead of 2,260) on Retribution's skeleton and animations. In the normal view they are Retribution's, as before. `CloseUpModels = false` in the plugin's config turns it off.
+
 ### Abilities
 
 *Since 0.5.0; pictures of their own for all of them since 0.6.0.* Built from abilities of the stock game (all factions) with own numbers, names and texts; their sounds and most of their effects are stock. Since 0.8.0 a unit glows while one of them runs, and the faction's shots and hits have colours of their own (`OwnEffects = false` in the plugin's config turns this off).
@@ -84,6 +86,6 @@ Hormagaunts in the red and black of Hive Fleet Moloch, with the build menu and L
 
 ## Making the art again
 
-For work on the pack, not for playing: with this repository and `dow4-factions` side by side, `python better_models.py --build-only` makes the models, pictures and voices in `out/override` from an installed Retribution (Python 3.10+, NumPy, UnityPy, Pillow 11.2 or newer; no Blender). `--check` says what it finds. The Norn Emissary's sculpt is not in Retribution and not in this repository: without it the finished model from the download stays.
+For work on the pack, not for playing: with this repository and `dow4-factions` side by side, `python better_models.py --build-only` makes the models, pictures and voices in `out/override` from an installed Retribution (Python 3.10+, NumPy, UnityPy, Pillow 11.2 or newer; no Blender). `--check` says what it finds. The Norn Emissary's sculpt is not in Retribution and not in this repository: without it the finished model from the download stays. The same goes for the Hormagaunts' close-up mesh.
 
 See [Credits](CREDITS.md).

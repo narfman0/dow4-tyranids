@@ -6,6 +6,8 @@
 
 **Norn Emissary**, the one creature that is not Retribution's: its shape and textures are after the print sculpt "Space Alien Big N" by **Kaitech** (KaiTech Design). Only these are his; skeleton, animations and voice are Retribution's. The sculpt remains its maker's property and is not covered by the code licence: do not take it out of this pack.
 
+**Hormagaunts up close** (since 0.9.0): the denser mesh that shows when you zoom in, and its textures, were generated with Tripo (https://www.tripo3d.ai) from our own description, then reduced, fitted to Retribution's skeleton and painted to match by this project. Skeleton, animations and voice are Retribution's, and so is the mesh of the normal view. Not covered by the code licence.
+
 **Icons** of upgrades, research and stratagems (`pack/icons/`) are this project's own drawings, MIT licence like the code.
 
 Warhammer 40,000 and Dawn of War are trademarks of Games Workshop; Dawn of War IV is by KING Art Games.
