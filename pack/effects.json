@@ -1,7 +1,7 @@
 {
   // What the pack's units show in place of the Orks' own effects: pictures and sound, never the rules. Keys: dow4-factions docs/effects-plan.md
   "shots": [
-    { "note": "living guns spit: green, no muzzle fire", "gun": ["weapon_pistol_slugga", "weapon_pistol_bigslugga", "weapon_pistol_grotpistol", "weapon_pistol_snazzgun", "weapon_rifle_*shoota", "weapon_gatling_bulletstorm", "weapon_pistol_kustommegablasta"], "like": "weapon_pistol_kustommegablasta", "flash": false, "hitSize": 0.5, "colour": "#86ff30", "light": 0 },
+    { "note": "living guns spit: green, no muzzle fire", "gun": ["weapon_pistol_slugga", "weapon_pistol_bigslugga", "weapon_pistol_grotpistol", "weapon_pistol_snazzgun", "weapon_rifle_*shoota", "weapon_gatling_bulletstorm", "weapon_pistol_kustommegablasta"], "like": "weapon_phosphor_blaster", "flash": false, "hit": "weapon_rifle_lasgun", "colour": "#86ff30", "light": 0 },
     { "note": "nothing burns at the mouth of a cannon", "gun": ["weapon_cannon_*", "weapon_grenade_*"], "flash": false, "light": 0 },
     { "note": "the green lightning of the big ones", "gun": "weapon_beam_zzapgun", "like": "weapon_beam_eyezofmork", "beam": [0.4, 0.5], "colour": "#86ff30", "light": 0 },
     { "note": "bile in place of flames", "gun": "weapon_flamethrower_*", "colour": "#86ff30 whites=1", "light": 0 }
