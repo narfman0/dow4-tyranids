@@ -4,8 +4,8 @@
 
 **Art and sound:** Creatures, buildings, their animations, unit pictures and voices are from Warhammer 40,000: Dawn of War II: Retribution by Relic Entertainment, converted for this mod. The interface, battle effects and weapon sounds are those of Dawn of War IV by KING Art Games. They remain the property of their respective owners and are not covered by the code licence.
 
-<!-- with norn_emissary: **Norn Emissary**, the one creature that is not Retribution's: its shape and textures are after the print sculpt "Space Alien Big N" by **Kaitech** (KaiTech Design). Only these are his; skeleton, animations and voice are Retribution's. The sculpt remains its maker's property and is not covered by the code licence: do not take it out of this pack.
- -->
+**Norn Emissary**, the one creature that is not Retribution's: its shape and textures are after the print sculpt "Space Alien Big N" by **Kaitech** (KaiTech Design). Only these are his; skeleton, animations and voice are Retribution's. The sculpt remains its maker's property and is not covered by the code licence: do not take it out of this pack.
+
 **Icons** of upgrades, research and stratagems (`pack/icons/`) are this project's own drawings, MIT licence like the code.
 
 Warhammer 40,000 and Dawn of War are trademarks of Games Workshop; Dawn of War IV is by KING Art Games.
