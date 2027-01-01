@@ -9,9 +9,13 @@ Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/do
 ## Install or upgrade
 
 1. Close the game. Install the [DoW4 BepInEx Pack](https://www.nexusmods.com/warhammer40000dawnofwariv/mods/2) if you do not have it, and start the game once.
-2. **If you have any older version of the Tyranids, delete the folder `BepInEx/plugins/DoW4Factions/packs/tyr` first.** Unpacking does not remove its old files, and with them the faction stays out of the lobby. The discontinued standalone plugin (`BepInEx/plugins/DoW4Tyranids`) has to go too: the two clash.
-3. Unpack `DoW4Tyranids-<version>.zip` from the [Releases page](https://github.com/narfman0/dow4-tyranids/releases) into the game folder, next to `DawnOfWar4.exe`. It holds the shared plugin and this faction. Update the plugin and all your factions together: 0.7.0 needs the plugin 0.7.0.
+2. If you have the discontinued standalone plugin (0.2.0 or older, the file `BepInEx/plugins/DoW4Tyranids/DoW4Tyranids.dll`), delete the folder `BepInEx/plugins/DoW4Tyranids` first: the two clash.
+3. Unpack `DoW4Tyranids-<version>.zip` from the [Releases page](https://github.com/narfman0/dow4-tyranids/releases) into the game folder, next to `DawnOfWar4.exe`. Nothing else is needed: from 0.8.0 on the zip adds one folder, `BepInEx/plugins/DoW4Tyranids/`, with the faction and its own copy of the shared plugin. With several factions the newest copy runs for all of them, so the order of unpacking does not matter.
 4. Pick **Tyranids** in the skirmish lobby's faction list.
+
+**Update:** unpack the new zip over the old one. Up to 0.7.0 all factions lay together in `BepInEx/plugins/DoW4Factions/`. They may stay there: of a faction that is there twice the newer one is used. **Only with the 0.7.0 zip** delete `BepInEx/plugins/DoW4Factions/packs/tyr` of an older version first, and of several zips up to 0.7.0 unpack the one with the highest version last.
+
+**Uninstall:** delete `BepInEx/plugins/DoW4Tyranids/`, and `BepInEx/plugins/DoW4Factions/packs/tyr/` if it is there.
 
 ## Roster
 
