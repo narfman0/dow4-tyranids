@@ -1,19 +1,19 @@
 {
   // What the pack's units show in place of the Orks' own effects: pictures and sound, never the rules. Keys: dow4-factions docs/effects-plan.md
   "shots": [
-    { "note": "living guns spit: green, no muzzle fire", "gun": ["weapon_pistol_slugga", "weapon_pistol_bigslugga", "weapon_pistol_grotpistol", "weapon_pistol_snazzgun", "weapon_rifle_*shoota", "weapon_gatling_bulletstorm", "weapon_pistol_kustommegablasta"], "like": "weapon_pistol_kustommegablasta", "flash": false, "colour": "#86ff30" },
-    { "note": "nothing burns at the mouth of a cannon", "gun": ["weapon_cannon_*", "weapon_grenade_*"], "flash": false },
-    { "note": "the green lightning of the big ones", "gun": "weapon_beam_zzapgun", "like": "weapon_beam_eyezofmork", "beam": [0.4, 0.5], "colour": "#86ff30" },
-    { "note": "bile in place of flames", "gun": "weapon_flamethrower_*", "colour": "#86ff30 whites=1" }
+    { "note": "living guns spit: green, no muzzle fire", "gun": ["weapon_pistol_slugga", "weapon_pistol_bigslugga", "weapon_pistol_grotpistol", "weapon_pistol_snazzgun", "weapon_rifle_*shoota", "weapon_gatling_bulletstorm", "weapon_pistol_kustommegablasta"], "like": "weapon_pistol_kustommegablasta", "flash": false, "hitSize": 0.5, "colour": "#86ff30", "light": 0 },
+    { "note": "nothing burns at the mouth of a cannon", "gun": ["weapon_cannon_*", "weapon_grenade_*"], "flash": false, "light": 0 },
+    { "note": "the green lightning of the big ones", "gun": "weapon_beam_zzapgun", "like": "weapon_beam_eyezofmork", "beam": [0.4, 0.5], "colour": "#86ff30", "light": 0 },
+    { "note": "bile in place of flames", "gun": "weapon_flamethrower_*", "colour": "#86ff30 whites=1", "light": 0 }
   ],
   "flying": [
-    { "note": "spores and acid in place of rockets and shells", "what": ["prjctl_ork_*rokkit*", "prjctl_ork_gunwagon_*", "prjctl_ork_*thumpgun"], "like": "prjctl_ork_mekgun_kustommegakannon", "colour": "#86ff30", "size": 0.6 },
-    { "note": "psychic bolts and lightning: red in the game", "what": ["prjctl_spm_chflibruniq_*"], "colour": "#86ff30" }
+    { "note": "spores and acid in place of rockets and shells", "what": ["prjctl_ork_*rokkit*", "prjctl_ork_gunwagon_*", "prjctl_ork_*thumpgun"], "like": "prjctl_ork_mekgun_kustommegakannon", "colour": "#86ff30", "form": "size=0.6 speed=0.6 light=0" },
+    { "note": "psychic bolts and lightning: red in the game", "what": ["prjctl_spm_chflibruniq_*"], "colour": "#86ff30", "form": "light=0" }
   ],
   "blasts": [
-    { "note": "no burning scrap when a big one dies: it bursts green", "what": ["expl_ork_*_destruction"], "effect": "b03904cdf647cbf499fe188d9e5928a6", "colour": "#86ff30", "size": 0.5 },
+    { "note": "no burning scrap when a big one dies: it bursts green", "what": ["expl_ork_*_destruction"], "effect": "b03904cdf647cbf499fe188d9e5928a6", "colour": "#86ff30", "form": "size=0.5 speed=0.5 light=0" },
     { "what": ["*aoe_prjctl_ork_*rokkit*", "*aoe_prjctl_ork_gunwagon_*", "*aoe_prjctl_ork_*thumpgun"], "effect": "0f94923c3723ebe45872e6f489df78e8", "colour": "#86ff30", "form": "size=0.35 speed=0.35 light=0" },
-    { "what": ["*aoe_prjctl_spm_chflibruniq_*"], "colour": "#86ff30" }
+    { "what": ["*aoe_prjctl_spm_chflibruniq_*"], "colour": "#86ff30", "form": "light=0" }
   ],
   "bursts": [
     { "note": "gathering the bolt", "effect": "d2e045ca1555e3549be517014ee7e39a", "colour": "#86ff30" },
