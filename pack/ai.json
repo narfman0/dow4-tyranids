@@ -5,13 +5,13 @@
     {"gaunts": 1, "hormagaunts": 0.6, "termagants": 0.6},
     {"gaunts": 1, "termagants": 0.4, "stealers": 1.2, "brood": 0.3},
     {"gaunts": 0.4, "termagants": 0.2, "stealers": 1.2, "brood": 0.8, "warriors": 0.5, "talons": 0.6, "raveners": 0.5, "zoans": 0.4, "mines": 0.2},
-    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "carnifex": 0.15, "biovore": 0.15, "emissary": 0.15, "talons": 0.15, "guard": 0.15},
-    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "carnifex": 0.15, "biovore": 0.15, "emissary": 0.15, "talons": 0.15, "guard": 0.15},
-    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "carnifex": 0.15, "biovore": 0.15, "emissary": 0.15, "talons": 0.15, "guard": 0.15}
+    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "carnifex": 0.15, "biovore": 0.15, "emissary": 0.15, "oldone": 0.15, "talons": 0.15, "guard": 0.15},
+    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "carnifex": 0.15, "biovore": 0.15, "emissary": 0.15, "oldone": 0.15, "talons": 0.15, "guard": 0.15},
+    {"gaunts": 0.15, "termagants": 0.15, "hormagaunts": 0.15, "stealers": 0.15, "raveners": 0.15, "brood": 0.15, "warriors": 0.15, "zoans": 0.15, "mines": 0.15, "lictor": 0.15, "carnifex": 0.15, "biovore": 0.15, "emissary": 0.15, "oldone": 0.15, "talons": 0.15, "guard": 0.15}
   ],
   "lateFrom": 4,
   "late": {
-    "beasts": {"carnifex": 1.8, "emissary": 1.2, "guard": 1, "talons": 0.6, "warriors": 0.5, "biovore": 0.6},
+    "beasts": {"carnifex": 1.8, "emissary": 1.2, "oldone": 1, "guard": 1, "talons": 0.6, "warriors": 0.5, "biovore": 0.6},
     "swarm": {"gaunts": 1, "hormagaunts": 0.8, "stealers": 1.6, "talons": 0.8, "carnifex": 0.8},
     "synapse": {"brood": 1.4, "warriors": 1.2, "guard": 0.8, "zoans": 0.7, "biovore": 1.2}
   },
@@ -31,6 +31,7 @@
     "lictor": {"tier": 1, "units": {"unit_ork_mekboy_standard_default": 1, "unit_ork_beastboy_choppa_default": [1, 2]}},
     "carnifex": {"tier": 2, "units": {"unit_ork_deffdread_bigshoota_default": 1, "unit_ork_choppaboy_choppa_default": [1, 2]}},
     "emissary": {"tier": 2, "units": {"unit_tyr_norn_emissary": 1, "unit_ork_choppaboy_choppa_default": [1, 2]}},
+    "oldone": {"tier": 2, "units": {"unit_tyr_old_one_eye": 1, "unit_ork_choppaboy_choppa_default": [1, 2]}},
     "guard": {"tier": 2, "units": {"unit_tyr_tyrant_guard": 1, "unit_ork_shootaboy_shoota_default": [1, 2]}},
     "biovore": {"tier": 2, "units": {"unit_ork_gunwagon_kannon_default": 1, "unit_ork_shootaboy_shoota_default": [1, 2]}}
   },

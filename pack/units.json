@@ -18,16 +18,19 @@
   ],
   "extra": {
     "unit_tyr_norn_emissary": { "donor": "unit_ork_deffdread_melee", "card": "norn_emissary", "hp": 2.4, "armor": 1, "speed": 0.85, "damage": 1.6, "tag": "Monster", "melee": true, "population": 15, "upkeep": 104, "equipment": "upg_tyr_norn_emissary" },
+    "unit_tyr_old_one_eye": { "donor": "unit_ork_deffdread_melee", "card": "old_one_eye", "hp": 1.9, "armor": 1, "speed": 0.95, "damage": 1.5, "tag": "Monster", "melee": true, "population": 10, "upkeep": 76, "limit": 1, "equipment": "upg_tyr_old_one_eye" },
     "unit_tyr_tyrant_guard": { "donor": "unit_ork_meganob_kustomshoota_default", "card": "norn", "hp": 1.5, "armor": 1, "speed": 0.8, "damage": 0.55, "ap": -2, "melee": true, "style": "melee", "silent": ["wpn_ork_meganob_kustomshoota"] },
     "unit_tyr_warrior_talons": { "donor": "unit_ork_meganob_kustomshoota_default", "card": "warrior_talons", "squad": 1.34, "hp": 0.5, "armor": -2, "speed": 1.25, "damage": 0.6, "ap": -1, "melee": true, "style": "melee", "silent": ["wpn_ork_meganob_kustomshoota"] }
   },
   "offers": [
     { "at": "bdg_ork_production3", "like": "unit_ork_deffdread_bigshoota_default", "unit": "unit_tyr_norn_emissary", "price": [750, 90], "time": 40, "rating": 25 },
+    { "at": "bdg_ork_production3", "like": "unit_ork_deffdread_bigshoota_default", "unit": "unit_tyr_old_one_eye", "price": [650, 70], "time": 35, "rating": 20 },
     { "at": "bdg_ork_production3", "like": "unit_ork_deffdread_bigshoota_default", "unit": "unit_tyr_tyrant_guard", "price": [400, 40], "time": 25, "marks": true, "rating": 14 },
     { "at": "bdg_ork_production1", "like": "unit_ork_meganob_kustomshoota_default", "unit": "unit_tyr_warrior_talons", "price": [360, 40], "time": 20, "marks": true, "rating": 13 }
   ],
   "drop": {
     "unit_tyr_norn_emissary": ["*"],
+    "unit_tyr_old_one_eye": ["*"],
     "unit_tyr_tyrant_guard": ["upg_ork_meganob_kombiskorcha", "upg_ork_meganob_kombirokkit"],
     "unit_tyr_warrior_talons": ["upg_ork_meganob_kombiskorcha", "upg_ork_meganob_kombirokkit"]
   },

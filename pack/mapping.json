@@ -752,6 +752,8 @@
     "tyr_tyrant_guard*": "norn",
     "tyr_warrior_talons": "warrior_talons",
     "tyr_warrior_talons*": "warrior_talons",
+    "tyr_old_one_eye": "old_one_eye",
+    "tyr_old_one_eye*": "old_one_eye",
     "tyr_norn_emissary": "norn_emissary",
     "tyr_norn_emissary*": "norn_emissary"
   },
@@ -786,6 +788,7 @@
     "tyrant_guard": "norn",
     "warrior_talons": "warrior_talons",
     "norn_emissary": "norn_emissary",
+    "old_one_eye": "old_one_eye",
     "alphasquig": "old_one_eye",
     "bbosssquig": "swarmlord"
   }

@@ -19,7 +19,7 @@ Experimental skirmish faction for [DoW4 Factions](https://github.com/narfman0/do
 
 ## Roster
 
-Hive Tyrant, Broodlord, Swarmlord and Neurothrope lead the swarm. The Broodlord is a Genestealer variant. The Ravener Alpha wears epic armour and fires from its mouth. The Barbed Strangler Carnifex provides artillery, distinct from the Venom Cannon Carnifex. That Carnifex can trade his cannon for **Crushing Claws**. The **Norn Emissary** is the swarm's giant: an 8 m melee monster from the Hive Cyst for 750 requisition and 90 power. It is slow, has no ranged attack, and breaks walkers, tanks and monsters. **Tyrant Guard**, a squad of three from the Hive Cyst for 400 requisition and 40 power, are a slow wall that shields the swarm around it. **Tyranid Warriors (Talons)**, a squad of four from the Spawning Pool for 360 requisition and 40 power, have no gun and run down what they are sent at. Internal IDs for these roles remain stable.
+Hive Tyrant, Broodlord, Swarmlord and Neurothrope lead the swarm. The Broodlord is a Genestealer variant. The Ravener Alpha wears epic armour and fires from its mouth. The Barbed Strangler Carnifex provides artillery, distinct from the Venom Cannon Carnifex. That Carnifex can trade his cannon for **Crushing Claws**. The **Norn Emissary** is the swarm's giant: an 8 m melee monster from the Hive Cyst for 750 requisition and 90 power. It is slow, has no ranged attack, and breaks walkers, tanks and monsters. **Old One Eye**, a melee monster with crushing claws from the Hive Cyst for 650 requisition and 70 power, is tougher than any Carnifex; you can have one at a time. **Tyrant Guard**, a squad of three from the Hive Cyst for 400 requisition and 40 power, are a slow wall that shields the swarm around it. **Tyranid Warriors (Talons)**, a squad of four from the Spawning Pool for 360 requisition and 40 power, have no gun and run down what they are sent at. Internal IDs for these roles remain stable.
 
 Gargoyles and Harpy are retired. Ravener Alpha and Barbed Strangler Carnifex take the places of Trygon and Biovore. All 19 creature and 14 structure models, their animations, pictures and voices come from Retribution. A 20th creature, the Norn Emissary, is Kaitech's sculpt on a Retribution skeleton, with its animations and voice. Army Painter uses the original team masks where available, estimating zones on four scenery textures. The interface, ability effects and weapon sounds use Dawn of War IV. The underlying technology tree is adapted from the Orks, with bigger, more fragile broods and a Biomass meter filled by kills.
 
@@ -35,7 +35,7 @@ Gargoyles and Harpy are retired. Ravener Alpha and Barbed Strangler Carnifex tak
 | Tyranid Warriors (both kinds with guns and those with talons), Neurothrope | **Synaptic Web** (always on): Tyranids within 20 m deal 10 % more and take 10 % less damage |
 | Raveners | **Burrow**: down, and up again within 45 m |
 | Zoanthropes | **Mind Lance**: one strong psychic hit |
-| Carnifex, with either weapon | **Battering Charge**: up to 35 m, knocks enemies down |
+| Carnifex, with either weapon, and Old One Eye | **Battering Charge**: up to 35 m, knocks enemies down |
 | Tyrant Guard | **Guardian Organism**: Tyranids within 20 m take 25 % less damage for 10 s |
 | Tyranid Warriors (Talons) | **Adrenal Surge**: 40 % faster and 20 % more damage for 8 s |
 | Barbed Strangler Carnifex | **Birth Spore Mines** |
