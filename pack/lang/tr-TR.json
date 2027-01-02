@@ -1,0 +1,649 @@
+{
+ "_comment": "Translation into tr-TR, made by machine; corrections are welcome. See docs/pack-authoring.md of dow4-factions, \"Other languages\".",
+ "own": {
+  "Tyranids": "Tyranidler",
+  "Hive Tyrant": "Kovan Tiranı",
+  "Synapse beast commanding the swarm; the swarm feeds on Biomass.": "Sürüyü yöneten sinaps yaratığı; sürü, Biyokütle ile beslenir.",
+  "Broodlord": "Kuluçka Lordu",
+  "Genestealer patriarch.": "Gen Hırsızlarının patriği.",
+  "Swarmlord": "Sürü Lordu",
+  "The Hive Mind's general.": "Kovan Zihni'nin generali.",
+  "Neurothrope": "Nörotrop",
+  "Psychic synapse node of the swarm.": "Sürünün ruhsezi sinaps düğümü.",
+  "Biomass": "Biyokütle",
+  "Norn Emissary": "Norn Elçisi",
+  "Giant Melee Monster": "Dev Yakın Dövüş Canavarı",
+  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Yakın dövüşte zırhı parçalar</indent>\n• <indent=3%>Çok yüksek dayanıklılığa sahiptir</indent>\n• <indent=3%>Yavaştır, menzilli saldırısı yoktur</indent>",
+  "Monstrous Talons": "Canavarca Pençeler",
+  "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>": "• <indent=3%>Araçlara ve canavarlara karşı güçlüdür</indent>\n• <indent=3%>Yüksek zırh delmeye sahiptir</indent>\n• <indent=3%>Yalnızca yakın dövüş</indent>",
+  "Singular Purpose": "Tek Amaç",
+  "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.": "Hedef düşmanı paralar, bir üyesini öldürür ve hedef canlıysa can yeniler. Makinelere ise hasar verir.",
+  "Tyrant Guard": "Tiran Muhafızı",
+  "Protective Melee Infantry": "Koruyucu Yakın Dövüş Piyadesi",
+  "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Yakındaki birimleri korur</indent>\n• <indent=3%>Çok yüksek dayanıklılığa sahiptir</indent>\n• <indent=3%>Yavaştır, menzilli saldırısı yoktur</indent>",
+  "Tyranid Warriors (Talons)": "Tyranid Savaşçıları (Pençeli)",
+  "Melee Shock Infantry": "Yakın Dövüş Şok Piyadesi",
+  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Ağır piyadelere karşı etkilidir</indent>\n• <indent=3%>Hareket becerisi yüksektir</indent>\n• <indent=3%>Menzilli saldırısı yoktur</indent>",
+  "Guardian Organism": "Koruyucu Organizma",
+  "Tyranids in range take less damage for a duration.": "Menzildeki Tyranidler bir süreliğine daha az hasar alır.",
+  "Adrenal Surge": "Adrenalin Patlaması",
+  "Moves faster and deals more damage for a duration.": "Bir süreliğine daha hızlı hareket eder ve daha fazla hasar verir.",
+  "Increases Armour for Tyranid infantry except Raveners, Tyranid Warriors and Tyrant Guard.": "Oburlar, Tyranid Savaşçıları ve Tiran Muhafızı dışındaki Tyranid piyadelerinin Zırhını artırır.",
+  "Increases maximum HP for Barbed Strangler Carnifexes.": "Dikenli Boğanlı Karnifekslerin maksimum canını artırır.",
+  "Increases Armour for Hormagaunts.": "Hormagauntların Zırhını artırır.",
+  "Increases HP regain rate for monsters while out of combat.": "Canavarların çatışma dışındaki can yenileme oranını artırır.",
+  "• <indent=3%>Produces monsters</indent>\n• <indent=3%>Provides research</indent>\n• <indent=3%>Armed with Spine Launchers</indent>": "• <indent=3%>Canavar üretir</indent>\n• <indent=3%>Araştırma sağlar</indent>\n• <indent=3%>Diken Atarlar kullanır</indent>",
+  "Increases Armour for Carnifexes, Barbed Strangler Carnifexes and the Ravener Alpha.": "Karnifekslerin, Dikenli Boğanlı Karnifekslerin ve Alfa Obur'un Zırhını artırır.",
+  "Leaping Assault": "Sıçrayan Taarruz",
+  "Retired brood": "Emekli kuluçka",
+  "Shrill Cry": "Tiz Çığlık",
+  "Reduce all damage dealt by enemies in range for a duration.": "Menzildeki düşmanların verdiği tüm hasarı bir süreliğine azaltır.",
+  "Larger Brood": "Daha Büyük Kuluçka",
+  "Teeming Brood": "Kaynaşan Kuluçka",
+  "Restless Brood": "Huzursuz Kuluçka",
+  "Lost Termagants are replaced over time, free of charge.": "Kaybedilen Termagantlar zamanla, bedelsiz olarak yenilenir.",
+  "Leap to target location, ignoring obstacles and dealing damage on landing.": "Hedef konuma sıçrar, engelleri görmezden gelir ve indiğinde hasar verir.",
+  "Tearing Frenzy": "Paralama Çılgınlığı",
+  "Attacks faster and cuts deeper into armour for a duration.": "Bir süreliğine daha hızlı saldırır ve zırhı daha derin keser.",
+  "Synaptic Web": "Sinaptik Ağ",
+  "Tyranids nearby deal more damage and take less.": "Yakındaki Tyranidler daha fazla hasar verir ve daha az hasar alır.",
+  "Burrow": "Yer Altına Dal",
+  "Dig in and come up at target location in range.": "Toprağı kazar ve menzildeki hedef konumda yüzeye çıkar.",
+  "Mind Lance": "Zihin Mızrağı",
+  "Launch a psychic attack at target enemy, dealing heavy damage.": "Hedef düşmana ağır hasar veren bir ruhsezi saldırısı yapar.",
+  "Battering Charge": "Koçbaşı Hücumu",
+  "Charge towards target location, dealing damage to enemies hit and knocking them down.": "Hedef konuma hücum eder, çarptığı düşmanlara hasar verir ve onları yere serer.",
+  "Birth Spore Mines": "Spor Mayını Doğur",
+  "Deploy a group of Spore Mines near this unit.": "Bu birimin yakınına bir grup Spor Mayını konuşlandırır.",
+  "Scent Trail": "Koku İzi",
+  "Tyranids in range move faster and deal more damage for a duration.": "Menzildeki Tyranidler bir süreliğine daha hızlı hareket eder ve daha fazla hasar verir.",
+  "Static Discharge": "Statik Boşalım",
+  "Damage all enemies in range and stun vehicles for a duration.": "Menzildeki tüm düşmanlara hasar verir ve araçları bir süreliğine sersemletir.",
+  "Undermining Charge": "Alttan Oyan Hücum",
+  "Hive Will": "Kovan İradesi",
+  "Mind Shriek": "Zihin Çığlığı",
+  "Unseen Approach": "Görünmez Yaklaşma",
+  "Vanish and appear at target location in range.": "Gözden kaybolur ve menzildeki hedef konumda belirir.",
+  "Brood Fury": "Kuluçka Öfkesi",
+  "Increase damage dealt by units in range for a duration.": "Menzildeki birimlerin verdiği hasarı bir süreliğine artırır.",
+  "Mind Storm": "Zihin Fırtınası",
+  "Launch a psychic attack at target location, dealing area damage.": "Hedef konuma alan hasarı veren bir ruhsezi saldırısı yapar.",
+  "Brood Leader": "Kuluçka Lideri",
+  "• <indent=3%>Adds a larger creature to this unit</indent>\n• <indent=3%>Increases all damage dealt</indent>\n\nGrants ability:\n• <indent=3%><b>Leaping Assault</b></indent>": "• <indent=3%>Bu birime daha büyük bir yaratık ekler</indent>\n• <indent=3%>Verilen hasarı artırır</indent>\n\nŞu kabiliyeti kazandırır:\n• <indent=3%><b>Sıçrayan Taarruz</b></indent>",
+  "• <indent=3%>Adds a larger creature to this unit</indent>\n• <indent=3%>Increases all damage dealt</indent>\n\nGrants ability:\n• <indent=3%><b>Spore Sac</b></indent>": "• <indent=3%>Bu birime daha büyük bir yaratık ekler</indent>\n• <indent=3%>Verilen hasarı artırır</indent>\n\nŞu kabiliyeti kazandırır:\n• <indent=3%><b>Spor Kesesi</b></indent>",
+  "Spore Sac": "Spor Kesesi",
+  "Throw a bursting spore sac at target enemy, dealing area damage. Ignores cover.": "Hedef düşmana alan hasarı veren, patlayan bir spor kesesi fırlatır. Siperleri yok sayar.",
+  "Knit Flesh": "Doku Ör",
+  "Restore health to a large creature or a structure over time.": "Büyük bir yaratığın veya bir yapının canını zamanla yeniler.",
+  "Living Hail": "Canlı Mermi Yağmuru",
+  "Fire a hail of living shot at target location, dealing area damage.": "Hedef konuma alan hasarı veren bir canlı mermi yağmuru ateşler.",
+  "Living Shield": "Canlı Kalkan",
+  "Scything Sweep": "Tırpan Savuruşu",
+  "Run Them Down": "Peşlerini Bırakma",
+  "Guiding Mind": "Yol Gösteren Zihin",
+  "Whirling Claws": "Dönen Pençeler",
+  "Crushing Grip": "Ezici Kavrayış",
+  "Brood Bond": "Kuluçka Bağı",
+  "Hunt as One": "Tek Beden Avlan",
+  "Rising Frenzy": "Yükselen Çılgınlık",
+  "Numbing Roar": "Uyuşturan Kükreyiş",
+  "Devour": "Yut",
+  "Tear into target enemy, dealing damage and restoring health if it was alive.": "Hedef düşmanı paralar, hasar verir ve hedef canlıysa can yeniler.",
+  "Deploy 2 groups of Spore Mines near the Commander.": "Komutan'ın yakınına 2 grup Spor Mayını konuşlandırır.",
+  "Hardened Broods": "Sertleşmiş Kuluçkalar",
+  "Genestealers, Raveners and Spore Mines take less damage from vehicles.": "Gen Hırsızları, Oburlar ve Spor Mayınları araçlardan daha az hasar alır.",
+  "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>Yüksek dayanıklılığa sahip bir dövüşçüdür</indent>\n• <indent=3%>Tüm mesafelerde kullanışlıdır</indent>\n• <indent=3%>Müttefik birimleri ileri sürer</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>Yakın dövüşte kullanışlıdır</indent>\n• <indent=3%>Hareket becerisi yüksektir</indent>\n• <indent=3%>Yer altından yeni bir yere geçebilir</indent>",
+  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Büyük yaratıkları ve yapıları iyileştirebilir</indent>\n• <indent=3%>Çatışmada kullanışsızdır</indent>\n• <indent=3%>Çok düşük dayanıklılığa sahiptir</indent>",
+  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Müttefik birimleri hızlandırır</indent>\n• <indent=3%>Kısa mesafede kullanışlıdır</indent>\n• <indent=3%>Orta seviye dayanıklılığa sahiptir</indent>",
+  "Melee Infantry": "Yakın Dövüş Piyadesi",
+  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>Piyadelere karşı etkilidir</indent>\n• <indent=3%>Düşük dayanıklılığa sahiptir</indent>\n• <indent=3%>Düşmanın üzerine sıçrayabilir</indent>",
+  "Tyranid Commander": "Tyranid Komutanı",
+  "Termagants": "Termagantlar",
+  "Hormagaunts": "Hormagauntlar",
+  "Rippers": "Deşiciler",
+  "Genestealers": "Gen Hırsızları",
+  "Tyranid Warrior Brood": "Tyranid Savaşçısı Kuluçkası",
+  "Raveners": "Oburlar",
+  "Carnifex": "Karnifeks",
+  "Barbed Strangler Carnifex": "Dikenli Boğanlı Karnifeks",
+  "All-Purpose Monster": "Çok Amaçlı Canavar",
+  "Anti-Armour Monster": "Anti Zırh Canavar",
+  "Ravener Alpha": "Alfa Obur",
+  "Increase to further unlock the Tyranid arsenal. Biomass comes from what the swarm devours: every enemy model, vehicle, building and commander your units kill. Building Synapse Spires adds more.": "Artırdıkça Tyranid cephaneliğinin devamı açılır. Biyokütle, sürünün yuttuklarından gelir: birimlerinin öldürdüğü her düşman üyesi, aracı, binası ve komutanı. Sinaps Kulesi inşa etmek de ek Biyokütle sağlar.",
+  "Old One Eye": "Yaşlı Tekgöz",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>Slow</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>Yakın dövüşte kullanışlıdır</indent>\n• <indent=3%>Yavaştır</indent>\n• <indent=3%>Çok yüksek dayanıklılığa sahiptir</indent>",
+  "Spore Mines": "Spor Mayınları",
+  "Melee Monster": "Yakın Dövüş Canavarı",
+  "• <indent=3%>Tears apart vehicles and monsters in melee</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Yakın dövüşte araçları ve canavarları paralar</indent>\n• <indent=3%>Menzilli saldırısı yoktur</indent>\n• <indent=3%>Yüksek dayanıklılığa sahiptir</indent>",
+  "Crushing Claws": "Ezici Pençeler",
+  "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>": "• <indent=3%>Yakın dövüşte araçlara ve canavarlara karşı güçlüdür</indent>\n• <indent=3%>Menzilli silahın yerini alır</indent>",
+  "Tyranid Warriors": "Tyranid Savaşçıları",
+  "Lictor": "Liktor",
+  "Zoanthropes": "Zoantroplar",
+  "Hive Node": "Kovan Nodu",
+  "Synapse Spire": "Sinaps Kulesi",
+  "Bio-Artillery Node": "Biyolojik Topçu Nodu",
+  "Capillary Tower I": "Kılcal Kule I",
+  "Capillary Tower II": "Kılcal Kule II",
+  "Capillary Tower III": "Kılcal Kule III",
+  "Digestion Pool": "Sindirim Havuzu",
+  "Spawning Pool": "Üreme Havuzu",
+  "Brood Nest": "Kuluçka Yuvası",
+  "Hive Cyst": "Kovan Kisti",
+  "Evolution Chamber": "Evrim Odası",
+  "Ripper Burrow": "Deşici İni",
+  "Ravener Tunnel": "Obur Tüneli",
+  "Chitin Barricade": "Kitin Barikatı",
+  "Chitin Gate": "Kitin Geçit",
+  "Regeneration Sac": "Yenilenme Kesesi",
+  "Tyranid Stratagems unlock as Biomass grows. It comes from every enemy the swarm kills and from building Synapse Spires.": "Tyranid Savaş Hileleri, Biyokütle arttıkça açılır. Biyokütle, sürünün öldürdüğü her düşmandan ve inşa edilen Sinaps Kulelerinden gelir.",
+  "Build Synapse Spires or kill enemies": "Sinaps Kuleleri inşa et veya düşman öldür",
+  "Objective Available": "Hedef Mevcut",
+  "No effect for Tyranids: Biomass comes from kills, not from damage dealt.": "Tyranidler için etkisizdir: Biyokütle, verilen hasardan değil öldürülen düşmanlardan gelir.",
+  "Increases healing speed for Rippers.": "Deşicilerin iyileştirme hızını artırır.",
+  "$speaker_ork_battlevoice$The swarm feeds!": "$speaker_ork_battlevoice$Sürü besleniyor!",
+  "$speaker_ork_battlevoice$The swarm grows!": "$speaker_ork_battlevoice$Sürü büyüyor!",
+  "$speaker_ork_battlevoice$The swarm devours all!": "$speaker_ork_battlevoice$Sürü her şeyi yutuyor!",
+  "$speaker_beastboss$Nothing will stop the swarm!": "$speaker_beastboss$Sürüyü hiçbir şey durduramaz!",
+  "Ravener Alpha emergence site": "Alfa Obur çıkış noktası",
+  "Utility Infantry": "Hizmet Piyadesi",
+  "Bone Sabre and Devourer": "Kemik Pala ve Yutucu",
+  "Frugal Warriors": "Tutumlu Savaşçılar",
+  "Twin Bone Sabres": "İkiz Kemik Pala",
+  "Bone Cleaver": "Kemik Satır",
+  "Bone Sabre": "Kemik Pala",
+  "Efficient Growth": "Verimli Büyüme",
+  "Teeming Pools": "Kaynaşan Havuzlar",
+  "Scything Talon": "Tırpan Pençe",
+  "Headlong Charge": "Gözü Kara Hücum",
+  "Thickened Carapace": "Kalınlaşmış Kabuk",
+  "Devourer": "Yutucu",
+  "Crushing Claw": "Ezici Pençe",
+  "Rapid Gestation": "Hızlı Olgunlaşma",
+  "Swift Raveners": "Süratli Oburlar",
+  "Frugal Broods": "Tutumlu Kuluçkalar",
+  "Venom Cannon": "Zehir Topu",
+  "Spreading Vigour": "Yayılan Dinçlik",
+  "Rupture Cannon": "Yırtan Top",
+  "Rending Claws": "Parçalayan Pençeler",
+  "Unleash the Hive Mind": "Kovan Zihni'ni Serbest Bırak",
+  "Twin Devourers": "İkiz Yutucular",
+  "Hardened Chitin": "Sertleşmiş Kitin",
+  "Ravener Emergence": "Oburların Çıkışı",
+  "Seasoned Strains": "Deneyimli Soylar",
+  "Genestealer Infestation": "Gen Hırsızı İstilası",
+  "Bio-plasma": "Biyoplazma",
+  "Acid Burner": "Asit Yakıcı",
+  "Sharpened Talons": "Keskinleştirilmiş Pençeler",
+  "Layered Carapace": "Katmanlı Kabuk",
+  "Mycetic Spore Drop": "Misetik Spor İndirmesi",
+  "Spitter": "Tükürücü",
+  "Spore Launcher": "Spor Atar",
+  "Barbed Strangler": "Dikenli Boğan",
+  "Thick Hides": "Kalın Deriler",
+  "Regeneration": "Yenilenme",
+  "Spore Mine Drift": "Spor Mayını Sürüklenişi",
+  "Piercing Claws": "Delici Pençeler",
+  "Endless Swarm": "Bitmeyen Sürü",
+  "Tireless Rippers": "Yorulmaz Deşiciler",
+  "Dense Tissue": "Yoğun Doku",
+  "Potent Bio-acid": "Güçlü Biyoasit",
+  "Acid Maw": "Asit Ağız",
+  "Flamespurt": "Alev Fışkırtması",
+  "Barbed Spines": "Çengelli Dikenler",
+  "Bio-acid Volley": "Biyoasit Salvosu",
+  "Strangler Cannon": "Boğan Top",
+  "Impaler Cannon": "Kazığa Geçiren Top",
+  "Unbroken Synapse": "Kopmaz Sinaps",
+  "Toxin Sacs": "Toksin Keseleri",
+  "Digestion Pool I": "Sindirim Havuzu I",
+  "Digestion Pool II": "Sindirim Havuzu II",
+  "Digestion Pool III": "Sindirim Havuzu III",
+  "Greater Hunger": "Daha Büyük Açlık",
+  "Hive Memory": "Kovan Hafızası",
+  "Power Node": "Güç Nodu",
+  "Leviathan": "Leviathan",
+  "Moloch": "Moloch",
+  "Behemoth": "Behemoth",
+  "Daedalus": "Daedalus",
+  "Giger": "Giger",
+  "Harbinger": "Harbinger",
+  "Hargax": "Hargax",
+  "Kraken": "Kraken",
+  "Titan": "Titan",
+  "Termagant": "Termagant",
+  "Hormagaunt": "Hormagaunt",
+  "Genestealer": "Gen Hırsızı",
+  "Tyranid Warrior": "Tyranid Savaşçısı",
+  "Tyranid Warrior (Talons)": "Tyranid Savaşçısı (Pençeli)",
+  "Zoanthrope": "Zoantrop",
+  "Ripper Swarm": "Deşici Sürüsü",
+  "Ravener": "Obur",
+  "Carnifex (Crushing Claws)": "Karnifeks (Ezici Pençeler)",
+  "Headquarters": "Karargâh",
+  "Troophive": "Asker Kovanı",
+  "Stealerhive": "Gen Hırsızı Kovanı",
+  "Heavyhive": "Ağır Kovan",
+  "Warriorhive": "Savaşçı Kovanı",
+  "Capillarytower": "Kılcal Kule",
+  "Magmavent": "Magma Bacası",
+  "Capillary Vein": "Kılcal Damar",
+  "Sporechimney": "Spor Bacası",
+  "Improved Nest": "Geliştirilmiş Yuva",
+  "Elitehive": "Seçkin Kovanı",
+  "Reclamationpool": "Geri Kazanım Havuzu",
+  "Relichive": "Yadigâr Kovanı",
+  "Hive Nest": "Kovan Yuvası"
+ },
+ "borrowed": {
+  "bdg_ork_banner_s1_description": [
+   "633ab754",
+   "• <indent=3%>İnşa edilince Biyokütleyi artırır</indent>\n• <indent=3%>Diken Atar kullanır</indent>\n• <indent=3%>Düşük dayanıklılığa sahiptir</indent>"
+  ],
+  "bdg_ork_listeningpost_s1_description": [
+   "56b8e430",
+   "• <indent=3%>İkmal sağlar</indent>\n• <indent=3%>Düşmanın ele geçirmesini önler</indent>\n• <indent=3%>Diken Atar kullanır</indent>"
+  ],
+  "bdg_ork_listeningpost_s2_description": [
+   "214bf900",
+   "• <indent=3%>İkmal sağlar</indent>\n• <indent=3%>Düşmanın ele geçirmesini önler</indent>\n• <indent=3%>Boğan Top kullanır</indent>"
+  ],
+  "bdg_ork_listeningpost_s3_description": [
+   "fb7436b8",
+   "• <indent=3%>İkmal sağlar</indent>\n• <indent=3%>Düşmanın ele geçirmesini önler</indent>\n• <indent=3%>Biyolojik Top kullanır</indent>"
+  ],
+  "bdg_ork_production1_s1_description": [
+   "bd253efc",
+   "• <indent=3%>Piyadeleri üretir</indent>\n• <indent=3%>Araştırma sağlar</indent>\n• <indent=3%>Diken Atar kullanır</indent>"
+  ],
+  "bdg_ork_production2_s1_description": [
+   "afad41ee",
+   "• <indent=3%>Gen Hırsızları ve Oburlar üretir</indent>\n• <indent=3%>Araştırma sağlar</indent>\n• <indent=3%>Diken Atar kullanır</indent>"
+  ],
+  "bdg_ork_production3_s1_description": [
+   "99572398",
+   "• <indent=3%>Araçları üretir</indent>\n• <indent=3%>Araştırma sağlar</indent>\n• <indent=3%>Diken Atarlar kullanır</indent>"
+  ],
+  "bdg_ork_squighut_s1_description": [
+   "e940f09f",
+   "• <indent=3%>Spor Mayınları konuşlandırır</indent>\n• <indent=3%>Araçlara karşı etkilidir</indent>\n• <indent=3%>Uzun dolum süresine sahiptir</indent>"
+  ],
+  "bdg_ork_workshop_s1_description": [
+   "85f82279",
+   "• <indent=3%>Araştırma sağlar</indent>\n• <indent=3%>Diken Atarlar kullanır</indent>\n• <indent=3%>Biyoplazma Kesesi kullanır</indent>"
+  ],
+  "context_menu_tooltip_waaagh_generation_multiplier_buff_label": [
+   "65940e5b",
+   "Biyokütle Kazancı"
+  ],
+  "graph_y_label_income_waaagh": [
+   "d8844001",
+   "Biyokütle Kazanıldı"
+  ],
+  "match_result_graph_tab_waaagh_income": [
+   "65940e5b",
+   "Biyokütle Kazancı"
+  ],
+  "rec_ork_build_banner": [
+   "0340e82a",
+   "Biyokütle Yetersiz"
+  ],
+  "rec_ork_build_more_production1_plain": [
+   "6e235959",
+   "Aynı anda daha çok birim üretmek için daha fazla Üreme Havuzu inşa et"
+  ],
+  "rec_ork_build_more_production2": [
+   "eadc4002",
+   "Gen Hırsızlarını Daha Hızlı Üret"
+  ],
+  "rec_ork_build_more_production2_plain": [
+   "18d3c48d",
+   "Aynı anda daha çok birim üretmek için daha fazla Kuluçka Yuvası inşa et"
+  ],
+  "rec_ork_build_production1": [
+   "324ede96",
+   "Üreme Havuzu İnşa Et"
+  ],
+  "rec_ork_build_production2": [
+   "c81ad64c",
+   "Kuluçka Yuvası İnşa Et"
+  ],
+  "rec_ork_build_production2_plain": [
+   "e8140aa1",
+   "Gen Hırsızları ve Oburlar üretmek için inşa et"
+  ],
+  "rec_ork_build_production3": [
+   "fdbdac1d",
+   "Kovan Kisti İnşa Et"
+  ],
+  "rec_ork_build_workshop": [
+   "89e29b1b",
+   "Evrim Odası İnşa Et"
+  ],
+  "rec_ork_research_production1": [
+   "20de6c2f",
+   "Araştırma Mevcut: Üreme Havuzu"
+  ],
+  "rec_ork_research_production2": [
+   "7572b62b",
+   "Araştırma Mevcut: Kuluçka Yuvası"
+  ],
+  "rec_ork_research_production3": [
+   "a6b48128",
+   "Araştırma Mevcut: Kovan Kisti"
+  ],
+  "rec_ork_research_workshop": [
+   "55121b5a",
+   "Araştırma Mevcut: Evrim Odası"
+  ],
+  "res_ork_beastsnaggas_ap_1_description": [
+   "401e29a5",
+   "Şu birimlerin Zırh Delmesini artırır:\n• <indent=3%>Gen Hırsızları</indent>\n• <indent=3%>Oburlar</indent>"
+  ],
+  "res_ork_boost_infantry_armor_1_description": [
+   "2c8189eb",
+   "Tüm Tyranid piyadelerinin Zırhını artırır.\n\nAşağıdakiler için geçersizdir:\n• <indent=3%>Oburlar</indent>\n• <indent=3%>Tyranid Savaşçıları</indent>\n• <indent=3%>Ölügopterler</indent>"
+  ],
+  "res_ork_boost_waaagh_1_description": [
+   "2070fc70",
+   "Düşmanlara hasar verirken Biyokütle kazancını artırır."
+  ],
+  "res_ork_boost_waaagh_1_name": [
+   "8dffe420",
+   "Daha Büyük Biyokütle"
+  ],
+  "res_ork_choppa_toughness_1_description": [
+   "e3080371",
+   "Şu birimlerin zırhını artırır:\n• <indent=3%>Hormagauntlar</indent>\n• <indent=3%>Hücum Veletleri</indent>"
+  ],
+  "res_ork_construction_price_reduced_1_description": [
+   "a3a581f5",
+   "Tüm yapıların üretim maliyetleri azalır.\n\nAşağıdakiler için geçersizdir:\n• <indent=3%>Alfa Obur</indent>"
+  ],
+  "res_ork_freebasic_speed_1_description": [
+   "05885bd3",
+   "Şu birimlerin üretim süresini azaltır:\n• <indent=3%>Hormagauntlar</indent>\n• <indent=3%>Termagantlar</indent>"
+  ],
+  "res_ork_gretchin_repair_1_description": [
+   "b789b36a",
+   "Şu birimlerin onarım hızını artırır:\n• <indent=3%>Deşiciler</indent>\n• <indent=3%>Liktorlar</indent>"
+  ],
+  "res_ork_gunwagon_health_1_description": [
+   "c8a2f36a",
+   "Dikenli Boğanlı Karnifekslerin maksimum canını artırır."
+  ],
+  "res_ork_mekvehicles_armor_1_description": [
+   "10911350",
+   "Şu birimlerin zırhını artırır:\n• <indent=3%>Ölügopterler</indent>\n• <indent=3%>Karnifeks</indent>\n• <indent=3%>Dikenli Boğanlı Karnifeks</indent>\n• <indent=3%>Alfa Obur</indent>"
+  ],
+  "res_ork_productionspeed_prod1_all_1_description": [
+   "225e242c",
+   "Üreme Havuzlarında üretilen birimlerin üretim süresini kısaltır."
+  ],
+  "res_ork_shoota_strength_1_description": [
+   "be428c9e",
+   "Şu birimlerin verdiği tüm hasarı artırır:\n• <indent=3%>Termagantlar</indent>\n• <indent=3%>Tyranid Savaşçısı Kuluçkası</indent>"
+  ],
+  "res_ork_shoota_strength_1_name": [
+   "36e1215e",
+   "Biyoasit Salvosu!"
+  ],
+  "res_ork_squigrider_conquerspeed_1_description": [
+   "66e62e4b",
+   "Oburların ele geçirme hızını artırır."
+  ],
+  "res_ork_unitcostreduction_prod1_advanced_1_description": [
+   "ad8e327f",
+   "Şu birimlerin üretim maliyetlerini azaltır:\n• <indent=3%>Tyranid Savaşçısı Kuluçkası</indent>\n• <indent=3%>Tyranid Savaşçıları</indent>"
+  ],
+  "res_ork_unitcostreduction_prod2_1_description": [
+   "b9da5531",
+   "Kuluçka Yuvalarında üretilen birimlerin üretim maliyetlerini azaltır."
+  ],
+  "res_ork_veterancy_basicboys_1_description": [
+   "a092a43e",
+   "Şu birimler üretildiğinde 1. seviye Kıdemle başlar:\n• <indent=3%>Hormagauntlar</indent>\n• <indent=3%>Termagantlar</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_battlecry_content": [
+   "4a6cf501",
+   "Menzildeki birimlerin verdiği hasarı bir süreliğine artırır."
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_damagereduction_content": [
+   "0052fad4",
+   "Şu birimlerin araçlardan aldığı hasarı azaltır:\n• <indent=3%>Gen Hırsızları</indent>\n• <indent=3%>Oburlar</indent>\n• <indent=3%>Spor Mayınları</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_generatewaaagh_content": [
+   "45b1db5a",
+   "• <indent=3%>Düşmanların verdiği tüm hasarı bir süreliğine azaltır</indent>\n• <indent=3%>Menzildeki düşmanlarda işe yarar</indent>\n• <indent=3%>Menzildeki düşmanları öldürmek, bu kabiliyetin bekleme süresini azaltır</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_rage_buff_content": [
+   "4a6cf501",
+   "Menzildeki birimlerin verdiği hasarı bir süreliğine artırır."
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_spawn_bombsquig_content": [
+   "bae80ee7",
+   "Komutan'ın yakınına 2 Spor Mayını konuşlandırır."
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_squigbite_content": [
+   "e167b6c6",
+   "Yaşlı Tekgöz hedef birimi yutmaya çalışır, hasar verir ve hedef biyolojikse can yeniler."
+  ],
+  "tooltip_abi_ork_bbossuniq_battlecry_content": [
+   "4a6cf501",
+   "Menzildeki birimlerin verdiği hasarı bir süreliğine artırır."
+  ],
+  "tooltip_abi_ork_bbossuniq_bombsquig_spawn_content": [
+   "4cda4cc5",
+   "Komutan'ın yakınına bir Spor Mayını konuşlandırır."
+  ],
+  "tooltip_abi_ork_bbossuniq_global_offense_buff_content": [
+   "0052fad4",
+   "Şu birimlerin araçlardan aldığı hasarı azaltır:\n• <indent=3%>Gen Hırsızları</indent>\n• <indent=3%>Oburlar</indent>\n• <indent=3%>Spor Mayınları</indent>"
+  ],
+  "tooltip_abi_ork_bbossuniq_meleeaoe_attack_title": [
+   "e33b6108",
+   "Dönen Pençeler"
+  ],
+  "tooltip_abi_ork_bbossuniq_waaaghcry_content": [
+   "4a6cf501",
+   "Menzildeki birimlerin verdiği hasarı bir süreliğine artırır."
+  ],
+  "tooltip_abi_ork_general_grenade_throw_title": [
+   "dbe9a6d0",
+   "Spor Kesesi"
+  ],
+  "tooltip_abi_ork_warbossuniq_attach_buff_content": [
+   "2993af9d",
+   "Bağlı birimin maksimum canını, tecrübe kazancını ve verdiği hasarı artırır."
+  ],
+  "tooltip_abi_ork_warbossuniq_attach_character_content": [
+   "2993af9d",
+   "Bağlı birimin maksimum canını, tecrübe kazancını ve verdiği hasarı artırır."
+  ],
+  "tooltip_abi_ork_warbossuniq_bulletstorm_attack_new_title": [
+   "0cd91659",
+   "Canlı Mermi Yağmuru"
+  ],
+  "tooltip_abi_ork_warbossuniq_bulletstorm_attack_title": [
+   "0cd91659",
+   "Canlı Mermi Yağmuru"
+  ],
+  "tooltip_abi_ork_warbossuniq_rokdrop_content": [
+   "fc94df51",
+   "• <indent=3%>Hedef konuma alan hasarı veren bir misetik spor düşürür</indent>\n• <indent=3%>Rastgele Tyranid birimleri konuşlandırma olasılığı vardır</indent>\n• <indent=3%>Bu şekilde konuşlandırılan birimler öldürüldüğünde geri kazandırılmaz</indent>"
+  ],
+  "tooltip_abi_ork_warbossuniq_rokdrop_title": [
+   "67637360",
+   "Misetik Spor İndirmesi"
+  ],
+  "tooltip_missing_waaagh": [
+   "e7085a2e",
+   "Biyokütle yetersiz"
+  ],
+  "tooltip_ork_stratagem_container_title": [
+   "77a74867",
+   "Tyranid Savaş Hileleri"
+  ],
+  "tooltip_strat_ork_attack_bombsquig_content": [
+   "b989efb5",
+   "Hedef konuma kontrol edilemeyen çok sayıda Spor Mayını konuşlandır."
+  ],
+  "tooltip_strat_ork_attack_bombsquig_title": [
+   "c8c9c4ca",
+   "Spor Mayını Hücumu"
+  ],
+  "tooltip_strat_ork_attack_rokdrop_content": [
+   "d1e09473",
+   "Kovan gemisinden hedef konuma alan hasarı veren bir misetik spor düşür ve rastgele Tyranid birimleri konuşlandır."
+  ],
+  "tooltip_strat_ork_attack_rokdrop_title": [
+   "67637360",
+   "Misetik Spor İndirmesi"
+  ],
+  "tooltip_strat_ork_buff_bannerovercharge_content": [
+   "9892e9e4",
+   "• <indent=3%>Tüm birimlerin ve yapıların saldırı hızını ve verdiği hasarı bir süreliğine artırır</indent>\n• <indent=3%>Sinaps Kuleleri yakınındayken bu etki daha da artar</indent>"
+  ],
+  "tooltip_strat_ork_buff_bannerovercharge_title": [
+   "6bab6f11",
+   "Kovan Zihni'ni Serbest Bırak"
+  ],
+  "tooltip_strat_ork_reinforce_beastboy_content": [
+   "70512538",
+   "Hedef konuma bir Gen Hırsızı birimi konuşlandır."
+  ],
+  "tooltip_strat_ork_reinforce_beastrider_content": [
+   "75d37c12",
+   "Hedef konuma bir Obur birimi konuşlandır."
+  ],
+  "unit_ork_bbosssquiguniq_kustomshoota_description": [
+   "85c0092f",
+   "Sürü Lordu"
+  ],
+  "unit_ork_choppaboy_choppa_default_description": [
+   "9145f336",
+   "• <indent=3%>Piyadelere karşı etkilidir</indent>\n• <indent=3%>Düşük dayanıklılığa sahiptir</indent>\n• <indent=3%>Biyokütle maksimumdayken bedelsizdir</indent>"
+  ],
+  "unit_ork_gretchin_knife_default_name": [
+   "3f041ed7",
+   "Deşiciler"
+  ],
+  "unit_ork_shootaboy_shoota_default_description": [
+   "9145f336",
+   "• <indent=3%>Piyadelere karşı etkilidir</indent>\n• <indent=3%>Düşük dayanıklılığa sahiptir</indent>\n• <indent=3%>Biyokütle maksimumdayken bedelsizdir</indent>"
+  ],
+  "unit_ork_targetdummy_default_name": [
+   "b77dd972",
+   "Tyranid Cesedi"
+  ],
+  "upg_ork_bbosssquiguniq_battlecry_description": [
+   "e6f40b7e",
+   "Menzildeki birimlerin verdiği hasarı bir süreliğine artırır."
+  ],
+  "upg_ork_bbosssquiguniq_bombsquig_ability_description": [
+   "bae80ee7",
+   "Komutan'ın yakınına 2 Spor Mayını konuşlandırır."
+  ],
+  "upg_ork_bbosssquiguniq_damagereduction_description": [
+   "0052fad4",
+   "Şu birimlerin araçlardan aldığı hasarı azaltır:\n• <indent=3%>Gen Hırsızları</indent>\n• <indent=3%>Oburlar</indent>\n• <indent=3%>Spor Mayınları</indent>"
+  ],
+  "upg_ork_bbosssquiguniq_generatewaaagh_description": [
+   "45b1db5a",
+   "• <indent=3%>Düşmanların verdiği tüm hasarı bir süreliğine azaltır</indent>\n• <indent=3%>Menzildeki düşmanlarda işe yarar</indent>\n• <indent=3%>Menzildeki düşmanları öldürmek, bu kabiliyetin bekleme süresini azaltır</indent>"
+  ],
+  "upg_ork_bbosssquiguniq_rage_buff_description": [
+   "e6f40b7e",
+   "Menzildeki birimlerin verdiği hasarı bir süreliğine artırır."
+  ],
+  "upg_ork_bbosssquiguniq_spawn_bombsquig_description": [
+   "bae80ee7",
+   "Komutan'ın yakınına 2 Spor Mayını konuşlandırır."
+  ],
+  "upg_ork_bbosssquiguniq_squigbite_description": [
+   "e167b6c6",
+   "Yaşlı Tekgöz hedef birimi yutmaya çalışır, hasar verir ve hedef biyolojikse can yeniler."
+  ],
+  "upg_ork_bbossuniq_bombsquig_ability_description": [
+   "4cda4cc5",
+   "Komutan'ın yakınına bir Spor Mayını konuşlandırır."
+  ],
+  "upg_ork_bbossuniq_damagereduction_description": [
+   "0052fad4",
+   "Şu birimlerin araçlardan aldığı hasarı azaltır:\n• <indent=3%>Gen Hırsızları</indent>\n• <indent=3%>Oburlar</indent>\n• <indent=3%>Spor Mayınları</indent>"
+  ],
+  "upg_ork_bbossuniq_rage_buff_description": [
+   "e6f40b7e",
+   "Menzildeki birimlerin verdiği hasarı bir süreliğine artırır."
+  ],
+  "upg_ork_bbossuniq_weapon_meleeswing_description": [
+   "8063c74b",
+   "• <indent=3%>Varsayılan silahı güçlendirir</indent>\n• <indent=3%>Çoğu hedefe karşı etkilidir</indent>\n\nŞu kabiliyeti kazandırır:\n• <indent=3%><b>Dönen Pençeler</b></indent>"
+  ],
+  "upg_ork_boy_nob_description": [
+   "c972769f",
+   "• <indent=3%>Bu birime bir üye ekler</indent>\n• <indent=3%>Verilen hasarı artırır</indent>\n\nŞu kabiliyeti kazandırır:\n• <indent=3%><b>Spor Kesesi</b></indent>"
+  ],
+  "upg_ork_deffdread_megablasta_name": [
+   "320776e3",
+   "Biyoplazma Keseleri"
+  ],
+  "upg_ork_deffdread_rokkit_name": [
+   "8a212cca",
+   "Boğan Toplar"
+  ],
+  "upg_ork_listeningpost_name": [
+   "60bbc2c5",
+   "Kılcal Kule I"
+  ],
+  "upg_ork_listeningpost_upgrade1_name": [
+   "0b0c7302",
+   "Kılcal Kule II"
+  ],
+  "upg_ork_listeningpost_upgrade2_name": [
+   "07b7f571",
+   "Kılcal Kule III"
+  ],
+  "upg_ork_meganob_kombirokkit_name": [
+   "a6da5d19",
+   "Kombi Boğan Top"
+  ],
+  "upg_ork_powergenerator1_name": [
+   "c7f1ff23",
+   "Sindirim Havuzu"
+  ],
+  "upg_ork_powergenerator2_name": [
+   "c7f1ff23",
+   "Sindirim Havuzu"
+  ],
+  "upg_ork_powergenerator3_name": [
+   "c7f1ff23",
+   "Sindirim Havuzu"
+  ],
+  "upg_ork_shootaboy_bigshoota_name": [
+   "e73af57b",
+   "Diken Atar"
+  ],
+  "upg_ork_warbossuniq_attach_buff_description": [
+   "cd26efe7",
+   "Bağlı birimin maksimum canını, tecrübe kazancını ve verdiği hasarı artırır."
+  ],
+  "upg_ork_warbossuniq_weapon_default_name": [
+   "e73af57b",
+   "Diken Atar"
+  ],
+  "upg_ork_warbossuniq_weapon_kustom_name": [
+   "7cc7c530",
+   "Biyoplazma Kesesi"
+  ],
+  "upg_ork_warbossuniq_weapon_twin_description": [
+   "93a5921f",
+   "• <indent=3%>Varsayılan silahı güçlendirir</indent>\n• <indent=3%>Piyadelere karşı son derece etkilidir</indent>\n\nŞu kabiliyeti kazandırır:\n• <indent=3%><b>Canlı Mermi Yağmuru</b></indent>"
+  ],
+  "upg_ork_warbossuniq_weapon_twin_name": [
+   "ba35f7b7",
+   "İkiz Diken Atar"
+  ]
+ }
+}

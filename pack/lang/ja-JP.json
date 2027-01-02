@@ -1,0 +1,649 @@
+{
+ "_comment": "Translation into ja-JP, made by machine; corrections are welcome. See docs/pack-authoring.md of dow4-factions, \"Other languages\".",
+ "own": {
+  "Tyranids": "ティラニッド",
+  "Hive Tyrant": "ハイヴタイラント",
+  "Synapse beast commanding the swarm; the swarm feeds on Biomass.": "大群を統べるシナプスビースト。大群はバイオマスを糧とする",
+  "Broodlord": "ブルードロード",
+  "Genestealer patriarch.": "ジーンスティーラーの始祖",
+  "Swarmlord": "スウォームロード",
+  "The Hive Mind's general.": "ハイヴマインドの将",
+  "Neurothrope": "ニューロスロープ",
+  "Psychic synapse node of the swarm.": "大群のサイキック・シナプスを担う節点",
+  "Biomass": "バイオマス",
+  "Norn Emissary": "ノーン・エミッサリー",
+  "Giant Melee Monster": "巨大近接モンスター",
+  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>近接攻撃でアーマーを打ち砕く</indent>\n• <indent=3%>耐久力が非常に高い</indent>\n• <indent=3%>動きが遅く、遠隔攻撃ができない</indent>",
+  "Monstrous Talons": "怪物の鉤爪",
+  "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>": "• <indent=3%>ビークルとモンスターに強い</indent>\n• <indent=3%>アーマー貫通が高い</indent>\n• <indent=3%>近接攻撃のみ</indent>",
+  "Singular Purpose": "唯一の目的",
+  "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.": "対象の敵に食らいついてメンバーを一体殺し、生命体であればHPを回復する。機械に対してはダメージを与える",
+  "Tyrant Guard": "タイラントガード",
+  "Protective Melee Infantry": "護衛近接歩兵",
+  "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>周囲のユニットを守る</indent>\n• <indent=3%>耐久力が非常に高い</indent>\n• <indent=3%>動きが遅く、遠隔攻撃ができない</indent>",
+  "Tyranid Warriors (Talons)": "ティラニッド・ウォリアー（鉤爪）",
+  "Melee Shock Infantry": "近接突撃歩兵",
+  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>重装歩兵に有効</indent>\n• <indent=3%>機動力が高い</indent>\n• <indent=3%>遠隔攻撃ができない</indent>",
+  "Guardian Organism": "守護生物",
+  "Tyranids in range take less damage for a duration.": "一定時間、範囲内のティラニッドの被ダメージが減少する",
+  "Adrenal Surge": "アドレナリンの高まり",
+  "Moves faster and deals more damage for a duration.": "一定時間、移動速度が上がり、与ダメージが増加する",
+  "Increases Armour for Tyranid infantry except Raveners, Tyranid Warriors and Tyrant Guard.": "レイヴナー、ティラニッド・ウォリアー、タイラントガードを除くティラニッドの歩兵のアーマーが強化される",
+  "Increases maximum HP for Barbed Strangler Carnifexes.": "バーブドストラングラー・カーニフェックスの最大HPが増加する",
+  "Increases Armour for Hormagaunts.": "ホーマガントのアーマーが強化される",
+  "Increases HP regain rate for monsters while out of combat.": "非戦闘時のモンスターのHP回復速度が上がる",
+  "• <indent=3%>Produces monsters</indent>\n• <indent=3%>Provides research</indent>\n• <indent=3%>Armed with Spine Launchers</indent>": "• <indent=3%>モンスターを生産する</indent>\n• <indent=3%>研究が可能になる</indent>\n• <indent=3%>スパインランチャー装備</indent>",
+  "Increases Armour for Carnifexes, Barbed Strangler Carnifexes and the Ravener Alpha.": "カーニフェックス、バーブドストラングラー・カーニフェックス、レイヴナー・アルファのアーマーが強化される",
+  "Leaping Assault": "跳躍強襲",
+  "Retired brood": "退役したブルード",
+  "Shrill Cry": "甲高い叫び",
+  "Reduce all damage dealt by enemies in range for a duration.": "一定時間、範囲内の敵のすべての与ダメージが減少する",
+  "Larger Brood": "ブルードの拡大",
+  "Teeming Brood": "ひしめくブルード",
+  "Restless Brood": "休まぬブルード",
+  "Lost Termagants are replaced over time, free of charge.": "失われたターマガントが、時間経過とともに無償で補充される",
+  "Leap to target location, ignoring obstacles and dealing damage on landing.": "障害物を無視して指定位置に跳躍し、着地時にダメージを与える",
+  "Tearing Frenzy": "引き裂く狂乱",
+  "Attacks faster and cuts deeper into armour for a duration.": "一定時間、攻撃速度とアーマー貫通が増加する",
+  "Synaptic Web": "シナプスの網",
+  "Tyranids nearby deal more damage and take less.": "周囲のティラニッドの与ダメージが増加し、被ダメージが減少する",
+  "Burrow": "潜行",
+  "Dig in and come up at target location in range.": "地中に潜り、範囲内の指定位置から現れる",
+  "Mind Lance": "精神の槍",
+  "Launch a psychic attack at target enemy, dealing heavy damage.": "対象の敵にサイキック攻撃を放ち、大ダメージを与える",
+  "Battering Charge": "破城突撃",
+  "Charge towards target location, dealing damage to enemies hit and knocking them down.": "指定位置に突撃し、当たった敵にダメージを与えてノックダウンさせる",
+  "Birth Spore Mines": "スポアマイン産出",
+  "Deploy a group of Spore Mines near this unit.": "このユニットの近くにスポアマインの群れを配置する",
+  "Scent Trail": "匂いの道",
+  "Tyranids in range move faster and deal more damage for a duration.": "一定時間、範囲内のティラニッドの移動速度が上がり、与ダメージが増加する",
+  "Static Discharge": "静電放電",
+  "Damage all enemies in range and stun vehicles for a duration.": "範囲内のすべての敵にダメージを与え、一定時間ビークルを行動不能にする",
+  "Undermining Charge": "地中突撃",
+  "Hive Will": "ハイヴの意志",
+  "Mind Shriek": "精神の金切り声",
+  "Unseen Approach": "見えざる接近",
+  "Vanish and appear at target location in range.": "姿を消し、範囲内の指定位置に現れる",
+  "Brood Fury": "ブルードの怒り",
+  "Increase damage dealt by units in range for a duration.": "一定時間、範囲内のユニットの与ダメージが増加する",
+  "Mind Storm": "精神の嵐",
+  "Launch a psychic attack at target location, dealing area damage.": "指定位置にサイキック攻撃を放ち、範囲ダメージを与える",
+  "Brood Leader": "ブルードリーダー",
+  "• <indent=3%>Adds a larger creature to this unit</indent>\n• <indent=3%>Increases all damage dealt</indent>\n\nGrants ability:\n• <indent=3%><b>Leaping Assault</b></indent>": "• <indent=3%>このユニットに大型の個体が追加される</indent>\n• <indent=3%>すべての与ダメージが増加する</indent>\n\nアビリティを付与：\n• <indent=3%><b>跳躍強襲</b></indent>",
+  "• <indent=3%>Adds a larger creature to this unit</indent>\n• <indent=3%>Increases all damage dealt</indent>\n\nGrants ability:\n• <indent=3%><b>Spore Sac</b></indent>": "• <indent=3%>このユニットに大型の個体が追加される</indent>\n• <indent=3%>すべての与ダメージが増加する</indent>\n\nアビリティを付与：\n• <indent=3%><b>胞子嚢</b></indent>",
+  "Spore Sac": "胞子嚢",
+  "Throw a bursting spore sac at target enemy, dealing area damage. Ignores cover.": "対象の敵に破裂する胞子嚢を投げ、範囲ダメージを与える。遮蔽物を無視する",
+  "Knit Flesh": "肉体縫合",
+  "Restore health to a large creature or a structure over time.": "大型の個体または建造物のHPを時間経過とともに回復する",
+  "Living Hail": "生ける雹",
+  "Fire a hail of living shot at target location, dealing area damage.": "指定位置に生体弾の雨を浴びせ、範囲ダメージを与える",
+  "Living Shield": "生ける盾",
+  "Scything Sweep": "大鎌の薙ぎ払い",
+  "Run Them Down": "追い討ち",
+  "Guiding Mind": "導く精神",
+  "Whirling Claws": "旋回する鉤爪",
+  "Crushing Grip": "握り潰し",
+  "Brood Bond": "ブルードの絆",
+  "Hunt as One": "一丸となる狩り",
+  "Rising Frenzy": "高まる狂乱",
+  "Numbing Roar": "麻痺の咆哮",
+  "Devour": "貪食",
+  "Tear into target enemy, dealing damage and restoring health if it was alive.": "対象の敵に食らいついてダメージを与え、生命体であればHPを回復する",
+  "Deploy 2 groups of Spore Mines near the Commander.": "司令官の近くにスポアマインの群れを2つ配置する",
+  "Hardened Broods": "強靭なるブルード",
+  "Genestealers, Raveners and Spore Mines take less damage from vehicles.": "ジーンスティーラー、レイヴナー、スポアマインがビークルから受けるダメージが減少する",
+  "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>耐久力に優れた近接戦闘ユニット</indent>\n• <indent=3%>すべての距離を得意とする</indent>\n• <indent=3%>味方ユニットを駆り立てる</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>近接攻撃を得意とする</indent>\n• <indent=3%>機動力が高い</indent>\n• <indent=3%>地中を通って移動できる</indent>",
+  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>大型の個体と建造物を回復できる</indent>\n• <indent=3%>戦闘力に乏しい</indent>\n• <indent=3%>耐久力が非常に低い</indent>",
+  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>味方ユニットの速度を上げる</indent>\n• <indent=3%>近距離を得意とする</indent>\n• <indent=3%>中程度の耐久力</indent>",
+  "Melee Infantry": "近接歩兵",
+  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>歩兵に有効</indent>\n• <indent=3%>耐久力が低い</indent>\n• <indent=3%>敵に跳びかかれる</indent>",
+  "Tyranid Commander": "ティラニッドの司令官",
+  "Termagants": "ターマガント",
+  "Hormagaunts": "ホーマガント",
+  "Rippers": "リッパー",
+  "Genestealers": "ジーンスティーラー",
+  "Tyranid Warrior Brood": "ティラニッド・ウォリアー・ブルード",
+  "Raveners": "レイヴナー",
+  "Carnifex": "カーニフェックス",
+  "Barbed Strangler Carnifex": "バーブドストラングラー・カーニフェックス",
+  "All-Purpose Monster": "万能モンスター",
+  "Anti-Armour Monster": "対アーマーモンスター",
+  "Ravener Alpha": "レイヴナー・アルファ",
+  "Increase to further unlock the Tyranid arsenal. Biomass comes from what the swarm devours: every enemy model, vehicle, building and commander your units kill. Building Synapse Spires adds more.": "増加するにつれてティラニッドの戦力がさらに解除される。バイオマスは大群が貪ったもの、すなわち自軍ユニットが倒した敵の兵、ビークル、建造物、司令官から得られる。シナプススパイアを建設するとさらに増加する",
+  "Old One Eye": "オールド・ワンアイ",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>Slow</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>近接攻撃を得意とする</indent>\n• <indent=3%>動きが遅い</indent>\n• <indent=3%>耐久力が非常に高い</indent>",
+  "Spore Mines": "スポアマイン",
+  "Melee Monster": "近接モンスター",
+  "• <indent=3%>Tears apart vehicles and monsters in melee</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>近接攻撃でビークルとモンスターを引き裂く</indent>\n• <indent=3%>遠隔攻撃ができない</indent>\n• <indent=3%>耐久力が高い</indent>",
+  "Crushing Claws": "クラッシングクロー",
+  "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>": "• <indent=3%>近接攻撃でビークルとモンスターに強い</indent>\n• <indent=3%>遠隔武器と交換される</indent>",
+  "Tyranid Warriors": "ティラニッド・ウォリアー",
+  "Lictor": "リクター",
+  "Zoanthropes": "ゾアンスロープ",
+  "Hive Node": "ハイヴノード",
+  "Synapse Spire": "シナプススパイア",
+  "Bio-Artillery Node": "生体砲撃ノード",
+  "Capillary Tower I": "毛細管塔 I",
+  "Capillary Tower II": "毛細管塔 II",
+  "Capillary Tower III": "毛細管塔 III",
+  "Digestion Pool": "消化プール",
+  "Spawning Pool": "産卵プール",
+  "Brood Nest": "ブルードの巣",
+  "Hive Cyst": "ハイヴ嚢胞",
+  "Evolution Chamber": "進化室",
+  "Ripper Burrow": "リッパーの巣穴",
+  "Ravener Tunnel": "レイヴナーのトンネル",
+  "Chitin Barricade": "キチンのバリケード",
+  "Chitin Gate": "キチンの門",
+  "Regeneration Sac": "再生嚢",
+  "Tyranid Stratagems unlock as Biomass grows. It comes from every enemy the swarm kills and from building Synapse Spires.": "ティラニッドの策略は、バイオマスが増えるにつれて解除される。大群が敵を倒すか、シナプススパイアを建設すると増加する",
+  "Build Synapse Spires or kill enemies": "シナプススパイアを建設する、または敵を倒す",
+  "Objective Available": "目標が確保可能",
+  "No effect for Tyranids: Biomass comes from kills, not from damage dealt.": "ティラニッドには効果なし：バイオマスは与ダメージではなく、敵を倒すことで得られる",
+  "Increases healing speed for Rippers.": "リッパーの回復速度が上がる",
+  "$speaker_ork_battlevoice$The swarm feeds!": "$speaker_ork_battlevoice$大群が喰らう！",
+  "$speaker_ork_battlevoice$The swarm grows!": "$speaker_ork_battlevoice$大群が増えてゆく！",
+  "$speaker_ork_battlevoice$The swarm devours all!": "$speaker_ork_battlevoice$大群がすべてを貪る！",
+  "$speaker_beastboss$Nothing will stop the swarm!": "$speaker_beastboss$大群を止められるものはない！",
+  "Ravener Alpha emergence site": "レイヴナー・アルファの出現地点",
+  "Utility Infantry": "支援歩兵",
+  "Bone Sabre and Devourer": "ボーンセイバー/デヴァウアー",
+  "Frugal Warriors": "倹約なるウォリアー",
+  "Twin Bone Sabres": "ツイン・ボーンセイバー",
+  "Bone Cleaver": "ボーンクリーヴァー",
+  "Bone Sabre": "ボーンセイバー",
+  "Efficient Growth": "効率的成長",
+  "Teeming Pools": "ひしめくプール",
+  "Scything Talon": "サイシングタロン",
+  "Headlong Charge": "猪突猛進",
+  "Thickened Carapace": "甲殻の肥厚",
+  "Devourer": "デヴァウアー",
+  "Crushing Claw": "クラッシングクロー",
+  "Rapid Gestation": "急速孵化",
+  "Swift Raveners": "俊敏なるレイヴナー",
+  "Frugal Broods": "倹約なるブルード",
+  "Venom Cannon": "ヴェノムキャノン",
+  "Spreading Vigour": "広がる活力",
+  "Rupture Cannon": "ラプチャーキャノン",
+  "Rending Claws": "引き裂く鉤爪",
+  "Unleash the Hive Mind": "ハイヴマインド大解放",
+  "Twin Devourers": "ツイン・デヴァウアー",
+  "Hardened Chitin": "キチンの硬化",
+  "Ravener Emergence": "レイヴナーの出現",
+  "Seasoned Strains": "歴戦の系統",
+  "Genestealer Infestation": "ジーンスティーラーの蔓延",
+  "Bio-plasma": "バイオプラズマ",
+  "Acid Burner": "アシッドバーナー",
+  "Sharpened Talons": "研がれし鉤爪",
+  "Layered Carapace": "重なり合う甲殻",
+  "Mycetic Spore Drop": "菌糸胞子投下",
+  "Spitter": "スピッター",
+  "Spore Launcher": "スポアランチャー",
+  "Barbed Strangler": "バーブドストラングラー",
+  "Thick Hides": "分厚い外皮",
+  "Regeneration": "再生",
+  "Spore Mine Drift": "スポアマインの漂流",
+  "Piercing Claws": "貫く鉤爪",
+  "Endless Swarm": "無尽の大群",
+  "Tireless Rippers": "疲れを知らぬリッパー",
+  "Dense Tissue": "高密度組織",
+  "Potent Bio-acid": "強力な生体酸",
+  "Acid Maw": "酸の顎",
+  "Flamespurt": "フレイムスパート",
+  "Barbed Spines": "棘付きの針",
+  "Bio-acid Volley": "生体酸の一斉射撃",
+  "Strangler Cannon": "ストラングラーキャノン",
+  "Impaler Cannon": "インペイラーキャノン",
+  "Unbroken Synapse": "途切れぬシナプス",
+  "Toxin Sacs": "毒嚢",
+  "Digestion Pool I": "消化プール I",
+  "Digestion Pool II": "消化プール II",
+  "Digestion Pool III": "消化プール III",
+  "Greater Hunger": "さらなる飢え",
+  "Hive Memory": "ハイヴの記憶",
+  "Power Node": "電力ノード",
+  "Leviathan": "リヴァイアサン",
+  "Moloch": "モロク",
+  "Behemoth": "ベヒモス",
+  "Daedalus": "ダイダロス",
+  "Giger": "ギーガー",
+  "Harbinger": "ハービンジャー",
+  "Hargax": "ハルガックス",
+  "Kraken": "クラーケン",
+  "Titan": "タイタン",
+  "Termagant": "ターマガント",
+  "Hormagaunt": "ホーマガント",
+  "Genestealer": "ジーンスティーラー",
+  "Tyranid Warrior": "ティラニッド・ウォリアー",
+  "Tyranid Warrior (Talons)": "ティラニッド・ウォリアー（鉤爪）",
+  "Zoanthrope": "ゾアンスロープ",
+  "Ripper Swarm": "リッパーの群れ",
+  "Ravener": "レイヴナー",
+  "Carnifex (Crushing Claws)": "カーニフェックス（クラッシングクロー）",
+  "Headquarters": "本拠地",
+  "Troophive": "兵士ハイヴ",
+  "Stealerhive": "スティーラーハイヴ",
+  "Heavyhive": "重装ハイヴ",
+  "Warriorhive": "ウォリアーハイヴ",
+  "Capillarytower": "毛細管塔",
+  "Magmavent": "溶岩噴出孔",
+  "Capillary Vein": "毛細血管",
+  "Sporechimney": "胞子煙突",
+  "Improved Nest": "改良された巣",
+  "Elitehive": "精鋭ハイヴ",
+  "Reclamationpool": "再生プール",
+  "Relichive": "遺物ハイヴ",
+  "Hive Nest": "ハイヴの巣"
+ },
+ "borrowed": {
+  "bdg_ork_banner_s1_description": [
+   "633ab754",
+   "• <indent=3%>建設されるとバイオマスが増加する</indent>\n• <indent=3%>スパインランチャー装備</indent>\n• <indent=3%>耐久力が低い</indent>"
+  ],
+  "bdg_ork_listeningpost_s1_description": [
+   "56b8e430",
+   "• <indent=3%>物資を獲得できる</indent>\n• <indent=3%>敵に制圧されない</indent>\n• <indent=3%>スパインランチャー装備</indent>"
+  ],
+  "bdg_ork_listeningpost_s2_description": [
+   "214bf900",
+   "• <indent=3%>物資を獲得できる</indent>\n• <indent=3%>敵に制圧されない</indent>\n• <indent=3%>ストラングラーキャノン装備</indent>"
+  ],
+  "bdg_ork_listeningpost_s3_description": [
+   "fb7436b8",
+   "• <indent=3%>物資を獲得できる</indent>\n• <indent=3%>敵に制圧されない</indent>\n• <indent=3%>バイオキャノン装備</indent>"
+  ],
+  "bdg_ork_production1_s1_description": [
+   "bd253efc",
+   "• <indent=3%>歩兵を生産する</indent>\n• <indent=3%>研究が可能になる</indent>\n• <indent=3%>スパインランチャー装備</indent>"
+  ],
+  "bdg_ork_production2_s1_description": [
+   "afad41ee",
+   "• <indent=3%>ジーンスティーラーとレイヴナーを生産する</indent>\n• <indent=3%>研究が可能になる</indent>\n• <indent=3%>スパインランチャー装備</indent>"
+  ],
+  "bdg_ork_production3_s1_description": [
+   "99572398",
+   "• <indent=3%>ビークルを生産する</indent>\n• <indent=3%>研究が可能になる</indent>\n• <indent=3%>スパインランチャー装備</indent>"
+  ],
+  "bdg_ork_squighut_s1_description": [
+   "e940f09f",
+   "• <indent=3%>スポアマインを配置する</indent>\n• <indent=3%>ビークルに有効</indent>\n• <indent=3%>リチャージ時間が長い</indent>"
+  ],
+  "bdg_ork_workshop_s1_description": [
+   "85f82279",
+   "• <indent=3%>研究が可能になる</indent>\n• <indent=3%>スパインランチャー装備</indent>\n• <indent=3%>バイオプラズマ嚢装備</indent>"
+  ],
+  "context_menu_tooltip_waaagh_generation_multiplier_buff_label": [
+   "65940e5b",
+   "バイオマス獲得量"
+  ],
+  "graph_y_label_income_waaagh": [
+   "d8844001",
+   "バイオマスを獲得"
+  ],
+  "match_result_graph_tab_waaagh_income": [
+   "65940e5b",
+   "バイオマス獲得量"
+  ],
+  "rec_ork_build_banner": [
+   "0340e82a",
+   "バイオマスが足りない"
+  ],
+  "rec_ork_build_more_production1_plain": [
+   "6e235959",
+   "産卵プールを増やしてユニットを並行生産する"
+  ],
+  "rec_ork_build_more_production2": [
+   "eadc4002",
+   "ジーンスティーラーの生産ペースを上げる"
+  ],
+  "rec_ork_build_more_production2_plain": [
+   "18d3c48d",
+   "ブルードの巣を増やしてユニットを並行生産する"
+  ],
+  "rec_ork_build_production1": [
+   "324ede96",
+   "産卵プールを建設する"
+  ],
+  "rec_ork_build_production2": [
+   "c81ad64c",
+   "ブルードの巣を建設する"
+  ],
+  "rec_ork_build_production2_plain": [
+   "e8140aa1",
+   "建設してジーンスティーラーとレイヴナーを生産可能にする"
+  ],
+  "rec_ork_build_production3": [
+   "fdbdac1d",
+   "ハイヴ嚢胞を建設する"
+  ],
+  "rec_ork_build_workshop": [
+   "89e29b1b",
+   "進化室を建設する"
+  ],
+  "rec_ork_research_production1": [
+   "20de6c2f",
+   "研究が利用可能：産卵プール"
+  ],
+  "rec_ork_research_production2": [
+   "7572b62b",
+   "研究が利用可能：ブルードの巣"
+  ],
+  "rec_ork_research_production3": [
+   "a6b48128",
+   "研究が利用可能：ハイヴ嚢胞"
+  ],
+  "rec_ork_research_workshop": [
+   "55121b5a",
+   "研究が利用可能：進化室"
+  ],
+  "res_ork_beastsnaggas_ap_1_description": [
+   "401e29a5",
+   "以下のユニットのアーマー貫通が強化される\n• <indent=3%>ジーンスティーラー</indent>\n• <indent=3%>レイヴナー</indent>"
+  ],
+  "res_ork_boost_infantry_armor_1_description": [
+   "2c8189eb",
+   "ティラニッドの全歩兵のアーマーが強化される\n\n以下には適用されない\n• <indent=3%>レイヴナー</indent>\n• <indent=3%>ティラニッド・ウォリアー</indent>\n• <indent=3%>デフコプタ</indent>"
+  ],
+  "res_ork_boost_waaagh_1_description": [
+   "2070fc70",
+   "敵にダメージを与えた時のバイオマス獲得量が増加する"
+  ],
+  "res_ork_boost_waaagh_1_name": [
+   "8dffe420",
+   "さらなるバイオマス"
+  ],
+  "res_ork_choppa_toughness_1_description": [
+   "e3080371",
+   "以下のユニットのアーマーが強化される\n• <indent=3%>ホーマガント</indent>\n• <indent=3%>ストームボゥイ</indent>"
+  ],
+  "res_ork_construction_price_reduced_1_description": [
+   "a3a581f5",
+   "全建造物の建設コストが下がる\n\n以下には適用されない\n• <indent=3%>レイヴナー・アルファ</indent>"
+  ],
+  "res_ork_freebasic_speed_1_description": [
+   "05885bd3",
+   "以下のユニットの生産時間が短縮される\n• <indent=3%>ホーマガント</indent>\n• <indent=3%>ターマガント</indent>"
+  ],
+  "res_ork_gretchin_repair_1_description": [
+   "b789b36a",
+   "以下のユニットの修理速度が上がる\n• <indent=3%>リッパー</indent>\n• <indent=3%>リクター</indent>"
+  ],
+  "res_ork_gunwagon_health_1_description": [
+   "c8a2f36a",
+   "バーブドストラングラー・カーニフェックスの最大HPが増加する"
+  ],
+  "res_ork_mekvehicles_armor_1_description": [
+   "10911350",
+   "以下のユニットのアーマーが強化される\n• <indent=3%>デフコプタ</indent>\n• <indent=3%>カーニフェックス</indent>\n• <indent=3%>バーブドストラングラー・カーニフェックス</indent>\n• <indent=3%>レイヴナー・アルファ</indent>"
+  ],
+  "res_ork_productionspeed_prod1_all_1_description": [
+   "225e242c",
+   "産卵プールが生産するユニットの生産時間が短縮される"
+  ],
+  "res_ork_shoota_strength_1_description": [
+   "be428c9e",
+   "以下のユニットのすべての与ダメージが増加する\n• <indent=3%>ターマガント</indent>\n• <indent=3%>ティラニッド・ウォリアー・ブルード</indent>"
+  ],
+  "res_ork_shoota_strength_1_name": [
+   "36e1215e",
+   "生体酸の一斉射撃！"
+  ],
+  "res_ork_squigrider_conquerspeed_1_description": [
+   "66e62e4b",
+   "レイヴナーの制圧速度が上がる"
+  ],
+  "res_ork_unitcostreduction_prod1_advanced_1_description": [
+   "ad8e327f",
+   "以下のユニットの生産コストが減少する\n• <indent=3%>ティラニッド・ウォリアー・ブルード</indent>\n• <indent=3%>ティラニッド・ウォリアー</indent>"
+  ],
+  "res_ork_unitcostreduction_prod2_1_description": [
+   "b9da5531",
+   "ブルードの巣が生産するユニットの生産コストが減少する"
+  ],
+  "res_ork_veterancy_basicboys_1_description": [
+   "a092a43e",
+   "以下のユニットがベテラン度1で登場する\n• <indent=3%>ホーマガント</indent>\n• <indent=3%>ターマガント</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_battlecry_content": [
+   "4a6cf501",
+   "一定時間、範囲内のユニットの与ダメージが増加する"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_damagereduction_content": [
+   "0052fad4",
+   "以下のユニットがビークルから受けるダメージが減少する\n• <indent=3%>ジーンスティーラー</indent>\n• <indent=3%>レイヴナー</indent>\n• <indent=3%>スポアマイン</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_generatewaaagh_content": [
+   "45b1db5a",
+   "• <indent=3%>一定時間、敵のすべての与ダメージが減少する</indent>\n• <indent=3%>範囲内の敵に効果がある</indent>\n• <indent=3%>範囲内の敵を倒すと、このアビリティのクールダウンが短縮される</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_rage_buff_content": [
+   "4a6cf501",
+   "一定時間、範囲内のユニットの与ダメージが増加する"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_spawn_bombsquig_content": [
+   "bae80ee7",
+   "司令官の近くにスポアマインを2体配置する"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_squigbite_content": [
+   "e167b6c6",
+   "オールド・ワンアイが対象ユニットを貪り喰おうとしてダメージを与え、対象が生命体であればHPを回復する"
+  ],
+  "tooltip_abi_ork_bbossuniq_battlecry_content": [
+   "4a6cf501",
+   "一定時間、範囲内のユニットの与ダメージが増加する"
+  ],
+  "tooltip_abi_ork_bbossuniq_bombsquig_spawn_content": [
+   "4cda4cc5",
+   "司令官の近くにスポアマインを配置する"
+  ],
+  "tooltip_abi_ork_bbossuniq_global_offense_buff_content": [
+   "0052fad4",
+   "以下のユニットがビークルから受けるダメージが減少する\n• <indent=3%>ジーンスティーラー</indent>\n• <indent=3%>レイヴナー</indent>\n• <indent=3%>スポアマイン</indent>"
+  ],
+  "tooltip_abi_ork_bbossuniq_meleeaoe_attack_title": [
+   "e33b6108",
+   "旋回する鉤爪"
+  ],
+  "tooltip_abi_ork_bbossuniq_waaaghcry_content": [
+   "4a6cf501",
+   "一定時間、範囲内のユニットの与ダメージが増加する"
+  ],
+  "tooltip_abi_ork_general_grenade_throw_title": [
+   "dbe9a6d0",
+   "胞子嚢"
+  ],
+  "tooltip_abi_ork_warbossuniq_attach_buff_content": [
+   "2993af9d",
+   "合流ユニットの最大HP、獲得経験値、与ダメージが増加する"
+  ],
+  "tooltip_abi_ork_warbossuniq_attach_character_content": [
+   "2993af9d",
+   "合流ユニットの最大HP、獲得経験値、与ダメージが増加する"
+  ],
+  "tooltip_abi_ork_warbossuniq_bulletstorm_attack_new_title": [
+   "0cd91659",
+   "生ける雹"
+  ],
+  "tooltip_abi_ork_warbossuniq_bulletstorm_attack_title": [
+   "0cd91659",
+   "生ける雹"
+  ],
+  "tooltip_abi_ork_warbossuniq_rokdrop_content": [
+   "fc94df51",
+   "• <indent=3%>指定位置に菌糸胞子を落とし、範囲ダメージを与える</indent>\n• <indent=3%>一定確率でティラニッドのユニットをランダムに配置する</indent>\n• <indent=3%>この方法で配置したユニットは、倒されても復活しない</indent>"
+  ],
+  "tooltip_abi_ork_warbossuniq_rokdrop_title": [
+   "67637360",
+   "菌糸胞子投下"
+  ],
+  "tooltip_missing_waaagh": [
+   "e7085a2e",
+   "バイオマスが足りない"
+  ],
+  "tooltip_ork_stratagem_container_title": [
+   "77a74867",
+   "ティラニッドの策略"
+  ],
+  "tooltip_strat_ork_attack_bombsquig_content": [
+   "b989efb5",
+   "指定位置に、操作できないスポアマインを複数配置する"
+  ],
+  "tooltip_strat_ork_attack_bombsquig_title": [
+   "c8c9c4ca",
+   "スポアマインの大暴走"
+  ],
+  "tooltip_strat_ork_attack_rokdrop_content": [
+   "d1e09473",
+   "ハイヴシップから指定位置に菌糸胞子を落とし、範囲ダメージを与えてティラニッドのユニットをランダムに配置する"
+  ],
+  "tooltip_strat_ork_attack_rokdrop_title": [
+   "67637360",
+   "菌糸胞子投下"
+  ],
+  "tooltip_strat_ork_buff_bannerovercharge_content": [
+   "9892e9e4",
+   "• <indent=3%>一定時間、すべてのユニットと建造物の攻撃速度と与ダメージが増加する</indent>\n• <indent=3%>シナプススパイアの付近の効果が上がる</indent>"
+  ],
+  "tooltip_strat_ork_buff_bannerovercharge_title": [
+   "6bab6f11",
+   "ハイヴマインド大解放"
+  ],
+  "tooltip_strat_ork_reinforce_beastboy_content": [
+   "70512538",
+   "指定位置にジーンスティーラーのユニットを配置する"
+  ],
+  "tooltip_strat_ork_reinforce_beastrider_content": [
+   "75d37c12",
+   "指定位置にレイヴナーのユニットを配置する"
+  ],
+  "unit_ork_bbosssquiguniq_kustomshoota_description": [
+   "85c0092f",
+   "スウォームロード"
+  ],
+  "unit_ork_choppaboy_choppa_default_description": [
+   "9145f336",
+   "• <indent=3%>歩兵に有効</indent>\n• <indent=3%>耐久力が低い</indent>\n• <indent=3%>バイオマスが最大のとき無償</indent>"
+  ],
+  "unit_ork_gretchin_knife_default_name": [
+   "3f041ed7",
+   "リッパー"
+  ],
+  "unit_ork_shootaboy_shoota_default_description": [
+   "9145f336",
+   "• <indent=3%>歩兵に有効</indent>\n• <indent=3%>耐久力が低い</indent>\n• <indent=3%>バイオマスが最大のとき無償</indent>"
+  ],
+  "unit_ork_targetdummy_default_name": [
+   "b77dd972",
+   "ティラニッドの死骸"
+  ],
+  "upg_ork_bbosssquiguniq_battlecry_description": [
+   "e6f40b7e",
+   "一定時間、範囲内のユニットの与ダメージが増加する"
+  ],
+  "upg_ork_bbosssquiguniq_bombsquig_ability_description": [
+   "bae80ee7",
+   "司令官の近くにスポアマインを2体配置する"
+  ],
+  "upg_ork_bbosssquiguniq_damagereduction_description": [
+   "0052fad4",
+   "以下のユニットがビークルから受けるダメージが減少する\n• <indent=3%>ジーンスティーラー</indent>\n• <indent=3%>レイヴナー</indent>\n• <indent=3%>スポアマイン</indent>"
+  ],
+  "upg_ork_bbosssquiguniq_generatewaaagh_description": [
+   "45b1db5a",
+   "• <indent=3%>一定時間、敵のすべての与ダメージが減少する</indent>\n• <indent=3%>範囲内の敵に効果がある</indent>\n• <indent=3%>範囲内の敵を倒すと、このアビリティのクールダウンが短縮される</indent>"
+  ],
+  "upg_ork_bbosssquiguniq_rage_buff_description": [
+   "e6f40b7e",
+   "一定時間、範囲内のユニットの与ダメージが増加する"
+  ],
+  "upg_ork_bbosssquiguniq_spawn_bombsquig_description": [
+   "bae80ee7",
+   "司令官の近くにスポアマインを2体配置する"
+  ],
+  "upg_ork_bbosssquiguniq_squigbite_description": [
+   "e167b6c6",
+   "オールド・ワンアイが対象ユニットを貪り喰おうとしてダメージを与え、対象が生命体であればHPを回復する"
+  ],
+  "upg_ork_bbossuniq_bombsquig_ability_description": [
+   "4cda4cc5",
+   "司令官の近くにスポアマインを配置する"
+  ],
+  "upg_ork_bbossuniq_damagereduction_description": [
+   "0052fad4",
+   "以下のユニットがビークルから受けるダメージが減少する\n• <indent=3%>ジーンスティーラー</indent>\n• <indent=3%>レイヴナー</indent>\n• <indent=3%>スポアマイン</indent>"
+  ],
+  "upg_ork_bbossuniq_rage_buff_description": [
+   "e6f40b7e",
+   "一定時間、範囲内のユニットの与ダメージが増加する"
+  ],
+  "upg_ork_bbossuniq_weapon_meleeswing_description": [
+   "8063c74b",
+   "• <indent=3%>標準装備の武器がアップグレードされる</indent>\n• <indent=3%>ほとんどの対象に有効</indent>\n\nアビリティを付与：\n• <indent=3%><b>旋回する鉤爪</b></indent>"
+  ],
+  "upg_ork_boy_nob_description": [
+   "c972769f",
+   "• <indent=3%>このユニットにメンバーが追加される</indent>\n• <indent=3%>すべての与ダメージが増加する</indent>\n\nアビリティを付与：\n• <indent=3%><b>胞子嚢</b></indent>"
+  ],
+  "upg_ork_deffdread_megablasta_name": [
+   "320776e3",
+   "バイオプラズマ嚢"
+  ],
+  "upg_ork_deffdread_rokkit_name": [
+   "8a212cca",
+   "ストラングラーキャノン"
+  ],
+  "upg_ork_listeningpost_name": [
+   "60bbc2c5",
+   "毛細管塔 I"
+  ],
+  "upg_ork_listeningpost_upgrade1_name": [
+   "0b0c7302",
+   "毛細管塔 II"
+  ],
+  "upg_ork_listeningpost_upgrade2_name": [
+   "07b7f571",
+   "毛細管塔 III"
+  ],
+  "upg_ork_meganob_kombirokkit_name": [
+   "a6da5d19",
+   "コンビストラングラーキャノン"
+  ],
+  "upg_ork_powergenerator1_name": [
+   "c7f1ff23",
+   "消化プール"
+  ],
+  "upg_ork_powergenerator2_name": [
+   "c7f1ff23",
+   "消化プール"
+  ],
+  "upg_ork_powergenerator3_name": [
+   "c7f1ff23",
+   "消化プール"
+  ],
+  "upg_ork_shootaboy_bigshoota_name": [
+   "e73af57b",
+   "スパインランチャー"
+  ],
+  "upg_ork_warbossuniq_attach_buff_description": [
+   "cd26efe7",
+   "合流ユニットの最大HP、獲得経験値、与ダメージが増加する"
+  ],
+  "upg_ork_warbossuniq_weapon_default_name": [
+   "e73af57b",
+   "スパインランチャー"
+  ],
+  "upg_ork_warbossuniq_weapon_kustom_name": [
+   "7cc7c530",
+   "バイオプラズマ嚢"
+  ],
+  "upg_ork_warbossuniq_weapon_twin_description": [
+   "93a5921f",
+   "• <indent=3%>標準装備の武器がアップグレードされる</indent>\n• <indent=3%>歩兵にきわめて有効</indent>\n\nアビリティを付与：\n• <indent=3%><b>生ける雹</b></indent>"
+  ],
+  "upg_ork_warbossuniq_weapon_twin_name": [
+   "ba35f7b7",
+   "ツイン・スパインランチャー"
+  ]
+ }
+}

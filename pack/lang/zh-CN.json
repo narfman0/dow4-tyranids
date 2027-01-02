@@ -1,0 +1,649 @@
+{
+ "_comment": "Translation into zh-CN, made by machine; corrections are welcome. See docs/pack-authoring.md of dow4-factions, \"Other languages\".",
+ "own": {
+  "Tyranids": "泰伦虫族",
+  "Hive Tyrant": "虫巢暴君",
+  "Synapse beast commanding the swarm; the swarm feeds on Biomass.": "指挥虫群的突触巨兽；虫群以生物质为食。",
+  "Broodlord": "族群领主",
+  "Genestealer patriarch.": "基因窃取者之祖。",
+  "Swarmlord": "虫群领主",
+  "The Hive Mind's general.": "虫巢意志的统帅。",
+  "Neurothrope": "神经脑虫",
+  "Psychic synapse node of the swarm.": "虫群的灵能突触节点。",
+  "Biomass": "生物质",
+  "Norn Emissary": "诺恩使者",
+  "Giant Melee Monster": "巨型近战怪物",
+  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>近战可击破护甲</indent>\n• <indent=3%>耐力极高</indent>\n• <indent=3%>速度慢，无远程攻击</indent>",
+  "Monstrous Talons": "巨型利爪",
+  "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>": "• <indent=3%>对载具与怪物效果强</indent>\n• <indent=3%>穿甲高</indent>\n• <indent=3%>仅限近战</indent>",
+  "Singular Purpose": "唯一使命",
+  "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.": "撕咬目标敌人，击杀一个成员，若目标为活物则恢复生命值。对机械则改为造成伤害。",
+  "Tyrant Guard": "暴君守卫",
+  "Protective Melee Infantry": "护卫近战步兵",
+  "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>可保护附近的单位</indent>\n• <indent=3%>耐力极高</indent>\n• <indent=3%>速度慢，无远程攻击</indent>",
+  "Tyranid Warriors (Talons)": "泰伦武士(利爪)",
+  "Melee Shock Infantry": "近战突击步兵",
+  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>对重装步兵效果佳</indent>\n• <indent=3%>机动性高</indent>\n• <indent=3%>无远程攻击</indent>",
+  "Guardian Organism": "守护生物",
+  "Tyranids in range take less damage for a duration.": "一段时间内降低范围内泰伦虫族受到的伤害。",
+  "Adrenal Surge": "肾上腺素激增",
+  "Moves faster and deals more damage for a duration.": "一段时间内提升移动速度与造成的伤害。",
+  "Increases Armour for Tyranid infantry except Raveners, Tyranid Warriors and Tyrant Guard.": "提升泰伦虫族步兵的护甲，劫掠虫、泰伦武士和暴君守卫除外。",
+  "Increases maximum HP for Barbed Strangler Carnifexes.": "增加倒刺绞杀炮刽子手兽的最大生命值。",
+  "Increases Armour for Hormagaunts.": "提升刀虫的护甲。",
+  "Increases HP regain rate for monsters while out of combat.": "提升怪物脱离战斗时的生命值补充速度。",
+  "• <indent=3%>Produces monsters</indent>\n• <indent=3%>Provides research</indent>\n• <indent=3%>Armed with Spine Launchers</indent>": "• <indent=3%>生产怪物</indent>\n• <indent=3%>提供研究</indent>\n• <indent=3%>装备脊刺发射器</indent>",
+  "Increases Armour for Carnifexes, Barbed Strangler Carnifexes and the Ravener Alpha.": "提升刽子手兽、倒刺绞杀炮刽子手兽和劫掠虫首领的护甲。",
+  "Leaping Assault": "飞跃突击",
+  "Retired brood": "退役族群",
+  "Shrill Cry": "刺耳尖鸣",
+  "Reduce all damage dealt by enemies in range for a duration.": "一段时间内降低范围内敌人造成的所有伤害。",
+  "Larger Brood": "壮大族群",
+  "Teeming Brood": "海量族群",
+  "Restless Brood": "躁动族群",
+  "Lost Termagants are replaced over time, free of charge.": "失去的枪虫会随时间免费补充。",
+  "Leap to target location, ignoring obstacles and dealing damage on landing.": "跃至目标位置，无视障碍物，落地时造成伤害。",
+  "Tearing Frenzy": "撕裂狂热",
+  "Attacks faster and cuts deeper into armour for a duration.": "一段时间内提升攻击速度与穿甲。",
+  "Synaptic Web": "突触网络",
+  "Tyranids nearby deal more damage and take less.": "附近的泰伦虫族造成的伤害提升，受到的伤害降低。",
+  "Burrow": "掘地",
+  "Dig in and come up at target location in range.": "钻入地下，并在范围内的目标位置钻出。",
+  "Mind Lance": "心灵长矛",
+  "Launch a psychic attack at target enemy, dealing heavy damage.": "对目标敌人发动灵能攻击，造成大量伤害。",
+  "Battering Charge": "猛撞冲锋",
+  "Charge towards target location, dealing damage to enemies hit and knocking them down.": "朝目标位置冲锋，对击中的敌人造成伤害并将其击倒。",
+  "Birth Spore Mines": "产出孢子雷",
+  "Deploy a group of Spore Mines near this unit.": "在此单位附近部署一群孢子雷。",
+  "Scent Trail": "气味踪迹",
+  "Tyranids in range move faster and deal more damage for a duration.": "一段时间内提升范围内泰伦虫族的移动速度与造成的伤害。",
+  "Static Discharge": "静电释放",
+  "Damage all enemies in range and stun vehicles for a duration.": "对范围内的所有敌人造成伤害，并使载具瘫痪一段时间。",
+  "Undermining Charge": "地底冲锋",
+  "Hive Will": "虫巢之志",
+  "Mind Shriek": "心灵尖啸",
+  "Unseen Approach": "无形潜近",
+  "Vanish and appear at target location in range.": "消失并出现在范围内的目标位置。",
+  "Brood Fury": "族群狂怒",
+  "Increase damage dealt by units in range for a duration.": "一段时间内提升范围内单位造成的伤害。",
+  "Mind Storm": "心灵风暴",
+  "Launch a psychic attack at target location, dealing area damage.": "对目标位置发动灵能攻击，造成范围伤害。",
+  "Brood Leader": "族群首领",
+  "• <indent=3%>Adds a larger creature to this unit</indent>\n• <indent=3%>Increases all damage dealt</indent>\n\nGrants ability:\n• <indent=3%><b>Leaping Assault</b></indent>": "• <indent=3%>为此单位增加一只大型生物</indent>\n• <indent=3%>提升所有造成的伤害</indent>\n\n获得能力：\n• <indent=3%><b>飞跃突击</b></indent>",
+  "• <indent=3%>Adds a larger creature to this unit</indent>\n• <indent=3%>Increases all damage dealt</indent>\n\nGrants ability:\n• <indent=3%><b>Spore Sac</b></indent>": "• <indent=3%>为此单位增加一只大型生物</indent>\n• <indent=3%>提升所有造成的伤害</indent>\n\n获得能力：\n• <indent=3%><b>孢子囊</b></indent>",
+  "Spore Sac": "孢子囊",
+  "Throw a bursting spore sac at target enemy, dealing area damage. Ignores cover.": "朝目标敌人投掷爆裂孢子囊，造成范围伤害。无视掩体。",
+  "Knit Flesh": "愈合血肉",
+  "Restore health to a large creature or a structure over time.": "持续恢复一只大型生物或一座建筑的生命值。",
+  "Living Hail": "活体弹雨",
+  "Fire a hail of living shot at target location, dealing area damage.": "朝目标位置射出活体弹雨，造成范围伤害。",
+  "Living Shield": "活体护盾",
+  "Scything Sweep": "镰爪横扫",
+  "Run Them Down": "赶尽杀绝",
+  "Guiding Mind": "引导意志",
+  "Whirling Claws": "旋舞利爪",
+  "Crushing Grip": "粉碎之握",
+  "Brood Bond": "族群纽带",
+  "Hunt as One": "协同狩猎",
+  "Rising Frenzy": "渐强狂热",
+  "Numbing Roar": "麻痹咆哮",
+  "Devour": "吞食",
+  "Tear into target enemy, dealing damage and restoring health if it was alive.": "撕咬目标敌人，造成伤害，若目标为活物则恢复生命值。",
+  "Deploy 2 groups of Spore Mines near the Commander.": "在指挥官附近部署 2 群孢子雷。",
+  "Hardened Broods": "坚韧族群",
+  "Genestealers, Raveners and Spore Mines take less damage from vehicles.": "降低基因窃取者、劫掠虫和孢子雷受到的载具伤害。",
+  "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>高耐力肉搏者</indent>\n• <indent=3%>远近距离效果皆佳</indent>\n• <indent=3%>可激励友方单位</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>近战效果佳</indent>\n• <indent=3%>机动性高</indent>\n• <indent=3%>可掘地转移至新位置</indent>",
+  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>可治疗大型生物与建筑</indent>\n• <indent=3%>战斗效率不佳</indent>\n• <indent=3%>耐力极低</indent>",
+  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>可为友方单位加速</indent>\n• <indent=3%>短射程效果佳</indent>\n• <indent=3%>耐力中等</indent>",
+  "Melee Infantry": "近战步兵",
+  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>对步兵效果佳</indent>\n• <indent=3%>耐力低</indent>\n• <indent=3%>可飞扑敌人</indent>",
+  "Tyranid Commander": "泰伦虫族指挥官",
+  "Termagants": "枪虫",
+  "Hormagaunts": "刀虫",
+  "Rippers": "撕裂虫",
+  "Genestealers": "基因窃取者",
+  "Tyranid Warrior Brood": "泰伦武士族群",
+  "Raveners": "劫掠虫",
+  "Carnifex": "刽子手兽",
+  "Barbed Strangler Carnifex": "倒刺绞杀炮刽子手兽",
+  "All-Purpose Monster": "多功能怪物",
+  "Anti-Armour Monster": "对装甲怪物",
+  "Ravener Alpha": "劫掠虫首领",
+  "Increase to further unlock the Tyranid arsenal. Biomass comes from what the swarm devours: every enemy model, vehicle, building and commander your units kill. Building Synapse Spires adds more.": "增加生物质可进一步解锁泰伦虫族的武库。生物质来自虫群吞噬的一切：你的单位击杀的每个敌方成员、载具、建筑与指挥官。建造突触尖塔可获得更多。",
+  "Old One Eye": "老独眼",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>Slow</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>近战效果佳</indent>\n• <indent=3%>速度慢</indent>\n• <indent=3%>耐力极高</indent>",
+  "Spore Mines": "孢子雷",
+  "Melee Monster": "近战怪物",
+  "• <indent=3%>Tears apart vehicles and monsters in melee</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>近战可撕碎载具与怪物</indent>\n• <indent=3%>无远程攻击</indent>\n• <indent=3%>耐力高</indent>",
+  "Crushing Claws": "粉碎爪",
+  "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>": "• <indent=3%>近战时对载具与怪物效果强</indent>\n• <indent=3%>取代远程武器</indent>",
+  "Tyranid Warriors": "泰伦武士",
+  "Lictor": "利克托虫",
+  "Zoanthropes": "脑虫",
+  "Hive Node": "虫巢节点",
+  "Synapse Spire": "突触尖塔",
+  "Bio-Artillery Node": "生物火炮节点",
+  "Capillary Tower I": "毛细塔 I",
+  "Capillary Tower II": "毛细塔 II",
+  "Capillary Tower III": "毛细塔 III",
+  "Digestion Pool": "消化池",
+  "Spawning Pool": "孵化池",
+  "Brood Nest": "族群巢穴",
+  "Hive Cyst": "虫巢囊肿",
+  "Evolution Chamber": "进化腔室",
+  "Ripper Burrow": "撕裂虫地穴",
+  "Ravener Tunnel": "劫掠虫隧道",
+  "Chitin Barricade": "几丁质路障",
+  "Chitin Gate": "几丁质大门",
+  "Regeneration Sac": "再生囊",
+  "Tyranid Stratagems unlock as Biomass grows. It comes from every enemy the swarm kills and from building Synapse Spires.": "泰伦虫族策略随生物质增长而解锁。生物质来自虫群击杀的每个敌人以及建造突触尖塔。",
+  "Build Synapse Spires or kill enemies": "建造突触尖塔或击杀敌人",
+  "Objective Available": "目标出现",
+  "No effect for Tyranids: Biomass comes from kills, not from damage dealt.": "对泰伦虫族无效：生物质来自击杀，而非造成的伤害。",
+  "Increases healing speed for Rippers.": "提升撕裂虫的治疗速度。",
+  "$speaker_ork_battlevoice$The swarm feeds!": "$speaker_ork_battlevoice$虫群正在进食！",
+  "$speaker_ork_battlevoice$The swarm grows!": "$speaker_ork_battlevoice$虫群正在壮大！",
+  "$speaker_ork_battlevoice$The swarm devours all!": "$speaker_ork_battlevoice$虫群吞噬一切！",
+  "$speaker_beastboss$Nothing will stop the swarm!": "$speaker_beastboss$虫群势不可挡！",
+  "Ravener Alpha emergence site": "劫掠虫首领出没点",
+  "Utility Infantry": "辅助步兵",
+  "Bone Sabre and Devourer": "骨刃剑与吞噬枪",
+  "Frugal Warriors": "低耗武士",
+  "Twin Bone Sabres": "双骨刃剑",
+  "Bone Cleaver": "骨质劈刀",
+  "Bone Sabre": "骨刃剑",
+  "Efficient Growth": "高效生长",
+  "Teeming Pools": "丰盈孵化池",
+  "Scything Talon": "镰爪",
+  "Headlong Charge": "狂奔冲锋",
+  "Thickened Carapace": "增厚甲壳",
+  "Devourer": "吞噬枪",
+  "Crushing Claw": "粉碎爪",
+  "Rapid Gestation": "快速孕育",
+  "Swift Raveners": "迅捷劫掠虫",
+  "Frugal Broods": "低耗族群",
+  "Venom Cannon": "毒液炮",
+  "Spreading Vigour": "蔓延活力",
+  "Rupture Cannon": "破裂炮",
+  "Rending Claws": "撕裂利爪",
+  "Unleash the Hive Mind": "释放虫巢意志",
+  "Twin Devourers": "双联吞噬枪",
+  "Hardened Chitin": "硬化几丁质",
+  "Ravener Emergence": "劫掠虫现身",
+  "Seasoned Strains": "历战品系",
+  "Genestealer Infestation": "基因窃取者感染",
+  "Bio-plasma": "生物等离子",
+  "Acid Burner": "酸液喷射器",
+  "Sharpened Talons": "锋利利爪",
+  "Layered Carapace": "层叠甲壳",
+  "Mycetic Spore Drop": "菌丝孢子空投",
+  "Spitter": "喷吐枪",
+  "Spore Launcher": "孢子发射器",
+  "Barbed Strangler": "倒刺绞杀炮",
+  "Thick Hides": "厚实外皮",
+  "Regeneration": "再生",
+  "Spore Mine Drift": "孢子雷漂流",
+  "Piercing Claws": "穿刺利爪",
+  "Endless Swarm": "无尽虫群",
+  "Tireless Rippers": "不倦撕裂虫",
+  "Dense Tissue": "致密组织",
+  "Potent Bio-acid": "强效生物酸液",
+  "Acid Maw": "酸液巨颚",
+  "Flamespurt": "烈焰喷吐",
+  "Barbed Spines": "倒钩棘刺",
+  "Bio-acid Volley": "生物酸液齐射",
+  "Strangler Cannon": "绞杀炮",
+  "Impaler Cannon": "穿刺炮",
+  "Unbroken Synapse": "永续突触",
+  "Toxin Sacs": "毒素囊",
+  "Digestion Pool I": "消化池 I",
+  "Digestion Pool II": "消化池 II",
+  "Digestion Pool III": "消化池 III",
+  "Greater Hunger": "强化饥渴",
+  "Hive Memory": "虫巢记忆",
+  "Power Node": "电力节点",
+  "Leviathan": "利维坦",
+  "Moloch": "摩洛克",
+  "Behemoth": "贝希摩斯",
+  "Daedalus": "代达罗斯",
+  "Giger": "吉格尔",
+  "Harbinger": "先兆者",
+  "Hargax": "哈加克斯",
+  "Kraken": "克拉肯",
+  "Titan": "泰坦",
+  "Termagant": "枪虫",
+  "Hormagaunt": "刀虫",
+  "Genestealer": "基因窃取者",
+  "Tyranid Warrior": "泰伦武士",
+  "Tyranid Warrior (Talons)": "泰伦武士(利爪)",
+  "Zoanthrope": "脑虫",
+  "Ripper Swarm": "撕裂虫群",
+  "Ravener": "劫掠虫",
+  "Carnifex (Crushing Claws)": "刽子手兽(粉碎爪)",
+  "Headquarters": "总部",
+  "Troophive": "兵虫巢穴",
+  "Stealerhive": "基因窃取者巢穴",
+  "Heavyhive": "重型巢穴",
+  "Warriorhive": "武士巢穴",
+  "Capillarytower": "毛细塔",
+  "Magmavent": "岩浆喷口",
+  "Capillary Vein": "毛细脉管",
+  "Sporechimney": "孢子烟囱",
+  "Improved Nest": "强化巢穴",
+  "Elitehive": "精英巢穴",
+  "Reclamationpool": "回收池",
+  "Relichive": "遗物巢穴",
+  "Hive Nest": "虫巢"
+ },
+ "borrowed": {
+  "bdg_ork_banner_s1_description": [
+   "633ab754",
+   "• <indent=3%>建造完毕时增加生物质</indent>\n• <indent=3%>装备脊刺发射器</indent>\n• <indent=3%>耐力低</indent>"
+  ],
+  "bdg_ork_listeningpost_s1_description": [
+   "56b8e430",
+   "• <indent=3%>提供军备</indent>\n• <indent=3%>防止敌人占领</indent>\n• <indent=3%>装备脊刺发射器</indent>"
+  ],
+  "bdg_ork_listeningpost_s2_description": [
+   "214bf900",
+   "• <indent=3%>提供军备</indent>\n• <indent=3%>防止敌人占领</indent>\n• <indent=3%>装备绞杀炮</indent>"
+  ],
+  "bdg_ork_listeningpost_s3_description": [
+   "fb7436b8",
+   "• <indent=3%>提供军备</indent>\n• <indent=3%>防止敌人占领</indent>\n• <indent=3%>装备生物加农炮</indent>"
+  ],
+  "bdg_ork_production1_s1_description": [
+   "bd253efc",
+   "• <indent=3%>生产步兵</indent>\n• <indent=3%>提供研究</indent>\n• <indent=3%>装备脊刺发射器</indent>"
+  ],
+  "bdg_ork_production2_s1_description": [
+   "afad41ee",
+   "• <indent=3%>生产基因窃取者与劫掠虫</indent>\n• <indent=3%>提供研究</indent>\n• <indent=3%>装备脊刺发射器</indent>"
+  ],
+  "bdg_ork_production3_s1_description": [
+   "99572398",
+   "• <indent=3%>生产载具</indent>\n• <indent=3%>提供研究</indent>\n• <indent=3%>装备脊刺发射器</indent>"
+  ],
+  "bdg_ork_squighut_s1_description": [
+   "e940f09f",
+   "• <indent=3%>部署孢子雷</indent>\n• <indent=3%>对载具效果佳</indent>\n• <indent=3%>充能时间长</indent>"
+  ],
+  "bdg_ork_workshop_s1_description": [
+   "85f82279",
+   "• <indent=3%>提供研究</indent>\n• <indent=3%>装备脊刺发射器</indent>\n• <indent=3%>装备生物等离子囊</indent>"
+  ],
+  "context_menu_tooltip_waaagh_generation_multiplier_buff_label": [
+   "65940e5b",
+   "生物质获得量"
+  ],
+  "graph_y_label_income_waaagh": [
+   "d8844001",
+   "已获得的生物质"
+  ],
+  "match_result_graph_tab_waaagh_income": [
+   "65940e5b",
+   "生物质获得量"
+  ],
+  "rec_ork_build_banner": [
+   "0340e82a",
+   "生物质不足"
+  ],
+  "rec_ork_build_more_production1_plain": [
+   "6e235959",
+   "建造更多孵化池以同时生产多个单位"
+  ],
+  "rec_ork_build_more_production2": [
+   "eadc4002",
+   "基因窃取者生产速度加快"
+  ],
+  "rec_ork_build_more_production2_plain": [
+   "18d3c48d",
+   "建造更多族群巢穴以同时生产多个单位"
+  ],
+  "rec_ork_build_production1": [
+   "324ede96",
+   "建造孵化池"
+  ],
+  "rec_ork_build_production2": [
+   "c81ad64c",
+   "建造族群巢穴"
+  ],
+  "rec_ork_build_production2_plain": [
+   "e8140aa1",
+   "建造以生产基因窃取者与劫掠虫"
+  ],
+  "rec_ork_build_production3": [
+   "fdbdac1d",
+   "建造虫巢囊肿"
+  ],
+  "rec_ork_build_workshop": [
+   "89e29b1b",
+   "建造进化腔室"
+  ],
+  "rec_ork_research_production1": [
+   "20de6c2f",
+   "可进行研究：孵化池"
+  ],
+  "rec_ork_research_production2": [
+   "7572b62b",
+   "可进行研究：族群巢穴"
+  ],
+  "rec_ork_research_production3": [
+   "a6b48128",
+   "可进行研究：虫巢囊肿"
+  ],
+  "rec_ork_research_workshop": [
+   "55121b5a",
+   "可进行研究：进化腔室"
+  ],
+  "res_ork_beastsnaggas_ap_1_description": [
+   "401e29a5",
+   "提升下列单位的穿甲：\n• <indent=3%>基因窃取者</indent>\n• <indent=3%>劫掠虫</indent>"
+  ],
+  "res_ork_boost_infantry_armor_1_description": [
+   "2c8189eb",
+   "提升所有泰伦虫族步兵的护甲。\n\n不适用于：\n• <indent=3%>劫掠虫</indent>\n• <indent=3%>泰伦武士</indent>\n• <indent=3%>死亡直升机</indent>"
+  ],
+  "res_ork_boost_waaagh_1_description": [
+   "2070fc70",
+   "提升对敌人造成伤害时的生物质获得量。"
+  ],
+  "res_ork_boost_waaagh_1_name": [
+   "8dffe420",
+   "更多生物质"
+  ],
+  "res_ork_choppa_toughness_1_description": [
+   "e3080371",
+   "提升下列单位的护甲：\n• <indent=3%>刀虫</indent>\n• <indent=3%>风暴小子</indent>"
+  ],
+  "res_ork_construction_price_reduced_1_description": [
+   "a3a581f5",
+   "降低所有建筑的建造费用。\n\n不适用于：\n• <indent=3%>劫掠虫首领</indent>"
+  ],
+  "res_ork_freebasic_speed_1_description": [
+   "05885bd3",
+   "缩短下列单位的生产时间：\n• <indent=3%>刀虫</indent>\n• <indent=3%>枪虫</indent>"
+  ],
+  "res_ork_gretchin_repair_1_description": [
+   "b789b36a",
+   "提升下列单位的维修速度：\n• <indent=3%>撕裂虫</indent>\n• <indent=3%>利克托虫</indent>"
+  ],
+  "res_ork_gunwagon_health_1_description": [
+   "c8a2f36a",
+   "增加倒刺绞杀炮刽子手兽的最大生命值。"
+  ],
+  "res_ork_mekvehicles_armor_1_description": [
+   "10911350",
+   "提升下列单位的护甲：\n• <indent=3%>死亡直升机</indent>\n• <indent=3%>刽子手兽</indent>\n• <indent=3%>倒刺绞杀炮刽子手兽</indent>\n• <indent=3%>劫掠虫首领</indent>"
+  ],
+  "res_ork_productionspeed_prod1_all_1_description": [
+   "225e242c",
+   "缩短孵化池单位的生产时间。"
+  ],
+  "res_ork_shoota_strength_1_description": [
+   "be428c9e",
+   "提升下列单位造成的所有伤害：\n• <indent=3%>枪虫</indent>\n• <indent=3%>泰伦武士族群</indent>"
+  ],
+  "res_ork_shoota_strength_1_name": [
+   "36e1215e",
+   "生物酸液齐射！"
+  ],
+  "res_ork_squigrider_conquerspeed_1_description": [
+   "66e62e4b",
+   "提升劫掠虫的占领速度。"
+  ],
+  "res_ork_unitcostreduction_prod1_advanced_1_description": [
+   "ad8e327f",
+   "降低下列单位的生产成本：\n• <indent=3%>泰伦武士族群</indent>\n• <indent=3%>泰伦武士</indent>"
+  ],
+  "res_ork_unitcostreduction_prod2_1_description": [
+   "b9da5531",
+   "降低族群巢穴单位的生产成本。"
+  ],
+  "res_ork_veterancy_basicboys_1_description": [
+   "a092a43e",
+   "下列单位生产时初始老兵等级为 1：\n• <indent=3%>刀虫</indent>\n• <indent=3%>枪虫</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_battlecry_content": [
+   "4a6cf501",
+   "一段时间内提升范围内单位造成的伤害。"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_damagereduction_content": [
+   "0052fad4",
+   "降低下列单位受到的载具伤害：\n• <indent=3%>基因窃取者</indent>\n• <indent=3%>劫掠虫</indent>\n• <indent=3%>孢子雷</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_generatewaaagh_content": [
+   "45b1db5a",
+   "• <indent=3%>一段时间内降低敌人造成的所有伤害</indent>\n• <indent=3%>对范围内的敌人生效</indent>\n• <indent=3%>击杀范围内的敌人会缩短此能力的冷却时间</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_rage_buff_content": [
+   "4a6cf501",
+   "一段时间内提升范围内单位造成的伤害。"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_spawn_bombsquig_content": [
+   "bae80ee7",
+   "在指挥官附近部署 2 枚孢子雷。"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_squigbite_content": [
+   "e167b6c6",
+   "老独眼试图吞食目标单位，造成伤害，若目标为生物则恢复生命值。"
+  ],
+  "tooltip_abi_ork_bbossuniq_battlecry_content": [
+   "4a6cf501",
+   "一段时间内提升范围内单位造成的伤害。"
+  ],
+  "tooltip_abi_ork_bbossuniq_bombsquig_spawn_content": [
+   "4cda4cc5",
+   "在指挥官附近部署一枚孢子雷。"
+  ],
+  "tooltip_abi_ork_bbossuniq_global_offense_buff_content": [
+   "0052fad4",
+   "降低下列单位受到的载具伤害：\n• <indent=3%>基因窃取者</indent>\n• <indent=3%>劫掠虫</indent>\n• <indent=3%>孢子雷</indent>"
+  ],
+  "tooltip_abi_ork_bbossuniq_meleeaoe_attack_title": [
+   "e33b6108",
+   "旋舞利爪"
+  ],
+  "tooltip_abi_ork_bbossuniq_waaaghcry_content": [
+   "4a6cf501",
+   "一段时间内提升范围内单位造成的伤害。"
+  ],
+  "tooltip_abi_ork_general_grenade_throw_title": [
+   "dbe9a6d0",
+   "孢子囊"
+  ],
+  "tooltip_abi_ork_warbossuniq_attach_buff_content": [
+   "2993af9d",
+   "提升附编单位的最大生命值、经验值获得量和造成的伤害。"
+  ],
+  "tooltip_abi_ork_warbossuniq_attach_character_content": [
+   "2993af9d",
+   "提升附编单位的最大生命值、经验值获得量和造成的伤害。"
+  ],
+  "tooltip_abi_ork_warbossuniq_bulletstorm_attack_new_title": [
+   "0cd91659",
+   "活体弹雨"
+  ],
+  "tooltip_abi_ork_warbossuniq_bulletstorm_attack_title": [
+   "0cd91659",
+   "活体弹雨"
+  ],
+  "tooltip_abi_ork_warbossuniq_rokdrop_content": [
+   "fc94df51",
+   "• <indent=3%>朝目标位置投下菌丝孢子，造成范围伤害</indent>\n• <indent=3%>有几率部署随机泰伦虫族单位</indent>\n• <indent=3%>以此方式部署的单位被击杀后无法恢复</indent>"
+  ],
+  "tooltip_abi_ork_warbossuniq_rokdrop_title": [
+   "67637360",
+   "菌丝孢子空投"
+  ],
+  "tooltip_missing_waaagh": [
+   "e7085a2e",
+   "生物质不足"
+  ],
+  "tooltip_ork_stratagem_container_title": [
+   "77a74867",
+   "泰伦虫族策略"
+  ],
+  "tooltip_strat_ork_attack_bombsquig_content": [
+   "b989efb5",
+   "在目标位置部署多枚无法控制的孢子雷。"
+  ],
+  "tooltip_strat_ork_attack_bombsquig_title": [
+   "c8c9c4ca",
+   "孢子雷狂奔"
+  ],
+  "tooltip_strat_ork_attack_rokdrop_content": [
+   "d1e09473",
+   "从虫巢舰向目标位置投下菌丝孢子，造成范围伤害并部署随机泰伦虫族单位。"
+  ],
+  "tooltip_strat_ork_attack_rokdrop_title": [
+   "67637360",
+   "菌丝孢子空投"
+  ],
+  "tooltip_strat_ork_buff_bannerovercharge_content": [
+   "9892e9e4",
+   "• <indent=3%>一段时间内提升所有单位和建筑的攻击速度与造成的伤害</indent>\n• <indent=3%>在突触尖塔附近提升更高</indent>"
+  ],
+  "tooltip_strat_ork_buff_bannerovercharge_title": [
+   "6bab6f11",
+   "释放虫巢意志"
+  ],
+  "tooltip_strat_ork_reinforce_beastboy_content": [
+   "70512538",
+   "将一个基因窃取者单位部署至目标位置。"
+  ],
+  "tooltip_strat_ork_reinforce_beastrider_content": [
+   "75d37c12",
+   "将一个劫掠虫单位部署至目标位置。"
+  ],
+  "unit_ork_bbosssquiguniq_kustomshoota_description": [
+   "85c0092f",
+   "虫群领主"
+  ],
+  "unit_ork_choppaboy_choppa_default_description": [
+   "9145f336",
+   "• <indent=3%>对步兵效果佳</indent>\n• <indent=3%>耐力低</indent>\n• <indent=3%>生物质爆满时免费</indent>"
+  ],
+  "unit_ork_gretchin_knife_default_name": [
+   "3f041ed7",
+   "撕裂虫"
+  ],
+  "unit_ork_shootaboy_shoota_default_description": [
+   "9145f336",
+   "• <indent=3%>对步兵效果佳</indent>\n• <indent=3%>耐力低</indent>\n• <indent=3%>生物质爆满时免费</indent>"
+  ],
+  "unit_ork_targetdummy_default_name": [
+   "b77dd972",
+   "泰伦虫族尸体"
+  ],
+  "upg_ork_bbosssquiguniq_battlecry_description": [
+   "e6f40b7e",
+   "一段时间内提升范围内单位造成的伤害。"
+  ],
+  "upg_ork_bbosssquiguniq_bombsquig_ability_description": [
+   "bae80ee7",
+   "在指挥官附近部署 2 枚孢子雷。"
+  ],
+  "upg_ork_bbosssquiguniq_damagereduction_description": [
+   "0052fad4",
+   "降低下列单位受到的载具伤害：\n• <indent=3%>基因窃取者</indent>\n• <indent=3%>劫掠虫</indent>\n• <indent=3%>孢子雷</indent>"
+  ],
+  "upg_ork_bbosssquiguniq_generatewaaagh_description": [
+   "45b1db5a",
+   "• <indent=3%>一段时间内降低敌人造成的所有伤害</indent>\n• <indent=3%>对范围内的敌人生效</indent>\n• <indent=3%>击杀范围内的敌人会缩短此能力的冷却时间</indent>"
+  ],
+  "upg_ork_bbosssquiguniq_rage_buff_description": [
+   "e6f40b7e",
+   "一段时间内提升范围内单位造成的伤害。"
+  ],
+  "upg_ork_bbosssquiguniq_spawn_bombsquig_description": [
+   "bae80ee7",
+   "在指挥官附近部署 2 枚孢子雷。"
+  ],
+  "upg_ork_bbosssquiguniq_squigbite_description": [
+   "e167b6c6",
+   "老独眼试图吞食目标单位，造成伤害，若目标为生物则恢复生命值。"
+  ],
+  "upg_ork_bbossuniq_bombsquig_ability_description": [
+   "4cda4cc5",
+   "在指挥官附近部署一枚孢子雷。"
+  ],
+  "upg_ork_bbossuniq_damagereduction_description": [
+   "0052fad4",
+   "降低下列单位受到的载具伤害：\n• <indent=3%>基因窃取者</indent>\n• <indent=3%>劫掠虫</indent>\n• <indent=3%>孢子雷</indent>"
+  ],
+  "upg_ork_bbossuniq_rage_buff_description": [
+   "e6f40b7e",
+   "一段时间内提升范围内单位造成的伤害。"
+  ],
+  "upg_ork_bbossuniq_weapon_meleeswing_description": [
+   "8063c74b",
+   "• <indent=3%>升级默认武器</indent>\n• <indent=3%>对大多数目标效果佳</indent>\n\n获得能力：\n• <indent=3%><b>旋舞利爪</b></indent>"
+  ],
+  "upg_ork_boy_nob_description": [
+   "c972769f",
+   "• <indent=3%>为此单位增加一个成员</indent>\n• <indent=3%>提升所有造成的伤害</indent>\n\n获得能力：\n• <indent=3%><b>孢子囊</b></indent>"
+  ],
+  "upg_ork_deffdread_megablasta_name": [
+   "320776e3",
+   "生物等离子囊"
+  ],
+  "upg_ork_deffdread_rokkit_name": [
+   "8a212cca",
+   "绞杀炮"
+  ],
+  "upg_ork_listeningpost_name": [
+   "60bbc2c5",
+   "毛细塔 I"
+  ],
+  "upg_ork_listeningpost_upgrade1_name": [
+   "0b0c7302",
+   "毛细塔 II"
+  ],
+  "upg_ork_listeningpost_upgrade2_name": [
+   "07b7f571",
+   "毛细塔 III"
+  ],
+  "upg_ork_meganob_kombirokkit_name": [
+   "a6da5d19",
+   "双联绞杀炮"
+  ],
+  "upg_ork_powergenerator1_name": [
+   "c7f1ff23",
+   "消化池"
+  ],
+  "upg_ork_powergenerator2_name": [
+   "c7f1ff23",
+   "消化池"
+  ],
+  "upg_ork_powergenerator3_name": [
+   "c7f1ff23",
+   "消化池"
+  ],
+  "upg_ork_shootaboy_bigshoota_name": [
+   "e73af57b",
+   "脊刺发射器"
+  ],
+  "upg_ork_warbossuniq_attach_buff_description": [
+   "cd26efe7",
+   "提升附编单位的最大生命值、经验值获得量和造成的伤害。"
+  ],
+  "upg_ork_warbossuniq_weapon_default_name": [
+   "e73af57b",
+   "脊刺发射器"
+  ],
+  "upg_ork_warbossuniq_weapon_kustom_name": [
+   "7cc7c530",
+   "生物等离子囊"
+  ],
+  "upg_ork_warbossuniq_weapon_twin_description": [
+   "93a5921f",
+   "• <indent=3%>升级默认武器</indent>\n• <indent=3%>对步兵效果极佳</indent>\n\n获得能力：\n• <indent=3%><b>活体弹雨</b></indent>"
+  ],
+  "upg_ork_warbossuniq_weapon_twin_name": [
+   "ba35f7b7",
+   "双联脊刺发射器"
+  ]
+ }
+}

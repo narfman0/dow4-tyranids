@@ -1,0 +1,649 @@
+{
+ "_comment": "Translation into es-ES, made by machine; corrections are welcome. See docs/pack-authoring.md of dow4-factions, \"Other languages\".",
+ "own": {
+  "Tyranids": "Tiránidos",
+  "Hive Tyrant": "Tirano de Enjambre",
+  "Synapse beast commanding the swarm; the swarm feeds on Biomass.": "Bestia sináptica que dirige el enjambre; el enjambre se alimenta de biomasa.",
+  "Broodlord": "Señor de la Progenie",
+  "Genestealer patriarch.": "Patriarca Genestealer.",
+  "Swarmlord": "Señor de la Horda",
+  "The Hive Mind's general.": "El general de la Mente Enjambre.",
+  "Neurothrope": "Neurántropo",
+  "Psychic synapse node of the swarm.": "Nodo sináptico psíquico del enjambre.",
+  "Biomass": "Biomasa",
+  "Norn Emissary": "Emisario Norn",
+  "Giant Melee Monster": "Monstruo gigante cuerpo a cuerpo",
+  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Destroza blindaje cuerpo a cuerpo</indent>\n• <indent=3%>Resistencia muy alta</indent>\n• <indent=3%>Lento, sin ataque a distancia</indent>",
+  "Monstrous Talons": "Garras monstruosas",
+  "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>": "• <indent=3%>Fuerte contra vehículos y monstruos</indent>\n• <indent=3%>Gran perforación de blindaje</indent>\n• <indent=3%>Solo cuerpo a cuerpo</indent>",
+  "Singular Purpose": "Propósito singular",
+  "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.": "Desgarra al enemigo objetivo, mata a un miembro y restaura salud si estaba vivo. A las máquinas les inflige daño.",
+  "Tyrant Guard": "Guardia del Tirano",
+  "Protective Melee Infantry": "Protectores cuerpo a cuerpo",
+  "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Protege a las unidades cercanas</indent>\n• <indent=3%>Resistencia muy alta</indent>\n• <indent=3%>Lento, sin ataque a distancia</indent>",
+  "Tyranid Warriors (Talons)": "Guerreros Tiránidos (garras)",
+  "Melee Shock Infantry": "Tropa de choque cuerpo a cuerpo",
+  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Competente contra infantería pesada</indent>\n• <indent=3%>Movilidad alta</indent>\n• <indent=3%>Sin ataque a distancia</indent>",
+  "Guardian Organism": "Organismo guardián",
+  "Tyranids in range take less damage for a duration.": "Los Tiránidos dentro del alcance reciben menos daño durante un tiempo.",
+  "Adrenal Surge": "Oleada de adrenalina",
+  "Moves faster and deals more damage for a duration.": "Se mueve más rápido e inflige más daño durante un tiempo.",
+  "Increases Armour for Tyranid infantry except Raveners, Tyranid Warriors and Tyrant Guard.": "Aumenta el blindaje de la infantería Tiránida, excepto los Mantifex, los Guerreros Tiránidos y la Guardia del Tirano.",
+  "Increases maximum HP for Barbed Strangler Carnifexes.": "Aumenta la salud máxima de los Cárnifex con estrangulador espinoso.",
+  "Increases Armour for Hormagaunts.": "Aumenta el blindaje de los Hormagantes.",
+  "Increases HP regain rate for monsters while out of combat.": "Aumenta el ritmo de recuperación de salud de los monstruos fuera de combate.",
+  "• <indent=3%>Produces monsters</indent>\n• <indent=3%>Provides research</indent>\n• <indent=3%>Armed with Spine Launchers</indent>": "• <indent=3%>Produce monstruos</indent>\n• <indent=3%>Proporciona investigación</indent>\n• <indent=3%>Tiene montados lanzaespinas</indent>",
+  "Increases Armour for Carnifexes, Barbed Strangler Carnifexes and the Ravener Alpha.": "Aumenta el blindaje de los Cárnifex, los Cárnifex con estrangulador espinoso y el Mantifex Alfa.",
+  "Leaping Assault": "Salto de asalto",
+  "Retired brood": "Progenie retirada",
+  "Shrill Cry": "Chillido estridente",
+  "Reduce all damage dealt by enemies in range for a duration.": "Reduce todo el daño que infligen los enemigos dentro del alcance durante un tiempo.",
+  "Larger Brood": "Progenie más grande",
+  "Teeming Brood": "Progenie rebosante",
+  "Restless Brood": "Progenie inquieta",
+  "Lost Termagants are replaced over time, free of charge.": "Los Termagantes perdidos se reemplazan de forma gradual y sin coste.",
+  "Leap to target location, ignoring obstacles and dealing damage on landing.": "Salta a la ubicación objetivo, ignora los obstáculos e inflige daño al aterrizar.",
+  "Tearing Frenzy": "Frenesí desgarrador",
+  "Attacks faster and cuts deeper into armour for a duration.": "Ataca más rápido y perfora más el blindaje durante un tiempo.",
+  "Synaptic Web": "Red sináptica",
+  "Tyranids nearby deal more damage and take less.": "Los Tiránidos cercanos infligen más daño y reciben menos.",
+  "Burrow": "Excavar",
+  "Dig in and come up at target location in range.": "Se entierra y emerge en la ubicación objetivo dentro del alcance.",
+  "Mind Lance": "Lanza mental",
+  "Launch a psychic attack at target enemy, dealing heavy damage.": "Lanza un ataque psíquico al enemigo objetivo e inflige gran daño.",
+  "Battering Charge": "Carga demoledora",
+  "Charge towards target location, dealing damage to enemies hit and knocking them down.": "Carga hacia la ubicación objetivo, inflige daño a los enemigos alcanzados y los derriba.",
+  "Birth Spore Mines": "Engendrar Esporas Mina",
+  "Deploy a group of Spore Mines near this unit.": "Despliega un grupo de Esporas Mina cerca de esta unidad.",
+  "Scent Trail": "Rastro de olor",
+  "Tyranids in range move faster and deal more damage for a duration.": "Los Tiránidos dentro del alcance se mueven más rápido e infligen más daño durante un tiempo.",
+  "Static Discharge": "Descarga estática",
+  "Damage all enemies in range and stun vehicles for a duration.": "Daña a todos los enemigos dentro del alcance y aturde a los vehículos durante un tiempo.",
+  "Undermining Charge": "Carga de zapa",
+  "Hive Will": "Voluntad del enjambre",
+  "Mind Shriek": "Alarido mental",
+  "Unseen Approach": "Acercamiento invisible",
+  "Vanish and appear at target location in range.": "Desaparece y reaparece en la ubicación objetivo dentro del alcance.",
+  "Brood Fury": "Furia de la progenie",
+  "Increase damage dealt by units in range for a duration.": "Aumenta el daño que infligen las unidades dentro del alcance durante un tiempo.",
+  "Mind Storm": "Tormenta mental",
+  "Launch a psychic attack at target location, dealing area damage.": "Lanza un ataque psíquico a la ubicación objetivo e inflige daño en área.",
+  "Brood Leader": "Líder de la progenie",
+  "• <indent=3%>Adds a larger creature to this unit</indent>\n• <indent=3%>Increases all damage dealt</indent>\n\nGrants ability:\n• <indent=3%><b>Leaping Assault</b></indent>": "• <indent=3%>Añade una criatura más grande a esta unidad</indent>\n• <indent=3%>Aumenta todo el daño infligido</indent>\n\nOtorga la habilidad:\n• <indent=3%><b>Salto de asalto</b></indent>",
+  "• <indent=3%>Adds a larger creature to this unit</indent>\n• <indent=3%>Increases all damage dealt</indent>\n\nGrants ability:\n• <indent=3%><b>Spore Sac</b></indent>": "• <indent=3%>Añade una criatura más grande a esta unidad</indent>\n• <indent=3%>Aumenta todo el daño infligido</indent>\n\nOtorga la habilidad:\n• <indent=3%><b>Saco de esporas</b></indent>",
+  "Spore Sac": "Saco de esporas",
+  "Throw a bursting spore sac at target enemy, dealing area damage. Ignores cover.": "Lanza un saco de esporas explosivo al enemigo objetivo e inflige daño en área. Ignora la cobertura.",
+  "Knit Flesh": "Tejer carne",
+  "Restore health to a large creature or a structure over time.": "Restaura la salud de una criatura grande o una estructura de forma gradual.",
+  "Living Hail": "Granizo viviente",
+  "Fire a hail of living shot at target location, dealing area damage.": "Dispara una lluvia de proyectiles vivientes sobre la ubicación objetivo e inflige daño en área.",
+  "Living Shield": "Escudo viviente",
+  "Scything Sweep": "Barrido segador",
+  "Run Them Down": "Dar caza",
+  "Guiding Mind": "Mente guía",
+  "Whirling Claws": "Garras arremolinadas",
+  "Crushing Grip": "Presa aplastante",
+  "Brood Bond": "Vínculo de la progenie",
+  "Hunt as One": "Cazar como uno solo",
+  "Rising Frenzy": "Frenesí creciente",
+  "Numbing Roar": "Rugido paralizante",
+  "Devour": "Devorar",
+  "Tear into target enemy, dealing damage and restoring health if it was alive.": "Desgarra al enemigo objetivo, inflige daño y restaura salud si estaba vivo.",
+  "Deploy 2 groups of Spore Mines near the Commander.": "Despliega 2 grupos de Esporas Mina cerca del comandante.",
+  "Hardened Broods": "Progenies endurecidas",
+  "Genestealers, Raveners and Spore Mines take less damage from vehicles.": "Los Genestealers, los Mantifex y las Esporas Mina reciben menos daño de los vehículos.",
+  "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>Luchador de gran resistencia</indent>\n• <indent=3%>Eficaz a cualquier distancia</indent>\n• <indent=3%>Azuza a las unidades aliadas</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>Eficaz en combate cuerpo a cuerpo</indent>\n• <indent=3%>Movilidad alta</indent>\n• <indent=3%>Puede excavar hasta otro lugar</indent>",
+  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Puede curar criaturas grandes y estructuras</indent>\n• <indent=3%>Ineficaz en combate</indent>\n• <indent=3%>Resistencia muy baja</indent>",
+  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Acelera a las unidades aliadas</indent>\n• <indent=3%>Eficaz a corta distancia</indent>\n• <indent=3%>Resistencia moderada</indent>",
+  "Melee Infantry": "Infantería cuerpo a cuerpo",
+  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>Competente contra infantería</indent>\n• <indent=3%>Resistencia baja</indent>\n• <indent=3%>Puede saltar sobre el enemigo</indent>",
+  "Tyranid Commander": "Comandante Tiránido",
+  "Termagants": "Termagantes",
+  "Hormagaunts": "Hormagantes",
+  "Rippers": "Devoradores",
+  "Genestealers": "Genestealers",
+  "Tyranid Warrior Brood": "Progenie de Guerreros Tiránidos",
+  "Raveners": "Mantifex",
+  "Carnifex": "Cárnifex",
+  "Barbed Strangler Carnifex": "Cárnifex con estrangulador espinoso",
+  "All-Purpose Monster": "Monstruo polivalente",
+  "Anti-Armour Monster": "Monstruo antiblindaje",
+  "Ravener Alpha": "Mantifex Alfa",
+  "Increase to further unlock the Tyranid arsenal. Biomass comes from what the swarm devours: every enemy model, vehicle, building and commander your units kill. Building Synapse Spires adds more.": "Auméntala para desbloquear más opciones del arsenal Tiránido. La biomasa procede de lo que devora el enjambre: cada soldado, vehículo, edificio y comandante enemigo que matan tus unidades. Construir Agujas Sinápticas añade más.",
+  "Old One Eye": "Viejo Un Ojo",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>Slow</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>Eficaz en combate cuerpo a cuerpo</indent>\n• <indent=3%>Lento</indent>\n• <indent=3%>Resistencia muy alta</indent>",
+  "Spore Mines": "Esporas Mina",
+  "Melee Monster": "Monstruo cuerpo a cuerpo",
+  "• <indent=3%>Tears apart vehicles and monsters in melee</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Despedaza vehículos y monstruos cuerpo a cuerpo</indent>\n• <indent=3%>Sin ataque a distancia</indent>\n• <indent=3%>Resistencia alta</indent>",
+  "Crushing Claws": "Garras aplastadoras",
+  "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>": "• <indent=3%>Fuerte cuerpo a cuerpo contra vehículos y monstruos</indent>\n• <indent=3%>Sustituye el arma a distancia</indent>",
+  "Tyranid Warriors": "Guerreros Tiránidos",
+  "Lictor": "Líctor",
+  "Zoanthropes": "Zoántropos",
+  "Hive Node": "Nodo de Enjambre",
+  "Synapse Spire": "Aguja Sináptica",
+  "Bio-Artillery Node": "Nodo de Bioartillería",
+  "Capillary Tower I": "Torre Capilar I",
+  "Capillary Tower II": "Torre Capilar II",
+  "Capillary Tower III": "Torre Capilar III",
+  "Digestion Pool": "Pozo de Digestión",
+  "Spawning Pool": "Pozo de Desove",
+  "Brood Nest": "Nido de Progenie",
+  "Hive Cyst": "Quiste de Enjambre",
+  "Evolution Chamber": "Cámara de Evolución",
+  "Ripper Burrow": "Madriguera de Devoradores",
+  "Ravener Tunnel": "Túnel de Mantifex",
+  "Chitin Barricade": "Barricada de quitina",
+  "Chitin Gate": "Puerta de quitina",
+  "Regeneration Sac": "Saco de Regeneración",
+  "Tyranid Stratagems unlock as Biomass grows. It comes from every enemy the swarm kills and from building Synapse Spires.": "Las estratagemas Tiránidas se desbloquean a medida que crece la biomasa. Procede de cada enemigo que mata el enjambre y de construir Agujas Sinápticas.",
+  "Build Synapse Spires or kill enemies": "Construye Agujas Sinápticas o mata enemigos",
+  "Objective Available": "Objetivo disponible",
+  "No effect for Tyranids: Biomass comes from kills, not from damage dealt.": "Sin efecto para los Tiránidos: La biomasa se obtiene al matar, no al infligir daño.",
+  "Increases healing speed for Rippers.": "Aumenta la velocidad de curación de los Devoradores.",
+  "$speaker_ork_battlevoice$The swarm feeds!": "$speaker_ork_battlevoice$¡El enjambre se alimenta!",
+  "$speaker_ork_battlevoice$The swarm grows!": "$speaker_ork_battlevoice$¡El enjambre crece!",
+  "$speaker_ork_battlevoice$The swarm devours all!": "$speaker_ork_battlevoice$¡El enjambre lo devora todo!",
+  "$speaker_beastboss$Nothing will stop the swarm!": "$speaker_beastboss$¡Nada detendrá al enjambre!",
+  "Ravener Alpha emergence site": "Emersión de Mantifex Alfa",
+  "Utility Infantry": "Infantería de apoyo",
+  "Bone Sabre and Devourer": "Sable óseo y devorador",
+  "Frugal Warriors": "Guerreros frugales",
+  "Twin Bone Sabres": "Sables óseos dobles",
+  "Bone Cleaver": "Cuchilla ósea",
+  "Bone Sabre": "Sable óseo",
+  "Efficient Growth": "Crecimiento eficiente",
+  "Teeming Pools": "Pozos rebosantes",
+  "Scything Talon": "Garra afilada",
+  "Headlong Charge": "Carga desenfrenada",
+  "Thickened Carapace": "Caparazón engrosado",
+  "Devourer": "Devorador",
+  "Crushing Claw": "Garra aplastadora",
+  "Rapid Gestation": "Gestación rápida",
+  "Swift Raveners": "Mantifex veloces",
+  "Frugal Broods": "Progenies frugales",
+  "Venom Cannon": "Cañón de veneno",
+  "Spreading Vigour": "Vigor contagioso",
+  "Rupture Cannon": "Cañón de ruptura",
+  "Rending Claws": "Garras aceradas",
+  "Unleash the Hive Mind": "Desatar la Mente Enjambre",
+  "Twin Devourers": "Devoradores dobles",
+  "Hardened Chitin": "Quitina endurecida",
+  "Ravener Emergence": "Emersión de Mantifex",
+  "Seasoned Strains": "Cepas curtidas",
+  "Genestealer Infestation": "Infestación Genestealer",
+  "Bio-plasma": "Bioplasma",
+  "Acid Burner": "Quemador de ácido",
+  "Sharpened Talons": "Garras aguzadas",
+  "Layered Carapace": "Caparazón por capas",
+  "Mycetic Spore Drop": "Lanzamiento de espora micética",
+  "Spitter": "Escupidor",
+  "Spore Launcher": "Lanzador de esporas",
+  "Barbed Strangler": "Estrangulador espinoso",
+  "Thick Hides": "Pieles gruesas",
+  "Regeneration": "Regeneración",
+  "Spore Mine Drift": "Deriva de Esporas Mina",
+  "Piercing Claws": "Garras perforantes",
+  "Endless Swarm": "Enjambre infinito",
+  "Tireless Rippers": "Devoradores incansables",
+  "Dense Tissue": "Tejido denso",
+  "Potent Bio-acid": "Bioácido potente",
+  "Acid Maw": "Fauces ácidas",
+  "Flamespurt": "Chorro de llamas",
+  "Barbed Spines": "Espinas dentadas",
+  "Bio-acid Volley": "Salva de bioácido",
+  "Strangler Cannon": "Cañón estrangulador",
+  "Impaler Cannon": "Cañón empalador",
+  "Unbroken Synapse": "Sinapsis inquebrantable",
+  "Toxin Sacs": "Sacos de toxinas",
+  "Digestion Pool I": "Pozo de Digestión I",
+  "Digestion Pool II": "Pozo de Digestión II",
+  "Digestion Pool III": "Pozo de Digestión III",
+  "Greater Hunger": "Hambre mayor",
+  "Hive Memory": "Memoria del enjambre",
+  "Power Node": "Nodo de energía",
+  "Leviathan": "Leviatán",
+  "Moloch": "Moloch",
+  "Behemoth": "Behemoth",
+  "Daedalus": "Dédalo",
+  "Giger": "Giger",
+  "Harbinger": "Heraldo",
+  "Hargax": "Hargax",
+  "Kraken": "Kraken",
+  "Titan": "Titán",
+  "Termagant": "Termagante",
+  "Hormagaunt": "Hormagante",
+  "Genestealer": "Genestealer",
+  "Tyranid Warrior": "Guerrero Tiránido",
+  "Tyranid Warrior (Talons)": "Guerrero Tiránido (garras)",
+  "Zoanthrope": "Zoántropo",
+  "Ripper Swarm": "Enjambre de Devoradores",
+  "Ravener": "Mantifex",
+  "Carnifex (Crushing Claws)": "Cárnifex (garras aplastadoras)",
+  "Headquarters": "Cuartel general",
+  "Troophive": "Colmena de tropas",
+  "Stealerhive": "Colmena de Genestealers",
+  "Heavyhive": "Colmena pesada",
+  "Warriorhive": "Colmena de Guerreros",
+  "Capillarytower": "Torre Capilar",
+  "Magmavent": "Respiradero de magma",
+  "Capillary Vein": "Vena capilar",
+  "Sporechimney": "Chimenea de esporas",
+  "Improved Nest": "Nido mejorado",
+  "Elitehive": "Colmena de élite",
+  "Reclamationpool": "Pozo de reabsorción",
+  "Relichive": "Colmena reliquia",
+  "Hive Nest": "Nido del enjambre"
+ },
+ "borrowed": {
+  "bdg_ork_banner_s1_description": [
+   "633ab754",
+   "• <indent=3%>Aumenta la biomasa al construirse</indent>\n• <indent=3%>Tiene montado un lanzaespinas</indent>\n• <indent=3%>Resistencia baja</indent>"
+  ],
+  "bdg_ork_listeningpost_s1_description": [
+   "56b8e430",
+   "• <indent=3%>Proporciona requisa</indent>\n• <indent=3%>Evita la captura enemiga</indent>\n• <indent=3%>Tiene montado un lanzaespinas</indent>"
+  ],
+  "bdg_ork_listeningpost_s2_description": [
+   "214bf900",
+   "• <indent=3%>Proporciona requisa</indent>\n• <indent=3%>Evita la captura enemiga</indent>\n• <indent=3%>Tiene montado un cañón estrangulador</indent>"
+  ],
+  "bdg_ork_listeningpost_s3_description": [
+   "fb7436b8",
+   "• <indent=3%>Proporciona requisa</indent>\n• <indent=3%>Evita la captura enemiga</indent>\n• <indent=3%>Tiene montado un biocañón</indent>"
+  ],
+  "bdg_ork_production1_s1_description": [
+   "bd253efc",
+   "• <indent=3%>Produce infantería</indent>\n• <indent=3%>Proporciona investigación</indent>\n• <indent=3%>Tiene montado un lanzaespinas</indent>"
+  ],
+  "bdg_ork_production2_s1_description": [
+   "afad41ee",
+   "• <indent=3%>Produce Genestealers y Mantifex</indent>\n• <indent=3%>Proporciona investigación</indent>\n• <indent=3%>Tiene montado un lanzaespinas</indent>"
+  ],
+  "bdg_ork_production3_s1_description": [
+   "99572398",
+   "• <indent=3%>Produce vehículos</indent>\n• <indent=3%>Proporciona investigación</indent>\n• <indent=3%>Tiene montados lanzaespinas</indent>"
+  ],
+  "bdg_ork_squighut_s1_description": [
+   "e940f09f",
+   "• <indent=3%>Despliega Esporas Mina</indent>\n• <indent=3%>Competente contra vehículos</indent>\n• <indent=3%>Tiempo de recarga largo</indent>"
+  ],
+  "bdg_ork_workshop_s1_description": [
+   "85f82279",
+   "• <indent=3%>Proporciona investigación</indent>\n• <indent=3%>Tiene montados lanzaespinas</indent>\n• <indent=3%>Tiene montado un saco de bioplasma</indent>"
+  ],
+  "context_menu_tooltip_waaagh_generation_multiplier_buff_label": [
+   "65940e5b",
+   "Obtención de biomasa"
+  ],
+  "graph_y_label_income_waaagh": [
+   "d8844001",
+   "Biomasa obtenida"
+  ],
+  "match_result_graph_tab_waaagh_income": [
+   "65940e5b",
+   "Obtención de biomasa"
+  ],
+  "rec_ork_build_banner": [
+   "0340e82a",
+   "Biomasa insuficiente"
+  ],
+  "rec_ork_build_more_production1_plain": [
+   "6e235959",
+   "Construye más Pozos de Desove para producir unidades en paralelo"
+  ],
+  "rec_ork_build_more_production2": [
+   "eadc4002",
+   "Produce Genestealers más rápido"
+  ],
+  "rec_ork_build_more_production2_plain": [
+   "18d3c48d",
+   "Construye más Nidos de Progenie para producir unidades en paralelo"
+  ],
+  "rec_ork_build_production1": [
+   "324ede96",
+   "Construye un Pozo de Desove"
+  ],
+  "rec_ork_build_production2": [
+   "c81ad64c",
+   "Construye un Nido de Progenie"
+  ],
+  "rec_ork_build_production2_plain": [
+   "e8140aa1",
+   "Constrúyelo para producir Genestealers y Mantifex"
+  ],
+  "rec_ork_build_production3": [
+   "fdbdac1d",
+   "Construye un Quiste de Enjambre"
+  ],
+  "rec_ork_build_workshop": [
+   "89e29b1b",
+   "Construye una Cámara de Evolución"
+  ],
+  "rec_ork_research_production1": [
+   "20de6c2f",
+   "Investigación disponible: Pozo de Desove"
+  ],
+  "rec_ork_research_production2": [
+   "7572b62b",
+   "Investigación disponible: Nido de Progenie"
+  ],
+  "rec_ork_research_production3": [
+   "a6b48128",
+   "Investigación disponible: Quiste de Enjambre"
+  ],
+  "rec_ork_research_workshop": [
+   "55121b5a",
+   "Investigación disponible: Cámara de Evolución"
+  ],
+  "res_ork_beastsnaggas_ap_1_description": [
+   "401e29a5",
+   "Aumenta la perforación de blindaje de estas unidades:\n• <indent=3%>Genestealers</indent>\n• <indent=3%>Mantifex</indent>"
+  ],
+  "res_ork_boost_infantry_armor_1_description": [
+   "2c8189eb",
+   "Aumenta el blindaje de toda la infantería Tiránida.\n\nNo se aplica a:\n• <indent=3%>Mantifex</indent>\n• <indent=3%>Guerreros Tiránidos</indent>\n• <indent=3%>Kópteroz</indent>"
+  ],
+  "res_ork_boost_waaagh_1_description": [
+   "2070fc70",
+   "Aumenta la obtención de biomasa al infligir daño a los enemigos."
+  ],
+  "res_ork_boost_waaagh_1_name": [
+   "8dffe420",
+   "Mayor biomasa"
+  ],
+  "res_ork_choppa_toughness_1_description": [
+   "e3080371",
+   "Aumenta el blindaje de estas unidades:\n• <indent=3%>Hormagantes</indent>\n• <indent=3%>Tropaz de Azalto</indent>"
+  ],
+  "res_ork_construction_price_reduced_1_description": [
+   "a3a581f5",
+   "Reduce los costes de producción de todas las estructuras.\n\nNo se aplica a:\n• <indent=3%>Mantifex Alfa</indent>"
+  ],
+  "res_ork_freebasic_speed_1_description": [
+   "05885bd3",
+   "Reduce el tiempo de producción de estas unidades:\n• <indent=3%>Hormagantes</indent>\n• <indent=3%>Termagantes</indent>"
+  ],
+  "res_ork_gretchin_repair_1_description": [
+   "b789b36a",
+   "Aumenta la velocidad de reparación de estas unidades:\n• <indent=3%>Devoradores</indent>\n• <indent=3%>Líctores</indent>"
+  ],
+  "res_ork_gunwagon_health_1_description": [
+   "c8a2f36a",
+   "Aumenta la salud máxima de los Cárnifex con estrangulador espinoso."
+  ],
+  "res_ork_mekvehicles_armor_1_description": [
+   "10911350",
+   "Aumenta el blindaje de estas unidades:\n• <indent=3%>Kópteroz</indent>\n• <indent=3%>Cárnifex</indent>\n• <indent=3%>Cárnifex con estrangulador espinoso</indent>\n• <indent=3%>Mantifex Alfa</indent>"
+  ],
+  "res_ork_productionspeed_prod1_all_1_description": [
+   "225e242c",
+   "Reduce el tiempo de producción de las unidades de los Pozos de Desove."
+  ],
+  "res_ork_shoota_strength_1_description": [
+   "be428c9e",
+   "Aumenta todo el daño que infligen estas unidades:\n• <indent=3%>Termagantes</indent>\n• <indent=3%>Progenie de Guerreros Tiránidos</indent>"
+  ],
+  "res_ork_shoota_strength_1_name": [
+   "36e1215e",
+   "¡Salva de bioácido!"
+  ],
+  "res_ork_squigrider_conquerspeed_1_description": [
+   "66e62e4b",
+   "Aumenta la velocidad de captura de los Mantifex."
+  ],
+  "res_ork_unitcostreduction_prod1_advanced_1_description": [
+   "ad8e327f",
+   "Reduce los costes de producción de estas unidades:\n• <indent=3%>Progenie de Guerreros Tiránidos</indent>\n• <indent=3%>Guerreros Tiránidos</indent>"
+  ],
+  "res_ork_unitcostreduction_prod2_1_description": [
+   "b9da5531",
+   "Reduce los costes de producción de las unidades de los Nidos de Progenie."
+  ],
+  "res_ork_veterancy_basicboys_1_description": [
+   "a092a43e",
+   "Estas unidades empiezan con nivel de veteranía 1 al producirse:\n• <indent=3%>Hormagantes</indent>\n• <indent=3%>Termagantes</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_battlecry_content": [
+   "4a6cf501",
+   "Aumenta el daño que infligen las unidades dentro del alcance durante un tiempo."
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_damagereduction_content": [
+   "0052fad4",
+   "Reduce el daño de vehículos que reciben estas unidades:\n• <indent=3%>Genestealers</indent>\n• <indent=3%>Mantifex</indent>\n• <indent=3%>Esporas Mina</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_generatewaaagh_content": [
+   "45b1db5a",
+   "• <indent=3%>Reduce todo el daño que infligen los enemigos durante un tiempo</indent>\n• <indent=3%>Afecta a los enemigos dentro del alcance</indent>\n• <indent=3%>Matar enemigos dentro del alcance reduce el tiempo de reutilización de esta habilidad</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_rage_buff_content": [
+   "4a6cf501",
+   "Aumenta el daño que infligen las unidades dentro del alcance durante un tiempo."
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_spawn_bombsquig_content": [
+   "bae80ee7",
+   "Despliega 2 grupos de Esporas Mina cerca del comandante."
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_squigbite_content": [
+   "e167b6c6",
+   "El Viejo Un Ojo intenta devorar a la unidad objetivo, inflige daño y restaura salud si el objetivo era biológico."
+  ],
+  "tooltip_abi_ork_bbossuniq_battlecry_content": [
+   "4a6cf501",
+   "Aumenta el daño que infligen las unidades dentro del alcance durante un tiempo."
+  ],
+  "tooltip_abi_ork_bbossuniq_bombsquig_spawn_content": [
+   "4cda4cc5",
+   "Despliega un grupo de Esporas Mina cerca del comandante."
+  ],
+  "tooltip_abi_ork_bbossuniq_global_offense_buff_content": [
+   "0052fad4",
+   "Reduce el daño de vehículos que reciben estas unidades:\n• <indent=3%>Genestealers</indent>\n• <indent=3%>Mantifex</indent>\n• <indent=3%>Esporas Mina</indent>"
+  ],
+  "tooltip_abi_ork_bbossuniq_meleeaoe_attack_title": [
+   "e33b6108",
+   "Garras arremolinadas"
+  ],
+  "tooltip_abi_ork_bbossuniq_waaaghcry_content": [
+   "4a6cf501",
+   "Aumenta el daño que infligen las unidades dentro del alcance durante un tiempo."
+  ],
+  "tooltip_abi_ork_general_grenade_throw_title": [
+   "dbe9a6d0",
+   "Saco de esporas"
+  ],
+  "tooltip_abi_ork_warbossuniq_attach_buff_content": [
+   "2993af9d",
+   "Aumenta la salud máxima, la obtención de EXP y el daño que inflige la unidad incorporada."
+  ],
+  "tooltip_abi_ork_warbossuniq_attach_character_content": [
+   "2993af9d",
+   "Aumenta la salud máxima, la obtención de EXP y el daño que inflige la unidad incorporada."
+  ],
+  "tooltip_abi_ork_warbossuniq_bulletstorm_attack_new_title": [
+   "0cd91659",
+   "Granizo viviente"
+  ],
+  "tooltip_abi_ork_warbossuniq_bulletstorm_attack_title": [
+   "0cd91659",
+   "Granizo viviente"
+  ],
+  "tooltip_abi_ork_warbossuniq_rokdrop_content": [
+   "fc94df51",
+   "• <indent=3%>Lanza una espora micética sobre la ubicación objetivo e inflige daño en área</indent>\n• <indent=3%>Puede desplegar unidades Tiránidas aleatorias</indent>\n• <indent=3%>Las unidades desplegadas así no se recuperan al morir</indent>"
+  ],
+  "tooltip_abi_ork_warbossuniq_rokdrop_title": [
+   "67637360",
+   "Lanzamiento de espora micética"
+  ],
+  "tooltip_missing_waaagh": [
+   "e7085a2e",
+   "No hay suficiente biomasa"
+  ],
+  "tooltip_ork_stratagem_container_title": [
+   "77a74867",
+   "Estratagemas Tiránidas"
+  ],
+  "tooltip_strat_ork_attack_bombsquig_content": [
+   "b989efb5",
+   "Despliega varias Esporas Mina incontrolables en la ubicación objetivo."
+  ],
+  "tooltip_strat_ork_attack_bombsquig_title": [
+   "c8c9c4ca",
+   "Estampida de Esporas Mina"
+  ],
+  "tooltip_strat_ork_attack_rokdrop_content": [
+   "d1e09473",
+   "Lanza una espora micética desde la nave enjambre sobre la ubicación objetivo, inflige daño en área y despliega unidades Tiránidas aleatorias."
+  ],
+  "tooltip_strat_ork_attack_rokdrop_title": [
+   "67637360",
+   "Lanzamiento de espora micética"
+  ],
+  "tooltip_strat_ork_buff_bannerovercharge_content": [
+   "9892e9e4",
+   "• <indent=3%>Aumenta la velocidad de ataque y el daño que infligen todas las unidades y estructuras durante un tiempo</indent>\n• <indent=3%>El efecto aumenta cerca de las Agujas Sinápticas</indent>"
+  ],
+  "tooltip_strat_ork_buff_bannerovercharge_title": [
+   "6bab6f11",
+   "Desatar la Mente Enjambre"
+  ],
+  "tooltip_strat_ork_reinforce_beastboy_content": [
+   "70512538",
+   "Despliega una unidad de Genestealers en la ubicación objetivo."
+  ],
+  "tooltip_strat_ork_reinforce_beastrider_content": [
+   "75d37c12",
+   "Despliega una unidad de Mantifex en la ubicación objetivo."
+  ],
+  "unit_ork_bbosssquiguniq_kustomshoota_description": [
+   "85c0092f",
+   "Señor de la Horda"
+  ],
+  "unit_ork_choppaboy_choppa_default_description": [
+   "9145f336",
+   "• <indent=3%>Competente contra infantería</indent>\n• <indent=3%>Resistencia baja</indent>\n• <indent=3%>Gratis con la biomasa al máximo</indent>"
+  ],
+  "unit_ork_gretchin_knife_default_name": [
+   "3f041ed7",
+   "Devoradores"
+  ],
+  "unit_ork_shootaboy_shoota_default_description": [
+   "9145f336",
+   "• <indent=3%>Competente contra infantería</indent>\n• <indent=3%>Resistencia baja</indent>\n• <indent=3%>Gratis con la biomasa al máximo</indent>"
+  ],
+  "unit_ork_targetdummy_default_name": [
+   "b77dd972",
+   "Cadáver Tiránido"
+  ],
+  "upg_ork_bbosssquiguniq_battlecry_description": [
+   "e6f40b7e",
+   "Aumenta el daño que infligen las unidades dentro del alcance durante un tiempo."
+  ],
+  "upg_ork_bbosssquiguniq_bombsquig_ability_description": [
+   "bae80ee7",
+   "Despliega 2 grupos de Esporas Mina cerca del comandante."
+  ],
+  "upg_ork_bbosssquiguniq_damagereduction_description": [
+   "0052fad4",
+   "Reduce el daño de vehículos que reciben estas unidades:\n• <indent=3%>Genestealers</indent>\n• <indent=3%>Mantifex</indent>\n• <indent=3%>Esporas Mina</indent>"
+  ],
+  "upg_ork_bbosssquiguniq_generatewaaagh_description": [
+   "45b1db5a",
+   "• <indent=3%>Reduce todo el daño que infligen los enemigos durante un tiempo</indent>\n• <indent=3%>Afecta a los enemigos dentro del alcance</indent>\n• <indent=3%>Matar enemigos dentro del alcance reduce el tiempo de reutilización de esta habilidad</indent>"
+  ],
+  "upg_ork_bbosssquiguniq_rage_buff_description": [
+   "e6f40b7e",
+   "Aumenta el daño que infligen las unidades dentro del alcance durante un tiempo."
+  ],
+  "upg_ork_bbosssquiguniq_spawn_bombsquig_description": [
+   "bae80ee7",
+   "Despliega 2 grupos de Esporas Mina cerca del comandante."
+  ],
+  "upg_ork_bbosssquiguniq_squigbite_description": [
+   "e167b6c6",
+   "El Viejo Un Ojo intenta devorar a la unidad objetivo, inflige daño y restaura salud si el objetivo era biológico."
+  ],
+  "upg_ork_bbossuniq_bombsquig_ability_description": [
+   "4cda4cc5",
+   "Despliega un grupo de Esporas Mina cerca del comandante."
+  ],
+  "upg_ork_bbossuniq_damagereduction_description": [
+   "0052fad4",
+   "Reduce el daño de vehículos que reciben estas unidades:\n• <indent=3%>Genestealers</indent>\n• <indent=3%>Mantifex</indent>\n• <indent=3%>Esporas Mina</indent>"
+  ],
+  "upg_ork_bbossuniq_rage_buff_description": [
+   "e6f40b7e",
+   "Aumenta el daño que infligen las unidades dentro del alcance durante un tiempo."
+  ],
+  "upg_ork_bbossuniq_weapon_meleeswing_description": [
+   "8063c74b",
+   "• <indent=3%>Mejora el arma predeterminada</indent>\n• <indent=3%>Competente contra la mayoría de los objetivos</indent>\n\nOtorga la habilidad:\n• <indent=3%><b>Garras arremolinadas</b></indent>"
+  ],
+  "upg_ork_boy_nob_description": [
+   "c972769f",
+   "• <indent=3%>Añade un miembro a esta unidad</indent>\n• <indent=3%>Aumenta todo el daño infligido</indent>\n\nOtorga la habilidad:\n• <indent=3%><b>Saco de esporas</b></indent>"
+  ],
+  "upg_ork_deffdread_megablasta_name": [
+   "320776e3",
+   "Sacos de bioplasma"
+  ],
+  "upg_ork_deffdread_rokkit_name": [
+   "8a212cca",
+   "Cañones estranguladores"
+  ],
+  "upg_ork_listeningpost_name": [
+   "60bbc2c5",
+   "Torre Capilar I"
+  ],
+  "upg_ork_listeningpost_upgrade1_name": [
+   "0b0c7302",
+   "Torre Capilar II"
+  ],
+  "upg_ork_listeningpost_upgrade2_name": [
+   "07b7f571",
+   "Torre Capilar III"
+  ],
+  "upg_ork_meganob_kombirokkit_name": [
+   "a6da5d19",
+   "Combicañón estrangulador"
+  ],
+  "upg_ork_powergenerator1_name": [
+   "c7f1ff23",
+   "Pozo de Digestión"
+  ],
+  "upg_ork_powergenerator2_name": [
+   "c7f1ff23",
+   "Pozo de Digestión"
+  ],
+  "upg_ork_powergenerator3_name": [
+   "c7f1ff23",
+   "Pozo de Digestión"
+  ],
+  "upg_ork_shootaboy_bigshoota_name": [
+   "e73af57b",
+   "Lanzaespinas"
+  ],
+  "upg_ork_warbossuniq_attach_buff_description": [
+   "cd26efe7",
+   "Aumenta la salud máxima, la obtención de EXP y el daño infligido de la unidad incorporada."
+  ],
+  "upg_ork_warbossuniq_weapon_default_name": [
+   "e73af57b",
+   "Lanzaespinas"
+  ],
+  "upg_ork_warbossuniq_weapon_kustom_name": [
+   "7cc7c530",
+   "Saco de bioplasma"
+  ],
+  "upg_ork_warbossuniq_weapon_twin_description": [
+   "93a5921f",
+   "• <indent=3%>Mejora el arma predeterminada</indent>\n• <indent=3%>Demoledor contra infantería</indent>\n\nOtorga la habilidad:\n• <indent=3%><b>Granizo viviente</b></indent>"
+  ],
+  "upg_ork_warbossuniq_weapon_twin_name": [
+   "ba35f7b7",
+   "Lanzaespinas doble"
+  ]
+ }
+}

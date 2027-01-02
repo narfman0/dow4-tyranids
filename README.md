@@ -82,6 +82,13 @@ Hormagaunts in the red and black of Hive Fleet Moloch, with the build menu and L
 
 ![Tyranids fighting over a capture point](docs/battle.jpg)
 
+## Languages
+
+After version 0.9.1 the faction follows the language of the game's texts: English, German, French, Italian,
+Spanish, Polish, Brazilian Portuguese, Russian, Turkish, Japanese, Korean, Simplified and Traditional Chinese. Voices are English. The translations (`pack/lang/`) are machine-made.
+Corrections are welcome, as an issue or a pull request:
+[how to change one](https://github.com/narfman0/dow4-factions/blob/main/docs/pack-authoring.md#other-languages).
+
 ## Making the art again
 
 For work on the pack, not for playing: with this repository and `dow4-factions` side by side, `python better_models.py --build-only` makes the models, pictures and voices in `out/override` from an installed Retribution (Python 3.10+, NumPy, UnityPy, Pillow 11.2 or newer; no Blender). `--check` says what it finds. The Norn Emissary's sculpt is not in Retribution and not in this repository: without it the finished model from the download stays.

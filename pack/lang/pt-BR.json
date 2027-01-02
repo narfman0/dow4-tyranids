@@ -1,0 +1,649 @@
+{
+ "_comment": "Translation into pt-BR, made by machine; corrections are welcome. See docs/pack-authoring.md of dow4-factions, \"Other languages\".",
+ "own": {
+  "Tyranids": "Tyranids",
+  "Hive Tyrant": "Tirano da Colmeia",
+  "Synapse beast commanding the swarm; the swarm feeds on Biomass.": "Fera sináptica que comanda o enxame; o enxame se alimenta de Biomassa.",
+  "Broodlord": "Lorde da Ninhada",
+  "Genestealer patriarch.": "Patriarca dos Genestealers.",
+  "Swarmlord": "Senhor do Enxame",
+  "The Hive Mind's general.": "O general da Mente Coletiva.",
+  "Neurothrope": "Neurotropo",
+  "Psychic synapse node of the swarm.": "Nodo de sinapse psíquica do enxame.",
+  "Biomass": "Biomassa",
+  "Norn Emissary": "Emissário Norn",
+  "Giant Melee Monster": "Monstro Gigante Corpo a Corpo",
+  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Rompe armaduras em corpo a corpo</indent>\n• <indent=3%>Durabilidade muito alta</indent>\n• <indent=3%>Lento, sem ataque à distância</indent>",
+  "Monstrous Talons": "Garras Monstruosas",
+  "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>": "• <indent=3%>Forte contra veículos e monstros</indent>\n• <indent=3%>Alta perfuração de armadura</indent>\n• <indent=3%>Apenas corpo a corpo</indent>",
+  "Singular Purpose": "Propósito Singular",
+  "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.": "Dilacera o inimigo designado, matando um integrante e recuperando PV se ele estava vivo. Em vez disso, causa dano a máquinas.",
+  "Tyrant Guard": "Guarda do Tirano",
+  "Protective Melee Infantry": "Protetores Corpo a Corpo",
+  "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Protege unidades próximas</indent>\n• <indent=3%>Durabilidade muito alta</indent>\n• <indent=3%>Lento, sem ataque à distância</indent>",
+  "Tyranid Warriors (Talons)": "Guerreiros Tyranid (Garras)",
+  "Melee Shock Infantry": "Tropa de Choque Corpo a Corpo",
+  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Eficaz contra infantaria pesada</indent>\n• <indent=3%>Alta mobilidade</indent>\n• <indent=3%>Sem ataque à distância</indent>",
+  "Guardian Organism": "Organismo Guardião",
+  "Tyranids in range take less damage for a duration.": "Tyranids ao alcance sofrem menos dano por um tempo.",
+  "Adrenal Surge": "Surto de Adrenalina",
+  "Moves faster and deals more damage for a duration.": "Move-se mais rápido e causa mais dano por um tempo.",
+  "Increases Armour for Tyranid infantry except Raveners, Tyranid Warriors and Tyrant Guard.": "Aumenta a Armadura da infantaria Tyranid, exceto Vorazes, Guerreiros Tyranid e Guarda do Tirano.",
+  "Increases maximum HP for Barbed Strangler Carnifexes.": "Aumenta os PV máximos dos Carnifex com Estrangulador Farpado.",
+  "Increases Armour for Hormagaunts.": "Aumenta a Armadura dos Hormagaunts.",
+  "Increases HP regain rate for monsters while out of combat.": "Aumenta a taxa de recuperação de PV dos monstros fora de combate.",
+  "• <indent=3%>Produces monsters</indent>\n• <indent=3%>Provides research</indent>\n• <indent=3%>Armed with Spine Launchers</indent>": "• <indent=3%>Produz monstros</indent>\n• <indent=3%>Provê pesquisa</indent>\n• <indent=3%>Armada com Lança-espinhos</indent>",
+  "Increases Armour for Carnifexes, Barbed Strangler Carnifexes and the Ravener Alpha.": "Aumenta a Armadura dos Carnifex, dos Carnifex com Estrangulador Farpado e do Voraz Alfa.",
+  "Leaping Assault": "Assalto Saltador",
+  "Retired brood": "Ninhada aposentada",
+  "Shrill Cry": "Grito Estridente",
+  "Reduce all damage dealt by enemies in range for a duration.": "Reduz todo o dano causado por inimigos ao alcance por um tempo.",
+  "Larger Brood": "Ninhada Maior",
+  "Teeming Brood": "Ninhada Fervilhante",
+  "Restless Brood": "Ninhada Inquieta",
+  "Lost Termagants are replaced over time, free of charge.": "Termagants perdidos são repostos ao longo do tempo, sem custo.",
+  "Leap to target location, ignoring obstacles and dealing damage on landing.": "Salta até o local designado, ignorando obstáculos e causando dano ao pousar.",
+  "Tearing Frenzy": "Frenesi Dilacerante",
+  "Attacks faster and cuts deeper into armour for a duration.": "Ataca mais rápido e perfura mais a armadura por um tempo.",
+  "Synaptic Web": "Teia Sináptica",
+  "Tyranids nearby deal more damage and take less.": "Tyranids próximos causam mais dano e sofrem menos.",
+  "Burrow": "Escavar",
+  "Dig in and come up at target location in range.": "Enterra-se e emerge em um local designado ao alcance.",
+  "Mind Lance": "Lança Mental",
+  "Launch a psychic attack at target enemy, dealing heavy damage.": "Lança um ataque psíquico contra o inimigo designado, causando grande dano.",
+  "Battering Charge": "Investida Demolidora",
+  "Charge towards target location, dealing damage to enemies hit and knocking them down.": "Investe contra o local designado, causando dano aos inimigos atingidos e derrubando-os.",
+  "Birth Spore Mines": "Gerar Minas de Esporos",
+  "Deploy a group of Spore Mines near this unit.": "Mobiliza um grupo de Minas de Esporos perto desta unidade.",
+  "Scent Trail": "Rastro de Odor",
+  "Tyranids in range move faster and deal more damage for a duration.": "Tyranids ao alcance movem-se mais rápido e causam mais dano por um tempo.",
+  "Static Discharge": "Descarga Estática",
+  "Damage all enemies in range and stun vehicles for a duration.": "Causa dano a todos os inimigos ao alcance e atordoa veículos por um tempo.",
+  "Undermining Charge": "Investida Subterrânea",
+  "Hive Will": "Vontade da Colmeia",
+  "Mind Shriek": "Guincho Mental",
+  "Unseen Approach": "Aproximação Oculta",
+  "Vanish and appear at target location in range.": "Desaparece e ressurge em um local designado ao alcance.",
+  "Brood Fury": "Fúria da Ninhada",
+  "Increase damage dealt by units in range for a duration.": "Aumenta o dano causado por unidades ao alcance por um tempo.",
+  "Mind Storm": "Tempestade Mental",
+  "Launch a psychic attack at target location, dealing area damage.": "Lança um ataque psíquico no local designado, causando dano em área.",
+  "Brood Leader": "Líder da Ninhada",
+  "• <indent=3%>Adds a larger creature to this unit</indent>\n• <indent=3%>Increases all damage dealt</indent>\n\nGrants ability:\n• <indent=3%><b>Leaping Assault</b></indent>": "• <indent=3%>Acrescenta uma criatura maior a esta unidade</indent>\n• <indent=3%>Aumenta todo o dano causado</indent>\n\nConcede a habilidade:\n• <indent=3%><b>Assalto Saltador</b></indent>",
+  "• <indent=3%>Adds a larger creature to this unit</indent>\n• <indent=3%>Increases all damage dealt</indent>\n\nGrants ability:\n• <indent=3%><b>Spore Sac</b></indent>": "• <indent=3%>Acrescenta uma criatura maior a esta unidade</indent>\n• <indent=3%>Aumenta todo o dano causado</indent>\n\nConcede a habilidade:\n• <indent=3%><b>Bolsa de Esporos</b></indent>",
+  "Spore Sac": "Bolsa de Esporos",
+  "Throw a bursting spore sac at target enemy, dealing area damage. Ignores cover.": "Arremessa uma bolsa de esporos explosiva no inimigo designado, causando dano em área. Ignora cobertura.",
+  "Knit Flesh": "Recompor Carne",
+  "Restore health to a large creature or a structure over time.": "Restaura os PV de uma criatura grande ou de uma estrutura ao longo do tempo.",
+  "Living Hail": "Chuva Viva",
+  "Fire a hail of living shot at target location, dealing area damage.": "Dispara uma chuva de projéteis vivos no local designado, causando dano em área.",
+  "Living Shield": "Escudo Vivo",
+  "Scything Sweep": "Varredura de Foices",
+  "Run Them Down": "Caçar os Fugitivos",
+  "Guiding Mind": "Mente Orientadora",
+  "Whirling Claws": "Garras Giratórias",
+  "Crushing Grip": "Aperto Esmagador",
+  "Brood Bond": "Vínculo da Ninhada",
+  "Hunt as One": "Caçar como Um Só",
+  "Rising Frenzy": "Frenesi Crescente",
+  "Numbing Roar": "Rugido Entorpecente",
+  "Devour": "Devorar",
+  "Tear into target enemy, dealing damage and restoring health if it was alive.": "Dilacera o inimigo designado, causando dano e recuperando PV se ele estava vivo.",
+  "Deploy 2 groups of Spore Mines near the Commander.": "Mobiliza 2 grupos de Minas de Esporos perto do Comandante.",
+  "Hardened Broods": "Ninhadas Endurecidas",
+  "Genestealers, Raveners and Spore Mines take less damage from vehicles.": "Genestealers, Vorazes e Minas de Esporos sofrem menos dano de veículos.",
+  "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>Combatente corpo a corpo de alta durabilidade</indent>\n• <indent=3%>Eficaz a qualquer distância</indent>\n• <indent=3%>Impele unidades aliadas</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>Eficaz em combate corpo a corpo</indent>\n• <indent=3%>Alta mobilidade</indent>\n• <indent=3%>Pode escavar até outro lugar</indent>",
+  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Pode curar criaturas grandes e estruturas</indent>\n• <indent=3%>Ineficaz em combate</indent>\n• <indent=3%>Durabilidade muito baixa</indent>",
+  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Acelera unidades aliadas</indent>\n• <indent=3%>Eficaz à curta distância</indent>\n• <indent=3%>Durabilidade moderada</indent>",
+  "Melee Infantry": "Infantaria Corpo a Corpo",
+  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>Eficaz contra infantaria</indent>\n• <indent=3%>Baixa durabilidade</indent>\n• <indent=3%>Pode saltar sobre o inimigo</indent>",
+  "Tyranid Commander": "Comandante Tyranid",
+  "Termagants": "Termagants",
+  "Hormagaunts": "Hormagaunts",
+  "Rippers": "Dilaceradores",
+  "Genestealers": "Genestealers",
+  "Tyranid Warrior Brood": "Ninhada de Guerreiros Tyranid",
+  "Raveners": "Vorazes",
+  "Carnifex": "Carnifex",
+  "Barbed Strangler Carnifex": "Carnifex com Estrangulador Farpado",
+  "All-Purpose Monster": "Monstro Polivalente",
+  "Anti-Armour Monster": "Monstro Antiarmadura",
+  "Ravener Alpha": "Voraz Alfa",
+  "Increase to further unlock the Tyranid arsenal. Biomass comes from what the swarm devours: every enemy model, vehicle, building and commander your units kill. Building Synapse Spires adds more.": "Aumente para desbloquear mais do arsenal Tyranid. A Biomassa vem do que o enxame devora: cada integrante, veículo, construção e comandante inimigo que suas unidades matam. Construir Pináculos Sinápticos fornece mais.",
+  "Old One Eye": "Velho Caolho",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>Slow</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>Eficaz em combate corpo a corpo</indent>\n• <indent=3%>Lento</indent>\n• <indent=3%>Durabilidade muito alta</indent>",
+  "Spore Mines": "Minas de Esporos",
+  "Melee Monster": "Monstro Corpo a Corpo",
+  "• <indent=3%>Tears apart vehicles and monsters in melee</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Despedaça veículos e monstros em corpo a corpo</indent>\n• <indent=3%>Sem ataque à distância</indent>\n• <indent=3%>Alta durabilidade</indent>",
+  "Crushing Claws": "Garras Esmagadoras",
+  "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>": "• <indent=3%>Forte em corpo a corpo contra veículos e monstros</indent>\n• <indent=3%>Substitui a arma à distância</indent>",
+  "Tyranid Warriors": "Guerreiros Tyranid",
+  "Lictor": "Lictor",
+  "Zoanthropes": "Zoantropos",
+  "Hive Node": "Nodo da Colmeia",
+  "Synapse Spire": "Pináculo Sináptico",
+  "Bio-Artillery Node": "Nodo de Bioartilharia",
+  "Capillary Tower I": "Torre Capilar I",
+  "Capillary Tower II": "Torre Capilar II",
+  "Capillary Tower III": "Torre Capilar III",
+  "Digestion Pool": "Poço de Digestão",
+  "Spawning Pool": "Poço de Desova",
+  "Brood Nest": "Ninho da Ninhada",
+  "Hive Cyst": "Cisto da Colmeia",
+  "Evolution Chamber": "Câmara de Evolução",
+  "Ripper Burrow": "Toca de Dilaceradores",
+  "Ravener Tunnel": "Túnel de Vorazes",
+  "Chitin Barricade": "Barricada de Quitina",
+  "Chitin Gate": "Portão de Quitina",
+  "Regeneration Sac": "Bolsa de Regeneração",
+  "Tyranid Stratagems unlock as Biomass grows. It comes from every enemy the swarm kills and from building Synapse Spires.": "Os Estratagemas dos Tyranids são desbloqueados conforme a Biomassa cresce. Ela vem de cada inimigo que o enxame mata e da construção de Pináculos Sinápticos.",
+  "Build Synapse Spires or kill enemies": "Construa Pináculos Sinápticos ou mate inimigos",
+  "Objective Available": "Objetivo disponível",
+  "No effect for Tyranids: Biomass comes from kills, not from damage dealt.": "Sem efeito para os Tyranids: a Biomassa vem das mortes, não do dano causado.",
+  "Increases healing speed for Rippers.": "Aumenta a velocidade de cura dos Dilaceradores.",
+  "$speaker_ork_battlevoice$The swarm feeds!": "$speaker_ork_battlevoice$O enxame se alimenta!",
+  "$speaker_ork_battlevoice$The swarm grows!": "$speaker_ork_battlevoice$O enxame cresce!",
+  "$speaker_ork_battlevoice$The swarm devours all!": "$speaker_ork_battlevoice$O enxame devora tudo!",
+  "$speaker_beastboss$Nothing will stop the swarm!": "$speaker_beastboss$Nada vai deter o enxame!",
+  "Ravener Alpha emergence site": "Local de emersão do Voraz Alfa",
+  "Utility Infantry": "Infantaria Utilitária",
+  "Bone Sabre and Devourer": "Sabre de Osso/Devorador",
+  "Frugal Warriors": "Guerreiros Frugais",
+  "Twin Bone Sabres": "Sabres de Osso Duplos",
+  "Bone Cleaver": "Cutelo de Osso",
+  "Bone Sabre": "Sabre de Osso",
+  "Efficient Growth": "Crescimento Eficiente",
+  "Teeming Pools": "Poços Fervilhantes",
+  "Scything Talon": "Garra-foice",
+  "Headlong Charge": "Investida Desenfreada",
+  "Thickened Carapace": "Carapaça Espessa",
+  "Devourer": "Devorador",
+  "Crushing Claw": "Garra Esmagadora",
+  "Rapid Gestation": "Gestação Rápida",
+  "Swift Raveners": "Vorazes Ligeiros",
+  "Frugal Broods": "Ninhadas Frugais",
+  "Venom Cannon": "Canhão de Veneno",
+  "Spreading Vigour": "Vigor Alastrante",
+  "Rupture Cannon": "Canhão de Ruptura",
+  "Rending Claws": "Garras Dilacerantes",
+  "Unleash the Hive Mind": "Desencadear a Mente Coletiva",
+  "Twin Devourers": "Devoradores Duplos",
+  "Hardened Chitin": "Quitina Endurecida",
+  "Ravener Emergence": "Emersão dos Vorazes",
+  "Seasoned Strains": "Cepas Experientes",
+  "Genestealer Infestation": "Infestação de Genestealers",
+  "Bio-plasma": "Bioplasma",
+  "Acid Burner": "Queimador de Ácido",
+  "Sharpened Talons": "Garras Afiadas",
+  "Layered Carapace": "Carapaça em Camadas",
+  "Mycetic Spore Drop": "Queda de Esporo Micético",
+  "Spitter": "Cuspidor",
+  "Spore Launcher": "Lança-esporos",
+  "Barbed Strangler": "Estrangulador Farpado",
+  "Thick Hides": "Couros Grossos",
+  "Regeneration": "Regeneração",
+  "Spore Mine Drift": "Deriva de Minas de Esporos",
+  "Piercing Claws": "Garras Perfurantes",
+  "Endless Swarm": "Enxame Sem Fim",
+  "Tireless Rippers": "Dilaceradores Incansáveis",
+  "Dense Tissue": "Tecido Denso",
+  "Potent Bio-acid": "Bioácido Potente",
+  "Acid Maw": "Bocarra Ácida",
+  "Flamespurt": "Jorro de Chamas",
+  "Barbed Spines": "Espinhos Farpados",
+  "Bio-acid Volley": "Salva de Bioácido",
+  "Strangler Cannon": "Canhão Estrangulador",
+  "Impaler Cannon": "Canhão Empalador",
+  "Unbroken Synapse": "Sinapse Inquebrantável",
+  "Toxin Sacs": "Bolsas de Toxina",
+  "Digestion Pool I": "Poço de Digestão I",
+  "Digestion Pool II": "Poço de Digestão II",
+  "Digestion Pool III": "Poço de Digestão III",
+  "Greater Hunger": "Fome Maior",
+  "Hive Memory": "Memória da Colmeia",
+  "Power Node": "Nodo Elétrico",
+  "Leviathan": "Leviatã",
+  "Moloch": "Moloch",
+  "Behemoth": "Behemoth",
+  "Daedalus": "Daedalus",
+  "Giger": "Giger",
+  "Harbinger": "Arauto",
+  "Hargax": "Hargax",
+  "Kraken": "Kraken",
+  "Titan": "Titã",
+  "Termagant": "Termagant",
+  "Hormagaunt": "Hormagaunt",
+  "Genestealer": "Genestealer",
+  "Tyranid Warrior": "Guerreiro Tyranid",
+  "Tyranid Warrior (Talons)": "Guerreiro Tyranid (Garras)",
+  "Zoanthrope": "Zoantropo",
+  "Ripper Swarm": "Enxame de Dilaceradores",
+  "Ravener": "Voraz",
+  "Carnifex (Crushing Claws)": "Carnifex (Garras Esmagadoras)",
+  "Headquarters": "Quartel-general",
+  "Troophive": "Colmeia de Tropas",
+  "Stealerhive": "Colmeia de Genestealers",
+  "Heavyhive": "Colmeia Pesada",
+  "Warriorhive": "Colmeia de Guerreiros",
+  "Capillarytower": "Torre Capilar",
+  "Magmavent": "Fenda de Magma",
+  "Capillary Vein": "Veia Capilar",
+  "Sporechimney": "Chaminé de Esporos",
+  "Improved Nest": "Ninho Aprimorado",
+  "Elitehive": "Colmeia de Elite",
+  "Reclamationpool": "Poço de Recuperação",
+  "Relichive": "Colmeia de Relíquias",
+  "Hive Nest": "Ninho da Colmeia"
+ },
+ "borrowed": {
+  "bdg_ork_banner_s1_description": [
+   "633ab754",
+   "• <indent=3%>Aumenta a Biomassa ao construir</indent>\n• <indent=3%>Armada com um Lança-espinhos</indent>\n• <indent=3%>Baixa durabilidade</indent>"
+  ],
+  "bdg_ork_listeningpost_s1_description": [
+   "56b8e430",
+   "• <indent=3%>Provê Requisições</indent>\n• <indent=3%>Impede a captura por inimigos</indent>\n• <indent=3%>Armada com um Lança-espinhos</indent>"
+  ],
+  "bdg_ork_listeningpost_s2_description": [
+   "214bf900",
+   "• <indent=3%>Provê Requisições</indent>\n• <indent=3%>Impede a captura por inimigos</indent>\n• <indent=3%>Armada com um Canhão Estrangulador</indent>"
+  ],
+  "bdg_ork_listeningpost_s3_description": [
+   "fb7436b8",
+   "• <indent=3%>Provê Requisições</indent>\n• <indent=3%>Impede a captura por inimigos</indent>\n• <indent=3%>Armada com um Biocanhão</indent>"
+  ],
+  "bdg_ork_production1_s1_description": [
+   "bd253efc",
+   "• <indent=3%>Produz infantaria</indent>\n• <indent=3%>Provê pesquisa</indent>\n• <indent=3%>Armada com um Lança-espinhos</indent>"
+  ],
+  "bdg_ork_production2_s1_description": [
+   "afad41ee",
+   "• <indent=3%>Produz Genestealers e Vorazes</indent>\n• <indent=3%>Provê pesquisa</indent>\n• <indent=3%>Armada com um Lança-espinhos</indent>"
+  ],
+  "bdg_ork_production3_s1_description": [
+   "99572398",
+   "• <indent=3%>Produz veículos</indent>\n• <indent=3%>Provê pesquisa</indent>\n• <indent=3%>Armada com Lança-espinhos</indent>"
+  ],
+  "bdg_ork_squighut_s1_description": [
+   "e940f09f",
+   "• <indent=3%>Mobiliza Minas de Esporos</indent>\n• <indent=3%>Eficaz contra veículos</indent>\n• <indent=3%>Grande tempo de recarga</indent>"
+  ],
+  "bdg_ork_workshop_s1_description": [
+   "85f82279",
+   "• <indent=3%>Provê pesquisa</indent>\n• <indent=3%>Armada com Lança-espinhos</indent>\n• <indent=3%>Armada com uma Bolsa de Bioplasma</indent>"
+  ],
+  "context_menu_tooltip_waaagh_generation_multiplier_buff_label": [
+   "65940e5b",
+   "Ganho de Biomassa"
+  ],
+  "graph_y_label_income_waaagh": [
+   "d8844001",
+   "Biomassa Obtida"
+  ],
+  "match_result_graph_tab_waaagh_income": [
+   "65940e5b",
+   "Ganho de Biomassa"
+  ],
+  "rec_ork_build_banner": [
+   "0340e82a",
+   "Biomassa insuficiente"
+  ],
+  "rec_ork_build_more_production1_plain": [
+   "6e235959",
+   "Construa mais Poços de Desova para produzir unidades em paralelo"
+  ],
+  "rec_ork_build_more_production2": [
+   "eadc4002",
+   "Produza Genestealers mais rápido"
+  ],
+  "rec_ork_build_more_production2_plain": [
+   "18d3c48d",
+   "Construa mais Ninhos da Ninhada para produzir unidades em paralelo"
+  ],
+  "rec_ork_build_production1": [
+   "324ede96",
+   "Construa um Poço de Desova"
+  ],
+  "rec_ork_build_production2": [
+   "c81ad64c",
+   "Construa um Ninho da Ninhada"
+  ],
+  "rec_ork_build_production2_plain": [
+   "e8140aa1",
+   "Construa para produzir Genestealers e Vorazes"
+  ],
+  "rec_ork_build_production3": [
+   "fdbdac1d",
+   "Construa um Cisto da Colmeia"
+  ],
+  "rec_ork_build_workshop": [
+   "89e29b1b",
+   "Construa uma Câmara de Evolução"
+  ],
+  "rec_ork_research_production1": [
+   "20de6c2f",
+   "Pesquisa disponível: Poço de Desova"
+  ],
+  "rec_ork_research_production2": [
+   "7572b62b",
+   "Pesquisa disponível: Ninho da Ninhada"
+  ],
+  "rec_ork_research_production3": [
+   "a6b48128",
+   "Pesquisa disponível: Cisto da Colmeia"
+  ],
+  "rec_ork_research_workshop": [
+   "55121b5a",
+   "Pesquisa disponível: Câmara de Evolução"
+  ],
+  "res_ork_beastsnaggas_ap_1_description": [
+   "401e29a5",
+   "Aumenta a Perfuração de Armadura das seguintes unidades:\n• <indent=3%>Genestealers</indent>\n• <indent=3%>Vorazes</indent>"
+  ],
+  "res_ork_boost_infantry_armor_1_description": [
+   "2c8189eb",
+   "Aumenta a Armadura de toda a infantaria Tyranid.\n\nNão se aplica a:\n• <indent=3%>Vorazes</indent>\n• <indent=3%>Guerreiros Tyranid</indent>\n• <indent=3%>Morterocópteros</indent>"
+  ],
+  "res_ork_boost_waaagh_1_description": [
+   "2070fc70",
+   "Aumenta o ganho de Biomassa ao causar dano a inimigos."
+  ],
+  "res_ork_boost_waaagh_1_name": [
+   "8dffe420",
+   "Biomassa Maior"
+  ],
+  "res_ork_choppa_toughness_1_description": [
+   "e3080371",
+   "Aumenta a Armadura das seguintes unidades:\n• <indent=3%>Hormagaunts</indent>\n• <indent=3%>Assaltadôz</indent>"
+  ],
+  "res_ork_construction_price_reduced_1_description": [
+   "a3a581f5",
+   "Reduz o custo de construção de todas as estruturas.\n\nNão se aplica a:\n• <indent=3%>Voraz Alfa</indent>"
+  ],
+  "res_ork_freebasic_speed_1_description": [
+   "05885bd3",
+   "Reduz o tempo de produção das seguintes unidades:\n• <indent=3%>Hormagaunts</indent>\n• <indent=3%>Termagants</indent>"
+  ],
+  "res_ork_gretchin_repair_1_description": [
+   "b789b36a",
+   "Aumenta a velocidade de reparo das seguintes unidades:\n• <indent=3%>Dilaceradores</indent>\n• <indent=3%>Lictors</indent>"
+  ],
+  "res_ork_gunwagon_health_1_description": [
+   "c8a2f36a",
+   "Aumenta os PV máximos dos Carnifex com Estrangulador Farpado."
+  ],
+  "res_ork_mekvehicles_armor_1_description": [
+   "10911350",
+   "Aumenta a Armadura das seguintes unidades:\n• <indent=3%>Morterocópteros</indent>\n• <indent=3%>Carnifex</indent>\n• <indent=3%>Carnifex com Estrangulador Farpado</indent>\n• <indent=3%>Voraz Alfa</indent>"
+  ],
+  "res_ork_productionspeed_prod1_all_1_description": [
+   "225e242c",
+   "Reduz o tempo de produção das unidades dos Poços de Desova."
+  ],
+  "res_ork_shoota_strength_1_description": [
+   "be428c9e",
+   "Aumenta todo o dano causado pelas seguintes unidades:\n• <indent=3%>Termagants</indent>\n• <indent=3%>Ninhada de Guerreiros Tyranid</indent>"
+  ],
+  "res_ork_shoota_strength_1_name": [
+   "36e1215e",
+   "Salva de Bioácido!"
+  ],
+  "res_ork_squigrider_conquerspeed_1_description": [
+   "66e62e4b",
+   "Aumenta a velocidade de captura dos Vorazes."
+  ],
+  "res_ork_unitcostreduction_prod1_advanced_1_description": [
+   "ad8e327f",
+   "Reduz o custo de produção das seguintes unidades:\n• <indent=3%>Ninhada de Guerreiros Tyranid</indent>\n• <indent=3%>Guerreiros Tyranid</indent>"
+  ],
+  "res_ork_unitcostreduction_prod2_1_description": [
+   "b9da5531",
+   "Reduz o custo de produção das unidades dos Ninhos da Ninhada."
+  ],
+  "res_ork_veterancy_basicboys_1_description": [
+   "a092a43e",
+   "As seguintes unidades são produzidas com Nível de Veteranice 1:\n• <indent=3%>Hormagaunts</indent>\n• <indent=3%>Termagants</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_battlecry_content": [
+   "4a6cf501",
+   "Aumenta o dano causado por unidades ao alcance por um tempo."
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_damagereduction_content": [
+   "0052fad4",
+   "Reduz o dano causado por veículos às seguintes unidades:\n• <indent=3%>Genestealers</indent>\n• <indent=3%>Vorazes</indent>\n• <indent=3%>Minas de Esporos</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_generatewaaagh_content": [
+   "45b1db5a",
+   "• <indent=3%>Reduz todo o dano causado por inimigos por um tempo</indent>\n• <indent=3%>Afeta inimigos ao alcance</indent>\n• <indent=3%>Matar inimigos ao alcance reduz o tempo de reativação desta habilidade</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_rage_buff_content": [
+   "4a6cf501",
+   "Aumenta o dano causado por unidades ao alcance por um tempo."
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_spawn_bombsquig_content": [
+   "bae80ee7",
+   "Mobiliza 2 Minas de Esporos perto do Comandante."
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_squigbite_content": [
+   "e167b6c6",
+   "O Velho Caolho tenta devorar a unidade designada, causando dano e recuperando PV se o alvo for biológico."
+  ],
+  "tooltip_abi_ork_bbossuniq_battlecry_content": [
+   "4a6cf501",
+   "Aumenta o dano causado por unidades ao alcance por um tempo."
+  ],
+  "tooltip_abi_ork_bbossuniq_bombsquig_spawn_content": [
+   "4cda4cc5",
+   "Mobiliza uma Mina de Esporos perto do Comandante."
+  ],
+  "tooltip_abi_ork_bbossuniq_global_offense_buff_content": [
+   "0052fad4",
+   "Reduz o dano causado por veículos às seguintes unidades:\n• <indent=3%>Genestealers</indent>\n• <indent=3%>Vorazes</indent>\n• <indent=3%>Minas de Esporos</indent>"
+  ],
+  "tooltip_abi_ork_bbossuniq_meleeaoe_attack_title": [
+   "e33b6108",
+   "Garras Giratórias"
+  ],
+  "tooltip_abi_ork_bbossuniq_waaaghcry_content": [
+   "4a6cf501",
+   "Aumenta o dano causado por unidades ao alcance por um tempo."
+  ],
+  "tooltip_abi_ork_general_grenade_throw_title": [
+   "dbe9a6d0",
+   "Bolsa de Esporos"
+  ],
+  "tooltip_abi_ork_warbossuniq_attach_buff_content": [
+   "2993af9d",
+   "Aumenta os PV máximos, o ganho de EXP e o dano da unidade anexada."
+  ],
+  "tooltip_abi_ork_warbossuniq_attach_character_content": [
+   "2993af9d",
+   "Aumenta os PV máximos, o ganho de EXP e o dano da unidade anexada."
+  ],
+  "tooltip_abi_ork_warbossuniq_bulletstorm_attack_new_title": [
+   "0cd91659",
+   "Chuva Viva"
+  ],
+  "tooltip_abi_ork_warbossuniq_bulletstorm_attack_title": [
+   "0cd91659",
+   "Chuva Viva"
+  ],
+  "tooltip_abi_ork_warbossuniq_rokdrop_content": [
+   "fc94df51",
+   "• <indent=3%>Lança um esporo micético no local designado, causando dano em área</indent>\n• <indent=3%>Tem chance de mobilizar unidades Tyranid aleatórias</indent>\n• <indent=3%>Unidades mobilizadas assim não são restauradas quando mortas</indent>"
+  ],
+  "tooltip_abi_ork_warbossuniq_rokdrop_title": [
+   "67637360",
+   "Queda de Esporo Micético"
+  ],
+  "tooltip_missing_waaagh": [
+   "e7085a2e",
+   "Biomassa insuficiente"
+  ],
+  "tooltip_ork_stratagem_container_title": [
+   "77a74867",
+   "Estratagemas dos Tyranids"
+  ],
+  "tooltip_strat_ork_attack_bombsquig_content": [
+   "b989efb5",
+   "Mobiliza várias Minas de Esporos incontroláveis no local designado."
+  ],
+  "tooltip_strat_ork_attack_bombsquig_title": [
+   "c8c9c4ca",
+   "Estouro de Minas de Esporos"
+  ],
+  "tooltip_strat_ork_attack_rokdrop_content": [
+   "d1e09473",
+   "Lança um esporo micético da nave-colmeia no local designado, causando dano em área e mobilizando unidades Tyranid aleatórias."
+  ],
+  "tooltip_strat_ork_attack_rokdrop_title": [
+   "67637360",
+   "Queda de Esporo Micético"
+  ],
+  "tooltip_strat_ork_buff_bannerovercharge_content": [
+   "9892e9e4",
+   "• <indent=3%>Aumenta a velocidade de ataque e o dano de todas as unidades e estruturas por um tempo</indent>\n• <indent=3%>O efeito é amplificado perto de Pináculos Sinápticos</indent>"
+  ],
+  "tooltip_strat_ork_buff_bannerovercharge_title": [
+   "6bab6f11",
+   "Desencadear a Mente Coletiva"
+  ],
+  "tooltip_strat_ork_reinforce_beastboy_content": [
+   "70512538",
+   "Mobiliza uma unidade de Genestealers no local designado."
+  ],
+  "tooltip_strat_ork_reinforce_beastrider_content": [
+   "75d37c12",
+   "Mobiliza uma unidade de Vorazes no local designado."
+  ],
+  "unit_ork_bbosssquiguniq_kustomshoota_description": [
+   "85c0092f",
+   "Senhor do Enxame"
+  ],
+  "unit_ork_choppaboy_choppa_default_description": [
+   "9145f336",
+   "• <indent=3%>Eficaz contra infantaria</indent>\n• <indent=3%>Baixa durabilidade</indent>\n• <indent=3%>Grátis com Biomassa no máximo</indent>"
+  ],
+  "unit_ork_gretchin_knife_default_name": [
+   "3f041ed7",
+   "Dilaceradores"
+  ],
+  "unit_ork_shootaboy_shoota_default_description": [
+   "9145f336",
+   "• <indent=3%>Eficaz contra infantaria</indent>\n• <indent=3%>Baixa durabilidade</indent>\n• <indent=3%>Grátis com Biomassa no máximo</indent>"
+  ],
+  "unit_ork_targetdummy_default_name": [
+   "b77dd972",
+   "Cadáver Tyranid"
+  ],
+  "upg_ork_bbosssquiguniq_battlecry_description": [
+   "e6f40b7e",
+   "Aumenta o dano causado por unidades ao alcance por um tempo."
+  ],
+  "upg_ork_bbosssquiguniq_bombsquig_ability_description": [
+   "bae80ee7",
+   "Mobiliza 2 Minas de Esporos perto do Comandante."
+  ],
+  "upg_ork_bbosssquiguniq_damagereduction_description": [
+   "0052fad4",
+   "Reduz o dano causado por veículos às seguintes unidades:\n• <indent=3%>Genestealers</indent>\n• <indent=3%>Vorazes</indent>\n• <indent=3%>Minas de Esporos</indent>"
+  ],
+  "upg_ork_bbosssquiguniq_generatewaaagh_description": [
+   "45b1db5a",
+   "• <indent=3%>Reduz todo o dano causado por inimigos por um tempo</indent>\n• <indent=3%>Afeta inimigos ao alcance</indent>\n• <indent=3%>Matar inimigos ao alcance reduz o tempo de reativação desta habilidade</indent>"
+  ],
+  "upg_ork_bbosssquiguniq_rage_buff_description": [
+   "e6f40b7e",
+   "Aumenta o dano causado por unidades ao alcance por um tempo."
+  ],
+  "upg_ork_bbosssquiguniq_spawn_bombsquig_description": [
+   "bae80ee7",
+   "Mobiliza 2 Minas de Esporos perto do Comandante."
+  ],
+  "upg_ork_bbosssquiguniq_squigbite_description": [
+   "e167b6c6",
+   "O Velho Caolho tenta devorar a unidade designada, causando dano e recuperando PV se o alvo for biológico."
+  ],
+  "upg_ork_bbossuniq_bombsquig_ability_description": [
+   "4cda4cc5",
+   "Mobiliza uma Mina de Esporos perto do Comandante."
+  ],
+  "upg_ork_bbossuniq_damagereduction_description": [
+   "0052fad4",
+   "Reduz o dano causado por veículos às seguintes unidades:\n• <indent=3%>Genestealers</indent>\n• <indent=3%>Vorazes</indent>\n• <indent=3%>Minas de Esporos</indent>"
+  ],
+  "upg_ork_bbossuniq_rage_buff_description": [
+   "e6f40b7e",
+   "Aumenta o dano causado por unidades ao alcance por um tempo."
+  ],
+  "upg_ork_bbossuniq_weapon_meleeswing_description": [
+   "8063c74b",
+   "• <indent=3%>Melhora a arma padrão</indent>\n• <indent=3%>Eficaz contra a maioria dos alvos</indent>\n\nConcede a habilidade:\n• <indent=3%><b>Garras Giratórias</b></indent>"
+  ],
+  "upg_ork_boy_nob_description": [
+   "c972769f",
+   "• <indent=3%>Acrescenta um integrante a esta unidade</indent>\n• <indent=3%>Aumenta todo o dano causado</indent>\n\nConcede a habilidade:\n• <indent=3%><b>Bolsa de Esporos</b></indent>"
+  ],
+  "upg_ork_deffdread_megablasta_name": [
+   "320776e3",
+   "Bolsas de Bioplasma"
+  ],
+  "upg_ork_deffdread_rokkit_name": [
+   "8a212cca",
+   "Canhões Estranguladores"
+  ],
+  "upg_ork_listeningpost_name": [
+   "60bbc2c5",
+   "Torre Capilar I"
+  ],
+  "upg_ork_listeningpost_upgrade1_name": [
+   "0b0c7302",
+   "Torre Capilar II"
+  ],
+  "upg_ork_listeningpost_upgrade2_name": [
+   "07b7f571",
+   "Torre Capilar III"
+  ],
+  "upg_ork_meganob_kombirokkit_name": [
+   "a6da5d19",
+   "Combi-canhão Estrangulador"
+  ],
+  "upg_ork_powergenerator1_name": [
+   "c7f1ff23",
+   "Poço de Digestão"
+  ],
+  "upg_ork_powergenerator2_name": [
+   "c7f1ff23",
+   "Poço de Digestão"
+  ],
+  "upg_ork_powergenerator3_name": [
+   "c7f1ff23",
+   "Poço de Digestão"
+  ],
+  "upg_ork_shootaboy_bigshoota_name": [
+   "e73af57b",
+   "Lança-espinhos"
+  ],
+  "upg_ork_warbossuniq_attach_buff_description": [
+   "cd26efe7",
+   "Aumenta os PV máximos, o ganho de EXP e o dano da unidade anexada."
+  ],
+  "upg_ork_warbossuniq_weapon_default_name": [
+   "e73af57b",
+   "Lança-espinhos"
+  ],
+  "upg_ork_warbossuniq_weapon_kustom_name": [
+   "7cc7c530",
+   "Bolsa de Bioplasma"
+  ],
+  "upg_ork_warbossuniq_weapon_twin_description": [
+   "93a5921f",
+   "• <indent=3%>Melhora a arma padrão</indent>\n• <indent=3%>Muito eficaz contra infantaria</indent>\n\nConcede a habilidade:\n• <indent=3%><b>Chuva Viva</b></indent>"
+  ],
+  "upg_ork_warbossuniq_weapon_twin_name": [
+   "ba35f7b7",
+   "Lança-espinhos Duplo"
+  ]
+ }
+}

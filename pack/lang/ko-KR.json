@@ -1,0 +1,649 @@
+{
+ "_comment": "Translation into ko-KR, made by machine; corrections are welcome. See docs/pack-authoring.md of dow4-factions, \"Other languages\".",
+ "own": {
+  "Tyranids": "티라니드",
+  "Hive Tyrant": "하이브 타이런트",
+  "Synapse beast commanding the swarm; the swarm feeds on Biomass.": "무리를 지휘하는 시냅스 괴수. 무리는 바이오매스를 먹고 자란다.",
+  "Broodlord": "브루드로드",
+  "Genestealer patriarch.": "진스틸러의 시조.",
+  "Swarmlord": "스웜로드",
+  "The Hive Mind's general.": "하이브 마인드의 장군.",
+  "Neurothrope": "뉴로스로프",
+  "Psychic synapse node of the swarm.": "무리의 사이킥 시냅스 중추.",
+  "Biomass": "바이오매스",
+  "Norn Emissary": "노른 에미서리",
+  "Giant Melee Monster": "거대 근접 괴수",
+  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>근접전에서 장갑을 부숨</indent>\n• <indent=3%>내구도 매우 높음</indent>\n• <indent=3%>느림, 원거리 공격 없음</indent>",
+  "Monstrous Talons": "괴수의 발톱",
+  "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>": "• <indent=3%>차량과 괴수를 상대로 강함</indent>\n• <indent=3%>장갑 관통 높음</indent>\n• <indent=3%>근접 전용</indent>",
+  "Singular Purpose": "단 하나의 목적",
+  "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.": "적 대상을 물어뜯어 분대원 하나를 처치하고, 살아있는 대상이면 체력을 회복합니다. 기계에는 대신 피해를 줍니다.",
+  "Tyrant Guard": "타이런트 가드",
+  "Protective Melee Infantry": "방호 근접 보병",
+  "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>주변 유닛을 보호함</indent>\n• <indent=3%>내구도 매우 높음</indent>\n• <indent=3%>느림, 원거리 공격 없음</indent>",
+  "Tyranid Warriors (Talons)": "티라니드 워리어(발톱)",
+  "Melee Shock Infantry": "근접 돌격 보병",
+  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>중보병을 상대로 좋음</indent>\n• <indent=3%>높은 기동성</indent>\n• <indent=3%>원거리 공격 없음</indent>",
+  "Guardian Organism": "수호 생체",
+  "Tyranids in range take less damage for a duration.": "일정 시간 동안 범위 내에 있는 티라니드가 받는 피해량이 감소합니다.",
+  "Adrenal Surge": "아드레날린 폭주",
+  "Moves faster and deals more damage for a duration.": "일정 시간 동안 이동 속도와 주는 피해량이 증가합니다.",
+  "Increases Armour for Tyranid infantry except Raveners, Tyranid Warriors and Tyrant Guard.": "레이브너, 티라니드 워리어, 타이런트 가드를 제외한 티라니드 보병의 장갑이 증가합니다.",
+  "Increases maximum HP for Barbed Strangler Carnifexes.": "바브드 스트랭글러 카니펙스의 최대 체력이 증가합니다.",
+  "Increases Armour for Hormagaunts.": "호마건트의 장갑이 증가합니다.",
+  "Increases HP regain rate for monsters while out of combat.": "전투 중이 아닐 때 괴수의 체력 회복 속도가 증가합니다.",
+  "• <indent=3%>Produces monsters</indent>\n• <indent=3%>Provides research</indent>\n• <indent=3%>Armed with Spine Launchers</indent>": "• <indent=3%>괴수를 생산함</indent>\n• <indent=3%>연구를 제공함</indent>\n• <indent=3%>가시 발사기로 무장함</indent>",
+  "Increases Armour for Carnifexes, Barbed Strangler Carnifexes and the Ravener Alpha.": "카니펙스, 바브드 스트랭글러 카니펙스, 레이브너 알파의 장갑이 증가합니다.",
+  "Leaping Assault": "도약 강습",
+  "Retired brood": "퇴역한 브루드",
+  "Shrill Cry": "날카로운 울음",
+  "Reduce all damage dealt by enemies in range for a duration.": "일정 시간 동안 범위 내에 있는 적이 주는 모든 피해량이 감소합니다.",
+  "Larger Brood": "더 큰 브루드",
+  "Teeming Brood": "들끓는 브루드",
+  "Restless Brood": "쉬지 않는 브루드",
+  "Lost Termagants are replaced over time, free of charge.": "잃은 터마건트가 시간 경과에 따라 무료로 충원됩니다.",
+  "Leap to target location, ignoring obstacles and dealing damage on landing.": "장애물을 무시하고 대상 지점으로 도약하여 착지할 때 피해를 줍니다.",
+  "Tearing Frenzy": "찢어발기는 광란",
+  "Attacks faster and cuts deeper into armour for a duration.": "일정 시간 동안 공격 속도와 장갑 관통이 증가합니다.",
+  "Synaptic Web": "시냅스 그물",
+  "Tyranids nearby deal more damage and take less.": "주변의 티라니드가 주는 피해량이 증가하고 받는 피해량이 감소합니다.",
+  "Burrow": "잠복 이동",
+  "Dig in and come up at target location in range.": "땅을 파고들어 범위 내의 대상 지점에서 솟아오릅니다.",
+  "Mind Lance": "정신의 창",
+  "Launch a psychic attack at target enemy, dealing heavy damage.": "적 대상에게 사이킥 공격을 가하여 막대한 피해를 줍니다.",
+  "Battering Charge": "파성추 돌격",
+  "Charge towards target location, dealing damage to enemies hit and knocking them down.": "대상 지점으로 돌격하여 부딪힌 적에게 피해를 주고 넘어뜨립니다.",
+  "Birth Spore Mines": "스포어 마인 산란",
+  "Deploy a group of Spore Mines near this unit.": "이 유닛 근처에 스포어 마인 무리를 배치합니다.",
+  "Scent Trail": "냄새 자취",
+  "Tyranids in range move faster and deal more damage for a duration.": "일정 시간 동안 범위 내에 있는 티라니드의 이동 속도와 주는 피해량이 증가합니다.",
+  "Static Discharge": "정전기 방출",
+  "Damage all enemies in range and stun vehicles for a duration.": "범위 내에 있는 모든 적에게 피해를 주고 일정 시간 동안 차량을 기절시킵니다.",
+  "Undermining Charge": "땅굴 돌격",
+  "Hive Will": "하이브의 의지",
+  "Mind Shriek": "정신의 비명",
+  "Unseen Approach": "보이지 않는 접근",
+  "Vanish and appear at target location in range.": "사라졌다가 범위 내의 대상 지점에 나타납니다.",
+  "Brood Fury": "브루드의 분노",
+  "Increase damage dealt by units in range for a duration.": "일정 시간 동안 범위 내에 있는 유닛이 주는 피해량이 증가합니다.",
+  "Mind Storm": "정신 폭풍",
+  "Launch a psychic attack at target location, dealing area damage.": "대상 지점에 사이킥 공격을 가하여 광역 피해를 줍니다.",
+  "Brood Leader": "브루드 지휘자",
+  "• <indent=3%>Adds a larger creature to this unit</indent>\n• <indent=3%>Increases all damage dealt</indent>\n\nGrants ability:\n• <indent=3%><b>Leaping Assault</b></indent>": "• <indent=3%>이 유닛에 더 큰 개체를 추가함</indent>\n• <indent=3%>주는 모든 피해 증가</indent>\n\n능력 부여:\n• <indent=3%><b>도약 강습</b></indent>",
+  "• <indent=3%>Adds a larger creature to this unit</indent>\n• <indent=3%>Increases all damage dealt</indent>\n\nGrants ability:\n• <indent=3%><b>Spore Sac</b></indent>": "• <indent=3%>이 유닛에 더 큰 개체를 추가함</indent>\n• <indent=3%>주는 모든 피해 증가</indent>\n\n능력 부여:\n• <indent=3%><b>포자낭</b></indent>",
+  "Spore Sac": "포자낭",
+  "Throw a bursting spore sac at target enemy, dealing area damage. Ignores cover.": "적 대상에게 터지는 포자낭을 던져 광역 피해를 줍니다. 엄폐물을 무시합니다.",
+  "Knit Flesh": "살점 봉합",
+  "Restore health to a large creature or a structure over time.": "큰 개체나 구조물의 체력을 시간 경과에 따라 회복시킵니다.",
+  "Living Hail": "살아있는 우박",
+  "Fire a hail of living shot at target location, dealing area damage.": "대상 지점에 살아있는 탄환을 퍼부어 광역 피해를 줍니다.",
+  "Living Shield": "살아있는 방패",
+  "Scything Sweep": "낫발톱 휩쓸기",
+  "Run Them Down": "끝까지 추격",
+  "Guiding Mind": "인도하는 정신",
+  "Whirling Claws": "소용돌이치는 발톱",
+  "Crushing Grip": "으스러뜨리는 손아귀",
+  "Brood Bond": "브루드의 유대",
+  "Hunt as One": "하나 된 사냥",
+  "Rising Frenzy": "고조되는 광란",
+  "Numbing Roar": "마비의 포효",
+  "Devour": "포식",
+  "Tear into target enemy, dealing damage and restoring health if it was alive.": "적 대상을 물어뜯어 피해를 주고, 살아있는 대상이면 체력을 회복합니다.",
+  "Deploy 2 groups of Spore Mines near the Commander.": "지휘관 근처에 스포어 마인 무리 2개를 배치합니다.",
+  "Hardened Broods": "단련된 브루드",
+  "Genestealers, Raveners and Spore Mines take less damage from vehicles.": "진스틸러, 레이브너, 스포어 마인이 차량에게 받는 피해량이 감소합니다.",
+  "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>튼튼한 싸움꾼</indent>\n• <indent=3%>모든 거리에서 효과적임</indent>\n• <indent=3%>동맹 유닛을 독려함</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>근접전에 효과적임</indent>\n• <indent=3%>높은 기동성</indent>\n• <indent=3%>새로운 지점으로 잠복 이동할 수 있음</indent>",
+  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>큰 개체와 구조물을 치유할 수 있음</indent>\n• <indent=3%>전투에서 비효율적임</indent>\n• <indent=3%>내구도 매우 낮음</indent>",
+  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>동맹 유닛을 빠르게 만듦</indent>\n• <indent=3%>근거리에서 효과적임</indent>\n• <indent=3%>내구도 보통</indent>",
+  "Melee Infantry": "근접 보병",
+  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>보병을 상대로 좋음</indent>\n• <indent=3%>내구도 낮음</indent>\n• <indent=3%>적에게 도약할 수 있음</indent>",
+  "Tyranid Commander": "티라니드 지휘관",
+  "Termagants": "터마건트",
+  "Hormagaunts": "호마건트",
+  "Rippers": "리퍼",
+  "Genestealers": "진스틸러",
+  "Tyranid Warrior Brood": "티라니드 워리어 브루드",
+  "Raveners": "레이브너",
+  "Carnifex": "카니펙스",
+  "Barbed Strangler Carnifex": "바브드 스트랭글러 카니펙스",
+  "All-Purpose Monster": "만능형 괴수",
+  "Anti-Armour Monster": "대장갑 괴수",
+  "Ravener Alpha": "레이브너 알파",
+  "Increase to further unlock the Tyranid arsenal. Biomass comes from what the swarm devours: every enemy model, vehicle, building and commander your units kill. Building Synapse Spires adds more.": "바이오매스를 늘리면 티라니드의 무기고가 추가로 잠금 해제됩니다. 바이오매스는 무리가 먹어 치우는 것에서 나옵니다. 아군 유닛이 처치한 모든 적 분대원, 차량, 건물, 지휘관이 해당됩니다. 시냅스 첨탑을 건설하면 더 얻습니다.",
+  "Old One Eye": "올드 원 아이",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>Slow</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>근접전에 효과적임</indent>\n• <indent=3%>느림</indent>\n• <indent=3%>내구도 매우 높음</indent>",
+  "Spore Mines": "스포어 마인",
+  "Melee Monster": "근접 괴수",
+  "• <indent=3%>Tears apart vehicles and monsters in melee</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>근접전에서 차량과 괴수를 찢어발김</indent>\n• <indent=3%>원거리 공격 없음</indent>\n• <indent=3%>내구도 높음</indent>",
+  "Crushing Claws": "크러싱 클로",
+  "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>": "• <indent=3%>근접전에서 차량과 괴수를 상대로 강함</indent>\n• <indent=3%>원거리 무기를 대체함</indent>",
+  "Tyranid Warriors": "티라니드 워리어",
+  "Lictor": "릭터",
+  "Zoanthropes": "조안스로프",
+  "Hive Node": "하이브 노드",
+  "Synapse Spire": "시냅스 첨탑",
+  "Bio-Artillery Node": "생체 포병 노드",
+  "Capillary Tower I": "모세관 탑 I",
+  "Capillary Tower II": "모세관 탑 II",
+  "Capillary Tower III": "모세관 탑 III",
+  "Digestion Pool": "소화 웅덩이",
+  "Spawning Pool": "산란 웅덩이",
+  "Brood Nest": "브루드 둥지",
+  "Hive Cyst": "하이브 낭포",
+  "Evolution Chamber": "진화실",
+  "Ripper Burrow": "리퍼 굴",
+  "Ravener Tunnel": "레이브너 땅굴",
+  "Chitin Barricade": "키틴 방벽",
+  "Chitin Gate": "키틴 관문",
+  "Regeneration Sac": "재생낭",
+  "Tyranid Stratagems unlock as Biomass grows. It comes from every enemy the swarm kills and from building Synapse Spires.": "티라니드 스트라타젬은 바이오매스가 쌓이면 잠금 해제됩니다. 무리가 처치하는 모든 적과 시냅스 첨탑 건설을 통해 얻습니다.",
+  "Build Synapse Spires or kill enemies": "시냅스 첨탑을 건설하거나 적을 처치하십시오",
+  "Objective Available": "목표 준비됨",
+  "No effect for Tyranids: Biomass comes from kills, not from damage dealt.": "티라니드에게는 효과 없음: 바이오매스는 주는 피해가 아니라 처치를 통해 얻습니다.",
+  "Increases healing speed for Rippers.": "리퍼의 치유 속도가 빨라집니다.",
+  "$speaker_ork_battlevoice$The swarm feeds!": "$speaker_ork_battlevoice$무리가 먹어 치운다!",
+  "$speaker_ork_battlevoice$The swarm grows!": "$speaker_ork_battlevoice$무리가 자라난다!",
+  "$speaker_ork_battlevoice$The swarm devours all!": "$speaker_ork_battlevoice$무리가 모든 것을 집어삼킨다!",
+  "$speaker_beastboss$Nothing will stop the swarm!": "$speaker_beastboss$아무도 무리를 막지 못한다!",
+  "Ravener Alpha emergence site": "레이브너 알파 출현 지점",
+  "Utility Infantry": "보조 보병",
+  "Bone Sabre and Devourer": "본 세이버/디바우러",
+  "Frugal Warriors": "검소한 워리어",
+  "Twin Bone Sabres": "트윈 본 세이버",
+  "Bone Cleaver": "본 클리버",
+  "Bone Sabre": "본 세이버",
+  "Efficient Growth": "효율적인 성장",
+  "Teeming Pools": "들끓는 웅덩이",
+  "Scything Talon": "사이딩 탈론",
+  "Headlong Charge": "저돌적인 돌격",
+  "Thickened Carapace": "두꺼워진 갑각",
+  "Devourer": "디바우러",
+  "Crushing Claw": "크러싱 클로",
+  "Rapid Gestation": "신속한 배양",
+  "Swift Raveners": "날쌘 레이브너",
+  "Frugal Broods": "검소한 브루드",
+  "Venom Cannon": "베놈 캐논",
+  "Spreading Vigour": "퍼지는 활력",
+  "Rupture Cannon": "럽처 캐논",
+  "Rending Claws": "찢어발기는 발톱",
+  "Unleash the Hive Mind": "하이브 마인드 해방",
+  "Twin Devourers": "트윈 디바우러",
+  "Hardened Chitin": "단단해진 키틴",
+  "Ravener Emergence": "레이브너 출현",
+  "Seasoned Strains": "숙련된 변종",
+  "Genestealer Infestation": "진스틸러 침투",
+  "Bio-plasma": "바이오플라스마",
+  "Acid Burner": "산성 화염기",
+  "Sharpened Talons": "날 선 발톱",
+  "Layered Carapace": "겹겹의 갑각",
+  "Mycetic Spore Drop": "균사 포자 투하",
+  "Spitter": "스피터",
+  "Spore Launcher": "포자 발사기",
+  "Barbed Strangler": "바브드 스트랭글러",
+  "Thick Hides": "두꺼운 가죽",
+  "Regeneration": "재생",
+  "Spore Mine Drift": "스포어 마인 표류",
+  "Piercing Claws": "꿰뚫는 발톱",
+  "Endless Swarm": "끝없는 무리",
+  "Tireless Rippers": "지치지 않는 리퍼",
+  "Dense Tissue": "치밀한 조직",
+  "Potent Bio-acid": "강력한 생체 산",
+  "Acid Maw": "산성 아가리",
+  "Flamespurt": "플레임스퍼트",
+  "Barbed Spines": "미늘 가시",
+  "Bio-acid Volley": "생체 산 일제사격",
+  "Strangler Cannon": "스트랭글러 캐논",
+  "Impaler Cannon": "임페일러 캐논",
+  "Unbroken Synapse": "끊어지지 않는 시냅스",
+  "Toxin Sacs": "독소낭",
+  "Digestion Pool I": "소화 웅덩이 I",
+  "Digestion Pool II": "소화 웅덩이 II",
+  "Digestion Pool III": "소화 웅덩이 III",
+  "Greater Hunger": "더 큰 굶주림",
+  "Hive Memory": "하이브의 기억",
+  "Power Node": "전력 노드",
+  "Leviathan": "레비아탄",
+  "Moloch": "몰록",
+  "Behemoth": "베히모스",
+  "Daedalus": "다이달로스",
+  "Giger": "기거",
+  "Harbinger": "하빈저",
+  "Hargax": "하르각스",
+  "Kraken": "크라켄",
+  "Titan": "타이탄",
+  "Termagant": "터마건트",
+  "Hormagaunt": "호마건트",
+  "Genestealer": "진스틸러",
+  "Tyranid Warrior": "티라니드 워리어",
+  "Tyranid Warrior (Talons)": "티라니드 워리어(발톱)",
+  "Zoanthrope": "조안스로프",
+  "Ripper Swarm": "리퍼 무리",
+  "Ravener": "레이브너",
+  "Carnifex (Crushing Claws)": "카니펙스(크러싱 클로)",
+  "Headquarters": "본부",
+  "Troophive": "병력 하이브",
+  "Stealerhive": "스틸러 하이브",
+  "Heavyhive": "중형 하이브",
+  "Warriorhive": "워리어 하이브",
+  "Capillarytower": "모세관 탑",
+  "Magmavent": "용암 분출구",
+  "Capillary Vein": "모세관 혈맥",
+  "Sporechimney": "포자 굴뚝",
+  "Improved Nest": "개량된 둥지",
+  "Elitehive": "정예 하이브",
+  "Reclamationpool": "재흡수 웅덩이",
+  "Relichive": "유물 하이브",
+  "Hive Nest": "하이브 둥지"
+ },
+ "borrowed": {
+  "bdg_ork_banner_s1_description": [
+   "633ab754",
+   "• <indent=3%>건설 시 바이오매스 증가</indent>\n• <indent=3%>가시 발사기로 무장함</indent>\n• <indent=3%>내구도 낮음</indent>"
+  ],
+  "bdg_ork_listeningpost_s1_description": [
+   "56b8e430",
+   "• <indent=3%>징발 자원을 제공함</indent>\n• <indent=3%>적 점령을 방지함</indent>\n• <indent=3%>가시 발사기로 무장함</indent>"
+  ],
+  "bdg_ork_listeningpost_s2_description": [
+   "214bf900",
+   "• <indent=3%>징발 자원을 제공함</indent>\n• <indent=3%>적 점령을 방지함</indent>\n• <indent=3%>스트랭글러 캐논으로 무장함</indent>"
+  ],
+  "bdg_ork_listeningpost_s3_description": [
+   "fb7436b8",
+   "• <indent=3%>징발 자원을 제공함</indent>\n• <indent=3%>적 점령을 방지함</indent>\n• <indent=3%>바이오 캐논으로 무장함</indent>"
+  ],
+  "bdg_ork_production1_s1_description": [
+   "bd253efc",
+   "• <indent=3%>보병을 생산함</indent>\n• <indent=3%>연구를 제공함</indent>\n• <indent=3%>가시 발사기로 무장함</indent>"
+  ],
+  "bdg_ork_production2_s1_description": [
+   "afad41ee",
+   "• <indent=3%>진스틸러와 레이브너를 생산함</indent>\n• <indent=3%>연구를 제공함</indent>\n• <indent=3%>가시 발사기로 무장함</indent>"
+  ],
+  "bdg_ork_production3_s1_description": [
+   "99572398",
+   "• <indent=3%>차량을 생산함</indent>\n• <indent=3%>연구를 제공함</indent>\n• <indent=3%>가시 발사기로 무장함</indent>"
+  ],
+  "bdg_ork_squighut_s1_description": [
+   "e940f09f",
+   "• <indent=3%>스포어 마인을 배치함</indent>\n• <indent=3%>차량을 상대로 좋음</indent>\n• <indent=3%>충전 시간이 오래 걸림</indent>"
+  ],
+  "bdg_ork_workshop_s1_description": [
+   "85f82279",
+   "• <indent=3%>연구를 제공함</indent>\n• <indent=3%>가시 발사기로 무장함</indent>\n• <indent=3%>바이오플라스마낭으로 무장함</indent>"
+  ],
+  "context_menu_tooltip_waaagh_generation_multiplier_buff_label": [
+   "65940e5b",
+   "바이오매스 획득량"
+  ],
+  "graph_y_label_income_waaagh": [
+   "d8844001",
+   "바이오매스 획득"
+  ],
+  "match_result_graph_tab_waaagh_income": [
+   "65940e5b",
+   "바이오매스 획득량"
+  ],
+  "rec_ork_build_banner": [
+   "0340e82a",
+   "바이오매스 부족"
+  ],
+  "rec_ork_build_more_production1_plain": [
+   "6e235959",
+   "산란 웅덩이를 더 건설하여 유닛을 동시에 생산하십시오"
+  ],
+  "rec_ork_build_more_production2": [
+   "eadc4002",
+   "더 빠르게 진스틸러 생산하기"
+  ],
+  "rec_ork_build_more_production2_plain": [
+   "18d3c48d",
+   "브루드 둥지를 더 건설하여 유닛을 동시에 생산하십시오"
+  ],
+  "rec_ork_build_production1": [
+   "324ede96",
+   "산란 웅덩이 건설"
+  ],
+  "rec_ork_build_production2": [
+   "c81ad64c",
+   "브루드 둥지 건설"
+  ],
+  "rec_ork_build_production2_plain": [
+   "e8140aa1",
+   "건설 시 진스틸러와 레이브너를 생산할 수 있습니다"
+  ],
+  "rec_ork_build_production3": [
+   "fdbdac1d",
+   "하이브 낭포 건설"
+  ],
+  "rec_ork_build_workshop": [
+   "89e29b1b",
+   "진화실 건설"
+  ],
+  "rec_ork_research_production1": [
+   "20de6c2f",
+   "연구 가능: 산란 웅덩이"
+  ],
+  "rec_ork_research_production2": [
+   "7572b62b",
+   "연구 가능: 브루드 둥지"
+  ],
+  "rec_ork_research_production3": [
+   "a6b48128",
+   "연구 가능: 하이브 낭포"
+  ],
+  "rec_ork_research_workshop": [
+   "55121b5a",
+   "연구 가능: 진화실"
+  ],
+  "res_ork_beastsnaggas_ap_1_description": [
+   "401e29a5",
+   "다음 유닛의 장갑 관통이 증가합니다.\n• <indent=3%>진스틸러</indent>\n• <indent=3%>레이브너</indent>"
+  ],
+  "res_ork_boost_infantry_armor_1_description": [
+   "2c8189eb",
+   "모든 티라니드 보병의 장갑이 증가합니다.\n\n다음 유닛에는 적용되지 않습니다.\n• <indent=3%>레이브너</indent>\n• <indent=3%>티라니드 워리어</indent>\n• <indent=3%>데프콥타</indent>"
+  ],
+  "res_ork_boost_waaagh_1_description": [
+   "2070fc70",
+   "적에게 피해를 주었을 때 획득하는 바이오매스가 증가합니다."
+  ],
+  "res_ork_boost_waaagh_1_name": [
+   "8dffe420",
+   "더 큰 바이오매스"
+  ],
+  "res_ork_choppa_toughness_1_description": [
+   "e3080371",
+   "다음 유닛의 장갑이 증가합니다.\n• <indent=3%>호마건트</indent>\n• <indent=3%>스톰보이즈</indent>"
+  ],
+  "res_ork_construction_price_reduced_1_description": [
+   "a3a581f5",
+   "모든 구조물의 건설 비용이 감소합니다.\n\n다음 유닛에는 적용되지 않습니다.\n• <indent=3%>레이브너 알파</indent>"
+  ],
+  "res_ork_freebasic_speed_1_description": [
+   "05885bd3",
+   "다음 유닛의 생산 시간이 감소합니다.\n• <indent=3%>호마건트</indent>\n• <indent=3%>터마건트</indent>"
+  ],
+  "res_ork_gretchin_repair_1_description": [
+   "b789b36a",
+   "다음 유닛의 수리 속도가 빨라집니다.\n• <indent=3%>리퍼</indent>\n• <indent=3%>릭터</indent>"
+  ],
+  "res_ork_gunwagon_health_1_description": [
+   "c8a2f36a",
+   "바브드 스트랭글러 카니펙스의 최대 체력이 증가합니다."
+  ],
+  "res_ork_mekvehicles_armor_1_description": [
+   "10911350",
+   "다음 유닛의 장갑이 증가합니다.\n• <indent=3%>데프콥타</indent>\n• <indent=3%>카니펙스</indent>\n• <indent=3%>바브드 스트랭글러 카니펙스</indent>\n• <indent=3%>레이브너 알파</indent>"
+  ],
+  "res_ork_productionspeed_prod1_all_1_description": [
+   "225e242c",
+   "산란 웅덩이에서 생산되는 유닛의 생산 시간이 감소합니다."
+  ],
+  "res_ork_shoota_strength_1_description": [
+   "be428c9e",
+   "다음 유닛이 주는 모든 피해량이 증가합니다.\n• <indent=3%>터마건트</indent>\n• <indent=3%>티라니드 워리어 브루드</indent>"
+  ],
+  "res_ork_shoota_strength_1_name": [
+   "36e1215e",
+   "생체 산 일제사격!"
+  ],
+  "res_ork_squigrider_conquerspeed_1_description": [
+   "66e62e4b",
+   "레이브너의 점령 속도가 향상됩니다."
+  ],
+  "res_ork_unitcostreduction_prod1_advanced_1_description": [
+   "ad8e327f",
+   "다음 유닛의 생산 비용이 감소합니다.\n• <indent=3%>티라니드 워리어 브루드</indent>\n• <indent=3%>티라니드 워리어</indent>"
+  ],
+  "res_ork_unitcostreduction_prod2_1_description": [
+   "b9da5531",
+   "브루드 둥지에서 생산되는 유닛의 생산 비용이 감소합니다."
+  ],
+  "res_ork_veterancy_basicboys_1_description": [
+   "a092a43e",
+   "다음 유닛이 생산될 때 숙련도 레벨 1로 시작합니다.\n• <indent=3%>호마건트</indent>\n• <indent=3%>터마건트</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_battlecry_content": [
+   "4a6cf501",
+   "일정 시간 동안 범위 내에 있는 유닛이 주는 피해량이 증가합니다."
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_damagereduction_content": [
+   "0052fad4",
+   "다음 유닛이 차량에게 받는 피해량이 감소합니다.\n• <indent=3%>진스틸러</indent>\n• <indent=3%>레이브너</indent>\n• <indent=3%>스포어 마인</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_generatewaaagh_content": [
+   "45b1db5a",
+   "• <indent=3%>일정 시간 동안 적이 주는 모든 피해량이 감소함</indent>\n• <indent=3%>범위 내에 있는 적에게 적용됨</indent>\n• <indent=3%>범위 내에 있는 적을 처치하면 이 능력의 재사용 대기시간이 감소함</indent>"
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_rage_buff_content": [
+   "4a6cf501",
+   "일정 시간 동안 범위 내에 있는 유닛이 주는 피해량이 증가합니다."
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_spawn_bombsquig_content": [
+   "bae80ee7",
+   "지휘관 근처에 스포어 마인 2기를 배치합니다."
+  ],
+  "tooltip_abi_ork_bbosssquiguniq_squigbite_content": [
+   "e167b6c6",
+   "올드 원 아이가 대상 유닛을 집어삼키려 하여 피해를 주고, 생물 대상이면 체력을 회복합니다."
+  ],
+  "tooltip_abi_ork_bbossuniq_battlecry_content": [
+   "4a6cf501",
+   "일정 시간 동안 범위 내에 있는 유닛이 주는 피해량이 증가합니다."
+  ],
+  "tooltip_abi_ork_bbossuniq_bombsquig_spawn_content": [
+   "4cda4cc5",
+   "지휘관 근처에 스포어 마인을 배치합니다."
+  ],
+  "tooltip_abi_ork_bbossuniq_global_offense_buff_content": [
+   "0052fad4",
+   "다음 유닛이 차량에게 받는 피해량이 감소합니다.\n• <indent=3%>진스틸러</indent>\n• <indent=3%>레이브너</indent>\n• <indent=3%>스포어 마인</indent>"
+  ],
+  "tooltip_abi_ork_bbossuniq_meleeaoe_attack_title": [
+   "e33b6108",
+   "소용돌이치는 발톱"
+  ],
+  "tooltip_abi_ork_bbossuniq_waaaghcry_content": [
+   "4a6cf501",
+   "일정 시간 동안 범위 내에 있는 유닛이 주는 피해량이 증가합니다."
+  ],
+  "tooltip_abi_ork_general_grenade_throw_title": [
+   "dbe9a6d0",
+   "포자낭"
+  ],
+  "tooltip_abi_ork_warbossuniq_attach_buff_content": [
+   "2993af9d",
+   "합류한 유닛의 최대 체력, 경험치 획득량, 주는 피해량이 증가합니다."
+  ],
+  "tooltip_abi_ork_warbossuniq_attach_character_content": [
+   "2993af9d",
+   "합류한 유닛의 최대 체력, 경험치 획득량, 주는 피해량이 증가합니다."
+  ],
+  "tooltip_abi_ork_warbossuniq_bulletstorm_attack_new_title": [
+   "0cd91659",
+   "살아있는 우박"
+  ],
+  "tooltip_abi_ork_warbossuniq_bulletstorm_attack_title": [
+   "0cd91659",
+   "살아있는 우박"
+  ],
+  "tooltip_abi_ork_warbossuniq_rokdrop_content": [
+   "fc94df51",
+   "• <indent=3%>대상 지점에 균사 포자를 떨어뜨려 광역 피해를 줌</indent>\n• <indent=3%>일정 확률로 무작위 티라니드 유닛을 배치함</indent>\n• <indent=3%>이 방식으로 배치된 유닛은 처치되어도 복구되지 않음</indent>"
+  ],
+  "tooltip_abi_ork_warbossuniq_rokdrop_title": [
+   "67637360",
+   "균사 포자 투하"
+  ],
+  "tooltip_missing_waaagh": [
+   "e7085a2e",
+   "바이오매스 부족"
+  ],
+  "tooltip_ork_stratagem_container_title": [
+   "77a74867",
+   "티라니드 스트라타젬"
+  ],
+  "tooltip_strat_ork_attack_bombsquig_content": [
+   "b989efb5",
+   "대상 지점에 통제할 수 없는 스포어 마인을 다수 배치합니다."
+  ],
+  "tooltip_strat_ork_attack_bombsquig_title": [
+   "c8c9c4ca",
+   "스포어 마인 대이동"
+  ],
+  "tooltip_strat_ork_attack_rokdrop_content": [
+   "d1e09473",
+   "하이브 함선에서 대상 지점으로 균사 포자를 떨어뜨려 광역 피해를 주고 무작위 티라니드 유닛을 배치합니다."
+  ],
+  "tooltip_strat_ork_attack_rokdrop_title": [
+   "67637360",
+   "균사 포자 투하"
+  ],
+  "tooltip_strat_ork_buff_bannerovercharge_content": [
+   "9892e9e4",
+   "• <indent=3%>일정 시간 동안 모든 유닛과 구조물의 공격 속도와 주는 피해량이 증가함</indent>\n• <indent=3%>시냅스 첨탑 근처에서 효과가 증가함</indent>"
+  ],
+  "tooltip_strat_ork_buff_bannerovercharge_title": [
+   "6bab6f11",
+   "하이브 마인드 해방"
+  ],
+  "tooltip_strat_ork_reinforce_beastboy_content": [
+   "70512538",
+   "대상 지점에 진스틸러 유닛을 배치합니다."
+  ],
+  "tooltip_strat_ork_reinforce_beastrider_content": [
+   "75d37c12",
+   "대상 지점에 레이브너 유닛을 배치합니다."
+  ],
+  "unit_ork_bbosssquiguniq_kustomshoota_description": [
+   "85c0092f",
+   "스웜로드"
+  ],
+  "unit_ork_choppaboy_choppa_default_description": [
+   "9145f336",
+   "• <indent=3%>보병을 상대로 좋음</indent>\n• <indent=3%>내구도 낮음</indent>\n• <indent=3%>바이오매스가 최대치일 때 무료</indent>"
+  ],
+  "unit_ork_gretchin_knife_default_name": [
+   "3f041ed7",
+   "리퍼"
+  ],
+  "unit_ork_shootaboy_shoota_default_description": [
+   "9145f336",
+   "• <indent=3%>보병을 상대로 좋음</indent>\n• <indent=3%>내구도 낮음</indent>\n• <indent=3%>바이오매스가 최대치일 때 무료</indent>"
+  ],
+  "unit_ork_targetdummy_default_name": [
+   "b77dd972",
+   "티라니드 시체"
+  ],
+  "upg_ork_bbosssquiguniq_battlecry_description": [
+   "e6f40b7e",
+   "일정 시간 동안 범위 내에 있는 유닛이 주는 피해량이 증가합니다."
+  ],
+  "upg_ork_bbosssquiguniq_bombsquig_ability_description": [
+   "bae80ee7",
+   "지휘관 근처에 스포어 마인 2기를 배치합니다."
+  ],
+  "upg_ork_bbosssquiguniq_damagereduction_description": [
+   "0052fad4",
+   "다음 유닛이 차량에게 받는 피해량이 감소합니다.\n• <indent=3%>진스틸러</indent>\n• <indent=3%>레이브너</indent>\n• <indent=3%>스포어 마인</indent>"
+  ],
+  "upg_ork_bbosssquiguniq_generatewaaagh_description": [
+   "45b1db5a",
+   "• <indent=3%>일정 시간 동안 적이 주는 모든 피해량이 감소함</indent>\n• <indent=3%>범위 내에 있는 적에게 적용됨</indent>\n• <indent=3%>범위 내에 있는 적을 처치하면 이 능력의 재사용 대기시간이 감소함</indent>"
+  ],
+  "upg_ork_bbosssquiguniq_rage_buff_description": [
+   "e6f40b7e",
+   "일정 시간 동안 범위 내에 있는 유닛이 주는 피해량이 증가합니다."
+  ],
+  "upg_ork_bbosssquiguniq_spawn_bombsquig_description": [
+   "bae80ee7",
+   "지휘관 근처에 스포어 마인 2기를 배치합니다."
+  ],
+  "upg_ork_bbosssquiguniq_squigbite_description": [
+   "e167b6c6",
+   "올드 원 아이가 대상 유닛을 집어삼키려 하여 피해를 주고, 생물 대상이면 체력을 회복합니다."
+  ],
+  "upg_ork_bbossuniq_bombsquig_ability_description": [
+   "4cda4cc5",
+   "지휘관 근처에 스포어 마인을 배치합니다."
+  ],
+  "upg_ork_bbossuniq_damagereduction_description": [
+   "0052fad4",
+   "다음 유닛이 차량에게 받는 피해량이 감소합니다.\n• <indent=3%>진스틸러</indent>\n• <indent=3%>레이브너</indent>\n• <indent=3%>스포어 마인</indent>"
+  ],
+  "upg_ork_bbossuniq_rage_buff_description": [
+   "e6f40b7e",
+   "일정 시간 동안 범위 내에 있는 유닛이 주는 피해량이 증가합니다."
+  ],
+  "upg_ork_bbossuniq_weapon_meleeswing_description": [
+   "8063c74b",
+   "• <indent=3%>기본 장비를 업그레이드함</indent>\n• <indent=3%>대부분의 대상을 상대로 좋음</indent>\n\n능력 부여:\n• <indent=3%><b>소용돌이치는 발톱</b></indent>"
+  ],
+  "upg_ork_boy_nob_description": [
+   "c972769f",
+   "• <indent=3%>이 유닛에 분대원을 추가함</indent>\n• <indent=3%>주는 모든 피해 증가</indent>\n\n능력 부여:\n• <indent=3%><b>포자낭</b></indent>"
+  ],
+  "upg_ork_deffdread_megablasta_name": [
+   "320776e3",
+   "바이오플라스마낭"
+  ],
+  "upg_ork_deffdread_rokkit_name": [
+   "8a212cca",
+   "스트랭글러 캐논"
+  ],
+  "upg_ork_listeningpost_name": [
+   "60bbc2c5",
+   "모세관 탑 I"
+  ],
+  "upg_ork_listeningpost_upgrade1_name": [
+   "0b0c7302",
+   "모세관 탑 II"
+  ],
+  "upg_ork_listeningpost_upgrade2_name": [
+   "07b7f571",
+   "모세관 탑 III"
+  ],
+  "upg_ork_meganob_kombirokkit_name": [
+   "a6da5d19",
+   "콤비 스트랭글러 캐논"
+  ],
+  "upg_ork_powergenerator1_name": [
+   "c7f1ff23",
+   "소화 웅덩이"
+  ],
+  "upg_ork_powergenerator2_name": [
+   "c7f1ff23",
+   "소화 웅덩이"
+  ],
+  "upg_ork_powergenerator3_name": [
+   "c7f1ff23",
+   "소화 웅덩이"
+  ],
+  "upg_ork_shootaboy_bigshoota_name": [
+   "e73af57b",
+   "가시 발사기"
+  ],
+  "upg_ork_warbossuniq_attach_buff_description": [
+   "cd26efe7",
+   "합류한 유닛의 최대 체력, 경험치 획득량, 주는 피해량이 증가합니다."
+  ],
+  "upg_ork_warbossuniq_weapon_default_name": [
+   "e73af57b",
+   "가시 발사기"
+  ],
+  "upg_ork_warbossuniq_weapon_kustom_name": [
+   "7cc7c530",
+   "바이오플라스마낭"
+  ],
+  "upg_ork_warbossuniq_weapon_twin_description": [
+   "93a5921f",
+   "• <indent=3%>기본 장비를 업그레이드함</indent>\n• <indent=3%>보병을 상대로 매우 좋음</indent>\n\n능력 부여:\n• <indent=3%><b>살아있는 우박</b></indent>"
+  ],
+  "upg_ork_warbossuniq_weapon_twin_name": [
+   "ba35f7b7",
+   "트윈 가시 발사기"
+  ]
+ }
+}
