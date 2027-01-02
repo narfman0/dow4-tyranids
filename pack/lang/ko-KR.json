@@ -13,7 +13,7 @@
   "Biomass": "바이오매스",
   "Norn Emissary": "노른 에미서리",
   "Giant Melee Monster": "거대 근접 괴수",
-  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>근접전에서 장갑을 부숨</indent>\n• <indent=3%>내구도 매우 높음</indent>\n• <indent=3%>느림, 원거리 공격 없음</indent>",
+  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>근접전에서 장갑 파괴</indent>\n• <indent=3%>내구도 매우 높음</indent>\n• <indent=3%>느림, 원거리 공격 없음</indent>",
   "Monstrous Talons": "괴수의 발톱",
   "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>": "• <indent=3%>차량과 괴수를 상대로 강함</indent>\n• <indent=3%>장갑 관통 높음</indent>\n• <indent=3%>근접 전용</indent>",
   "Singular Purpose": "단 하나의 목적",
@@ -92,9 +92,9 @@
   "Deploy 2 groups of Spore Mines near the Commander.": "지휘관 근처에 스포어 마인 무리 2개를 배치합니다.",
   "Hardened Broods": "단련된 브루드",
   "Genestealers, Raveners and Spore Mines take less damage from vehicles.": "진스틸러, 레이브너, 스포어 마인이 차량에게 받는 피해량이 감소합니다.",
-  "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>튼튼한 싸움꾼</indent>\n• <indent=3%>모든 거리에서 효과적임</indent>\n• <indent=3%>동맹 유닛을 독려함</indent>",
-  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>근접전에 효과적임</indent>\n• <indent=3%>높은 기동성</indent>\n• <indent=3%>새로운 지점으로 잠복 이동할 수 있음</indent>",
-  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>큰 개체와 구조물을 치유할 수 있음</indent>\n• <indent=3%>전투에서 비효율적임</indent>\n• <indent=3%>내구도 매우 낮음</indent>",
+  "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>튼튼한 싸움꾼</indent>\n• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>동맹 유닛을 독려함</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>근접전에 효과적임</indent>\n• <indent=3%>높은 기동성</indent>\n• <indent=3%>땅속으로 이동 가능</indent>",
+  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>괴수와 구조물 치유 가능</indent>\n• <indent=3%>전투에서 비효율적임</indent>\n• <indent=3%>내구도 매우 낮음</indent>",
   "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>동맹 유닛을 빠르게 만듦</indent>\n• <indent=3%>근거리에서 효과적임</indent>\n• <indent=3%>내구도 보통</indent>",
   "Melee Infantry": "근접 보병",
   "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>보병을 상대로 좋음</indent>\n• <indent=3%>내구도 낮음</indent>\n• <indent=3%>적에게 도약할 수 있음</indent>",
@@ -115,7 +115,7 @@
   "• <indent=3%>Effective in melee</indent>\n• <indent=3%>Slow</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>근접전에 효과적임</indent>\n• <indent=3%>느림</indent>\n• <indent=3%>내구도 매우 높음</indent>",
   "Spore Mines": "스포어 마인",
   "Melee Monster": "근접 괴수",
-  "• <indent=3%>Tears apart vehicles and monsters in melee</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>근접전에서 차량과 괴수를 찢어발김</indent>\n• <indent=3%>원거리 공격 없음</indent>\n• <indent=3%>내구도 높음</indent>",
+  "• <indent=3%>Tears apart big targets</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>차량과 괴수를 찢음</indent>\n• <indent=3%>원거리 공격 없음</indent>\n• <indent=3%>내구도 높음</indent>",
   "Crushing Claws": "크러싱 클로",
   "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>": "• <indent=3%>근접전에서 차량과 괴수를 상대로 강함</indent>\n• <indent=3%>원거리 무기를 대체함</indent>",
   "Tyranid Warriors": "티라니드 워리어",
@@ -517,25 +517,105 @@
    "75d37c12",
    "대상 지점에 레이브너 유닛을 배치합니다."
   ],
+  "unit_ork_bbosssquiguniq_bigthumpgun_description": [
+   "2600f9d6",
+   "• <indent=3%>기동력 좋은 척후병</indent>\n• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>동맹 유닛을 강화함</indent>"
+  ],
+  "unit_ork_bbosssquiguniq_default_description": [
+   "2600f9d6",
+   "• <indent=3%>기동력 좋은 척후병</indent>\n• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>동맹 유닛을 강화함</indent>"
+  ],
   "unit_ork_bbosssquiguniq_kustomshoota_description": [
    "85c0092f",
    "스웜로드"
   ],
+  "unit_ork_bbosssquiguniq_thumpgun_description": [
+   "2600f9d6",
+   "• <indent=3%>기동력 좋은 척후병</indent>\n• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>동맹 유닛을 강화함</indent>"
+  ],
   "unit_ork_choppaboy_choppa_default_description": [
    "9145f336",
-   "• <indent=3%>보병을 상대로 좋음</indent>\n• <indent=3%>내구도 낮음</indent>\n• <indent=3%>바이오매스가 최대치일 때 무료</indent>"
+   "• <indent=3%>보병을 상대로 좋음</indent>\n• <indent=3%>내구도 낮음</indent>\n• <indent=3%>바이오매스 최대: 무료</indent>"
+  ],
+  "unit_ork_deffdread_bigshoota_default_description": [
+   "5a1164ee",
+   "• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>보병을 상대로 좋음</indent>\n• <indent=3%>내구도 보통</indent>"
+  ],
+  "unit_ork_deffdread_megablasta_description": [
+   "3354d921",
+   "• <indent=3%>근거리에서 효과적임</indent>\n• <indent=3%>모든 대상에 강함</indent>\n• <indent=3%>내구도 보통</indent>"
+  ],
+  "unit_ork_deffdread_skorcha_description": [
+   "df5ba6ba",
+   "• <indent=3%>근거리에서 효과적임</indent>\n• <indent=3%>보병에 매우 강함</indent>\n• <indent=3%>내구도 보통</indent>"
+  ],
+  "unit_ork_deffkopta_rokkit_default_description": [
+   "f5589e10",
+   "• <indent=3%>원거리에서 효과적임</indent>\n• <indent=3%>차량을 상대로 좋음</indent>\n• <indent=3%>장애물 대부분 무시</indent>"
+  ],
+  "unit_ork_flashgitz_snazzgun_default_description": [
+   "2f340d1d",
+   "• <indent=3%>원거리에서 효과적임</indent>\n• <indent=3%>차량에 매우 강함</indent>\n• <indent=3%>근접전에 비효율적</indent>"
+  ],
+  "unit_ork_gorkanaut_megashoota_default_description": [
+   "1de2fc21",
+   "• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>모든 대상에 매우 강함</indent>\n• <indent=3%>내구도 매우 높음</indent>"
   ],
   "unit_ork_gretchin_knife_default_name": [
    "3f041ed7",
    "리퍼"
   ],
+  "unit_ork_gunwagon_kannon_default_description": [
+   "d908c689",
+   "• <indent=3%>원거리에서 효과적임</indent>\n• <indent=3%>모든 대상에 강함</indent>\n• <indent=3%>내구도 높음</indent>"
+  ],
+  "unit_ork_gunwagon_killkannon_description": [
+   "8bca0371",
+   "• <indent=3%>원거리에서 효과적임</indent>\n• <indent=3%>보병에 매우 강함</indent>\n• <indent=3%>내구도 높음</indent>"
+  ],
+  "unit_ork_gunwagon_zzapgun_description": [
+   "4f4f1058",
+   "• <indent=3%>원거리에서 효과적임</indent>\n• <indent=3%>차량에 매우 강함</indent>\n• <indent=3%>내구도 높음</indent>"
+  ],
+  "unit_ork_meganob_kustomshoota_default_description": [
+   "0de5c1ba",
+   "• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>모든 대상에 강함</indent>\n• <indent=3%>내구도 높음</indent>"
+  ],
   "unit_ork_shootaboy_shoota_default_description": [
    "9145f336",
-   "• <indent=3%>보병을 상대로 좋음</indent>\n• <indent=3%>내구도 낮음</indent>\n• <indent=3%>바이오매스가 최대치일 때 무료</indent>"
+   "• <indent=3%>보병을 상대로 좋음</indent>\n• <indent=3%>내구도 낮음</indent>\n• <indent=3%>바이오매스 최대: 무료</indent>"
+  ],
+  "unit_ork_stormboy_choppa_default_description": [
+   "497dbcdd",
+   "• <indent=3%>근접전에 효과적임</indent>\n• <indent=3%>보병을 상대로 좋음</indent>\n• <indent=3%>장애물 도약 가능</indent>"
   ],
   "unit_ork_targetdummy_default_name": [
    "b77dd972",
    "티라니드 시체"
+  ],
+  "unit_ork_warbossuniq_default_description": [
+   "095650ac",
+   "• <indent=3%>튼튼한 싸움꾼</indent>\n• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>안전지대로 순간이동</indent>"
+  ],
+  "unit_ork_warbossuniq_kustommegablasta_description": [
+   "095650ac",
+   "• <indent=3%>튼튼한 싸움꾼</indent>\n• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>안전지대로 순간이동</indent>"
+  ],
+  "unit_ork_warbossuniq_shokkrifle_description": [
+   "095650ac",
+   "• <indent=3%>튼튼한 싸움꾼</indent>\n• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>안전지대로 순간이동</indent>"
+  ],
+  "unit_ork_warbossuniq_twinbigshoota_description": [
+   "095650ac",
+   "• <indent=3%>튼튼한 싸움꾼</indent>\n• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>안전지대로 순간이동</indent>"
+  ],
+  "unit_ork_wurrboybase_default_description": [
+   "a190c088",
+   "• <indent=3%>원거리에서 효과적임</indent>\n• <indent=3%>모든 대상에 강함</indent>\n• <indent=3%>강력한 사이킥 공격</indent>"
+  ],
+  "unit_ork_wurrboyuniq_default_description": [
+   "a190c088",
+   "• <indent=3%>원거리에서 효과적임</indent>\n• <indent=3%>모든 대상에 강함</indent>\n• <indent=3%>강력한 사이킥 공격</indent>"
   ],
   "upg_ork_bbosssquiguniq_battlecry_description": [
    "e6f40b7e",
@@ -639,7 +719,7 @@
   ],
   "upg_ork_warbossuniq_weapon_twin_description": [
    "93a5921f",
-   "• <indent=3%>기본 장비를 업그레이드함</indent>\n• <indent=3%>보병을 상대로 매우 좋음</indent>\n\n능력 부여:\n• <indent=3%><b>살아있는 우박</b></indent>"
+   "• <indent=3%>기본 장비를 업그레이드함</indent>\n• <indent=3%>보병에 매우 강함</indent>\n\n능력 부여:\n• <indent=3%><b>살아있는 우박</b></indent>"
   ],
   "upg_ork_warbossuniq_weapon_twin_name": [
    "ba35f7b7",

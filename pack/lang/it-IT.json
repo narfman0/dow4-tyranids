@@ -13,17 +13,17 @@
   "Biomass": "Biomassa",
   "Norn Emissary": "Emissario Norn",
   "Giant Melee Monster": "Mostro gigante da mischia",
-  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Spezza le armature in mischia</indent>\n• <indent=3%>Durevolezza molto elevata</indent>\n• <indent=3%>Lento, nessun attacco a distanza</indent>",
+  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Spezza le armature</indent>\n• <indent=3%>Durevolezza massima</indent>\n• <indent=3%>Lento, solo mischia</indent>",
   "Monstrous Talons": "Artigli mostruosi",
   "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>": "• <indent=3%>Forte contro veicoli e mostri</indent>\n• <indent=3%>Penetrazione armatura elevata</indent>\n• <indent=3%>Solo in mischia</indent>",
   "Singular Purpose": "Unico scopo",
   "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.": "Dilania il nemico bersaglio, uccidendo un membro e ripristinando PS se era vivo. Alle macchine infligge invece danni.",
   "Tyrant Guard": "Guardia del Tiranno",
-  "Protective Melee Infantry": "Fanteria da mischia protettiva",
-  "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Protegge le unità vicine</indent>\n• <indent=3%>Durevolezza molto elevata</indent>\n• <indent=3%>Lento, nessun attacco a distanza</indent>",
+  "Protective Melee Infantry": "Fanteria protettiva",
+  "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Protegge le unità vicine</indent>\n• <indent=3%>Durevolezza massima</indent>\n• <indent=3%>Lento, solo mischia</indent>",
   "Tyranid Warriors (Talons)": "Guerrieri Tiranidi (Artigli)",
-  "Melee Shock Infantry": "Fanteria da mischia d'urto",
-  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Efficace contro la fanteria pesante</indent>\n• <indent=3%>Mobilità elevata</indent>\n• <indent=3%>Nessun attacco a distanza</indent>",
+  "Melee Shock Infantry": "Fanteria d'urto",
+  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Anti-fanteria pesante</indent>\n• <indent=3%>Mobilità elevata</indent>\n• <indent=3%>Nessun tiro</indent>",
   "Guardian Organism": "Organismo guardiano",
   "Tyranids in range take less damage for a duration.": "I Tiranidi nel raggio d'azione subiscono meno danni per breve tempo.",
   "Adrenal Surge": "Scarica di adrenalina",
@@ -92,13 +92,13 @@
   "Deploy 2 groups of Spore Mines near the Commander.": "Schiera 2 gruppi di Mine Sporifere vicino al Comandante.",
   "Hardened Broods": "Covate temprate",
   "Genestealers, Raveners and Spore Mines take less damage from vehicles.": "Genestealer, Ravener e Mine Sporifere subiscono meno danni dai veicoli.",
-  "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>Combattente a elevata durevolezza</indent>\n• <indent=3%>Efficace a tutte le distanze</indent>\n• <indent=3%>Sprona le unità alleate</indent>",
-  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>Efficace in mischia</indent>\n• <indent=3%>Mobilità elevata</indent>\n• <indent=3%>Può scavare verso un nuovo punto</indent>",
-  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Può guarire creature grandi e strutture</indent>\n• <indent=3%>Inefficace in combattimento</indent>\n• <indent=3%>Durevolezza molto ridotta</indent>",
-  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Accelera le unità alleate</indent>\n• <indent=3%>Efficace a distanza ridotta</indent>\n• <indent=3%>Durevolezza media</indent>",
+  "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>Combattente tenace</indent>\n• <indent=3%>Efficace ovunque</indent>\n• <indent=3%>Sprona le unità alleate</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>Efficace in mischia</indent>\n• <indent=3%>Mobilità elevata</indent>\n• <indent=3%>Si sposta sottoterra</indent>",
+  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Cura mostri e strutture</indent>\n• <indent=3%>Scarso nello scontro</indent>\n• <indent=3%>Durevolezza molto ridotta</indent>",
+  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Accelera le unità alleate</indent>\n• <indent=3%>Efficace da vicino</indent>\n• <indent=3%>Durevolezza media</indent>",
   "Melee Infantry": "Fanteria da mischia",
-  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>Efficace contro la fanteria</indent>\n• <indent=3%>Durevolezza ridotta</indent>\n• <indent=3%>Può balzare sul nemico</indent>",
-  "Tyranid Commander": "Comandante Tiranide",
+  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>Buono contro fanteria</indent>\n• <indent=3%>Durevolezza ridotta</indent>\n• <indent=3%>Può balzare sul nemico</indent>",
+  "Tyranid Commander": "Comandante",
   "Termagants": "Termagant",
   "Hormagaunts": "Hormagaunt",
   "Rippers": "Squartatori",
@@ -112,10 +112,10 @@
   "Ravener Alpha": "Ravener Alfa",
   "Increase to further unlock the Tyranid arsenal. Biomass comes from what the swarm devours: every enemy model, vehicle, building and commander your units kill. Building Synapse Spires adds more.": "Aumentala per sbloccare altro arsenale dei Tiranidi. La Biomassa deriva da ciò che lo sciame divora: ogni modello, veicolo, struttura e comandante nemico ucciso dalle tue unità. Costruire Guglie sinaptiche ne aggiunge altra.",
   "Old One Eye": "Vecchio Guercio",
-  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>Slow</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>Efficace in mischia</indent>\n• <indent=3%>Lento</indent>\n• <indent=3%>Durevolezza molto elevata</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>Slow</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>Efficace in mischia</indent>\n• <indent=3%>Lento</indent>\n• <indent=3%>Durevolezza massima</indent>",
   "Spore Mines": "Mine Sporifere",
   "Melee Monster": "Mostro da mischia",
-  "• <indent=3%>Tears apart vehicles and monsters in melee</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Fa a pezzi veicoli e mostri in mischia</indent>\n• <indent=3%>Nessun attacco a distanza</indent>\n• <indent=3%>Durevolezza elevata</indent>",
+  "• <indent=3%>Tears apart big targets</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Sbrana veicoli e mostri</indent>\n• <indent=3%>Nessun tiro</indent>\n• <indent=3%>Durevolezza elevata</indent>",
   "Crushing Claws": "Chele stritolatrici",
   "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>": "• <indent=3%>Forte in mischia contro veicoli e mostri</indent>\n• <indent=3%>Sostituisce l'arma a distanza</indent>",
   "Tyranid Warriors": "Guerrieri Tiranidi",
@@ -267,7 +267,7 @@
   ],
   "bdg_ork_squighut_s1_description": [
    "e940f09f",
-   "• <indent=3%>Schiera Mine Sporifere</indent>\n• <indent=3%>Efficace contro i veicoli</indent>\n• <indent=3%>Tempo di ricarica lungo</indent>"
+   "• <indent=3%>Schiera Mine Sporifere</indent>\n• <indent=3%>Buono contro veicoli</indent>\n• <indent=3%>Tempo di ricarica lungo</indent>"
   ],
   "bdg_ork_workshop_s1_description": [
    "85f82279",
@@ -517,25 +517,153 @@
    "75d37c12",
    "Schiera un'unità di Ravener nella posizione bersaglio."
   ],
+  "unit_ork_alphasquiguniq_default_description": [
+   "5e64b9ec",
+   "• <indent=3%>Efficace in mischia</indent>\n• <indent=3%>Mobilità elevata</indent>\n• <indent=3%>Durevolezza massima</indent>"
+  ],
+  "unit_ork_bbosssquiguniq_bigthumpgun_description": [
+   "2600f9d6",
+   "• <indent=3%>Schermagliatore agile</indent>\n• <indent=3%>Efficace ovunque</indent>\n• <indent=3%>Potenzia gli alleati</indent>"
+  ],
+  "unit_ork_bbosssquiguniq_default_description": [
+   "2600f9d6",
+   "• <indent=3%>Schermagliatore agile</indent>\n• <indent=3%>Efficace ovunque</indent>\n• <indent=3%>Potenzia gli alleati</indent>"
+  ],
   "unit_ork_bbosssquiguniq_kustomshoota_description": [
    "85c0092f",
    "Signore dello Sciame"
   ],
+  "unit_ork_bbosssquiguniq_thumpgun_description": [
+   "2600f9d6",
+   "• <indent=3%>Schermagliatore agile</indent>\n• <indent=3%>Efficace ovunque</indent>\n• <indent=3%>Potenzia gli alleati</indent>"
+  ],
+  "unit_ork_bbossuniq_default_description": [
+   "99a9c7db",
+   "• <indent=3%>Factotum brutale</indent>\n• <indent=3%>Efficace in mischia</indent>\n• <indent=3%>Potenzia gli alleati</indent>"
+  ],
+  "unit_ork_beastboy_choppa_default_description": [
+   "986d0364",
+   "• <indent=3%>Efficace in mischia</indent>\n• <indent=3%>Buono contro fanteria</indent>\n• <indent=3%>Durevolezza media</indent>"
+  ],
   "unit_ork_choppaboy_choppa_default_description": [
    "9145f336",
-   "• <indent=3%>Efficace contro la fanteria</indent>\n• <indent=3%>Durevolezza ridotta</indent>\n• <indent=3%>Gratis con Biomassa al massimo</indent>"
+   "• <indent=3%>Buono contro fanteria</indent>\n• <indent=3%>Durevolezza ridotta</indent>\n• <indent=3%>Gratis: Biomassa max</indent>"
+  ],
+  "unit_ork_deffdread_bigshoota_default_description": [
+   "5a1164ee",
+   "• <indent=3%>Efficace ovunque</indent>\n• <indent=3%>Buono contro fanteria</indent>\n• <indent=3%>Durevolezza media</indent>"
+  ],
+  "unit_ork_deffdread_bigshoota_default_role": [
+   "838bc293",
+   "Camminatore"
+  ],
+  "unit_ork_deffdread_megablasta_description": [
+   "3354d921",
+   "• <indent=3%>Efficace da vicino</indent>\n• <indent=3%>Efficace contro tutto</indent>\n• <indent=3%>Durevolezza media</indent>"
+  ],
+  "unit_ork_deffdread_megablasta_role": [
+   "838bc293",
+   "Camminatore"
+  ],
+  "unit_ork_deffdread_rokkit_description": [
+   "4eaa1be8",
+   "• <indent=3%>Efficace a distanza</indent>\n• <indent=3%>Buono contro veicoli</indent>\n• <indent=3%>Durevolezza media</indent>"
+  ],
+  "unit_ork_deffdread_rokkit_role": [
+   "3f96fde6",
+   "Anti-armatura"
+  ],
+  "unit_ork_deffdread_skorcha_description": [
+   "df5ba6ba",
+   "• <indent=3%>Efficace da vicino</indent>\n• <indent=3%>Eccelle: fanteria</indent>\n• <indent=3%>Durevolezza media</indent>"
+  ],
+  "unit_ork_deffdread_skorcha_role": [
+   "b41da2c0",
+   "Anti-fanteria"
+  ],
+  "unit_ork_deffkopta_rokkit_default_description": [
+   "f5589e10",
+   "• <indent=3%>Efficace a distanza</indent>\n• <indent=3%>Buono contro veicoli</indent>\n• <indent=3%>Ignora molti ostacoli</indent>"
+  ],
+  "unit_ork_flashgitz_snazzgun_default_description": [
+   "2f340d1d",
+   "• <indent=3%>Efficace a distanza</indent>\n• <indent=3%>Eccelle: veicoli</indent>\n• <indent=3%>Inefficace in mischia</indent>"
+  ],
+  "unit_ork_flashgitz_snazzgun_default_role": [
+   "f7c288c1",
+   "Fanteria anticarro"
+  ],
+  "unit_ork_gorkanaut_megashoota_default_description": [
+   "1de2fc21",
+   "• <indent=3%>Efficace ovunque</indent>\n• <indent=3%>Eccelle contro tutto</indent>\n• <indent=3%>Durevolezza massima</indent>"
+  ],
+  "unit_ork_gorkanaut_megashoota_default_role": [
+   "91c2aa60",
+   "Camminatore colossale"
+  ],
+  "unit_ork_gretchin_blasta_default_description": [
+   "38f170e1",
+   "• <indent=3%>Esegue riparazioni</indent>\n• <indent=3%>Scarso nello scontro</indent>\n• <indent=3%>Durevolezza molto ridotta</indent>"
+  ],
+  "unit_ork_gretchin_knife_default_description": [
+   "38f170e1",
+   "• <indent=3%>Esegue riparazioni</indent>\n• <indent=3%>Scarso nello scontro</indent>\n• <indent=3%>Durevolezza molto ridotta</indent>"
   ],
   "unit_ork_gretchin_knife_default_name": [
    "3f041ed7",
    "Squartatori"
   ],
+  "unit_ork_gunwagon_kannon_default_description": [
+   "d908c689",
+   "• <indent=3%>Efficace a distanza</indent>\n• <indent=3%>Efficace contro tutto</indent>\n• <indent=3%>Durevolezza elevata</indent>"
+  ],
+  "unit_ork_gunwagon_killkannon_description": [
+   "8bca0371",
+   "• <indent=3%>Efficace a distanza</indent>\n• <indent=3%>Eccelle: fanteria</indent>\n• <indent=3%>Durevolezza elevata</indent>"
+  ],
+  "unit_ork_gunwagon_zzapgun_description": [
+   "4f4f1058",
+   "• <indent=3%>Efficace a distanza</indent>\n• <indent=3%>Eccelle: veicoli</indent>\n• <indent=3%>Durevolezza elevata</indent>"
+  ],
+  "unit_ork_meganob_kustomshoota_default_description": [
+   "0de5c1ba",
+   "• <indent=3%>Efficace ovunque</indent>\n• <indent=3%>Efficace contro tutto</indent>\n• <indent=3%>Durevolezza elevata</indent>"
+  ],
   "unit_ork_shootaboy_shoota_default_description": [
    "9145f336",
-   "• <indent=3%>Efficace contro la fanteria</indent>\n• <indent=3%>Durevolezza ridotta</indent>\n• <indent=3%>Gratis con Biomassa al massimo</indent>"
+   "• <indent=3%>Buono contro fanteria</indent>\n• <indent=3%>Durevolezza ridotta</indent>\n• <indent=3%>Gratis: Biomassa max</indent>"
+  ],
+  "unit_ork_stormboy_choppa_default_description": [
+   "497dbcdd",
+   "• <indent=3%>Efficace in mischia</indent>\n• <indent=3%>Buono contro fanteria</indent>\n• <indent=3%>Scavalca gli ostacoli</indent>"
   ],
   "unit_ork_targetdummy_default_name": [
    "b77dd972",
    "Cadavere di Tiranide"
+  ],
+  "unit_ork_warbossuniq_default_description": [
+   "095650ac",
+   "• <indent=3%>Combattente tenace</indent>\n• <indent=3%>Efficace ovunque</indent>\n• <indent=3%>Può teletrasportarsi</indent>"
+  ],
+  "unit_ork_warbossuniq_kustommegablasta_description": [
+   "095650ac",
+   "• <indent=3%>Combattente tenace</indent>\n• <indent=3%>Efficace ovunque</indent>\n• <indent=3%>Può teletrasportarsi</indent>"
+  ],
+  "unit_ork_warbossuniq_shokkrifle_description": [
+   "095650ac",
+   "• <indent=3%>Combattente tenace</indent>\n• <indent=3%>Efficace ovunque</indent>\n• <indent=3%>Può teletrasportarsi</indent>"
+  ],
+  "unit_ork_warbossuniq_twinbigshoota_description": [
+   "095650ac",
+   "• <indent=3%>Combattente tenace</indent>\n• <indent=3%>Efficace ovunque</indent>\n• <indent=3%>Può teletrasportarsi</indent>"
+  ],
+  "unit_ork_wurrboybase_default_description": [
+   "a190c088",
+   "• <indent=3%>Efficace a distanza</indent>\n• <indent=3%>Efficace contro tutto</indent>\n• <indent=3%>Potenti attacchi psichici</indent>"
+  ],
+  "unit_ork_wurrboyuniq_default_description": [
+   "a190c088",
+   "• <indent=3%>Efficace a distanza</indent>\n• <indent=3%>Efficace contro tutto</indent>\n• <indent=3%>Potenti attacchi psichici</indent>"
   ],
   "upg_ork_bbosssquiguniq_battlecry_description": [
    "e6f40b7e",
@@ -639,7 +767,7 @@
   ],
   "upg_ork_warbossuniq_weapon_twin_description": [
    "93a5921f",
-   "• <indent=3%>Potenzia l'armamento predefinito</indent>\n• <indent=3%>Eccellente contro la fanteria</indent>\n\nConferisce l'abilità:\n• <indent=3%><b>Grandine vivente</b></indent>"
+   "• <indent=3%>Potenzia l'armamento predefinito</indent>\n• <indent=3%>Eccelle: fanteria</indent>\n\nConferisce l'abilità:\n• <indent=3%><b>Grandine vivente</b></indent>"
   ],
   "upg_ork_warbossuniq_weapon_twin_name": [
    "ba35f7b7",

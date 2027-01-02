@@ -12,18 +12,18 @@
   "Psychic synapse node of the swarm.": "Nœud synaptique psychique de l'essaim.",
   "Biomass": "Biomasse",
   "Norn Emissary": "Émissaire Norne",
-  "Giant Melee Monster": "Monstre géant au corps-à-corps",
-  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Brise les armures au corps-à-corps</indent>\n• <indent=3%>Durabilité très élevée</indent>\n• <indent=3%>Lent, pas d'attaque à distance</indent>",
+  "Giant Melee Monster": "Monstre géant",
+  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Brise les armures</indent>\n• <indent=3%>Durabilité très élevée</indent>\n• <indent=3%>Lent, corps-à-corps</indent>",
   "Monstrous Talons": "Griffes monstrueuses",
   "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>": "• <indent=3%>Très efficace contre les véhicules et les monstres</indent>\n• <indent=3%>Pénétration d'armure élevée</indent>\n• <indent=3%>Corps-à-corps uniquement</indent>",
   "Singular Purpose": "But unique",
   "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.": "Déchire l'ennemi ciblé, tue un membre et restaure des PV s'il était vivant. Inflige des dégâts aux machines à la place.",
   "Tyrant Guard": "Garde du Tyran",
-  "Protective Melee Infantry": "Protecteurs au corps-à-corps",
-  "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Protège les unités proches</indent>\n• <indent=3%>Durabilité très élevée</indent>\n• <indent=3%>Lent, pas d'attaque à distance</indent>",
+  "Protective Melee Infantry": "Infanterie protectrice",
+  "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Protège les alliés</indent>\n• <indent=3%>Durabilité très élevée</indent>\n• <indent=3%>Lent, corps-à-corps</indent>",
   "Tyranid Warriors (Talons)": "Guerriers Tyranides (griffes)",
-  "Melee Shock Infantry": "Troupes de choc au corps-à-corps",
-  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Efficace contre l'infanterie lourde</indent>\n• <indent=3%>Grande mobilité</indent>\n• <indent=3%>Pas d'attaque à distance</indent>",
+  "Melee Shock Infantry": "Troupes de choc",
+  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Anti-infanterie lourde</indent>\n• <indent=3%>Grande mobilité</indent>\n• <indent=3%>Pas d'attaque de tir</indent>",
   "Guardian Organism": "Organisme gardien",
   "Tyranids in range take less damage for a duration.": "Réduit temporairement les dégâts subis par les Tyranides à portée.",
   "Adrenal Surge": "Poussée d'adrénaline",
@@ -92,13 +92,13 @@
   "Deploy 2 groups of Spore Mines near the Commander.": "Déploie 2 groupes de Spores Mines près du commandant.",
   "Hardened Broods": "Couvées endurcies",
   "Genestealers, Raveners and Spore Mines take less damage from vehicles.": "Réduit les dégâts infligés par les véhicules aux Genestealers, aux Rôdeurs et aux Spores Mines.",
-  "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>Bagarreur très durable</indent>\n• <indent=3%>Efficace à toutes portées</indent>\n• <indent=3%>Stimule les unités alliées</indent>",
-  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>Efficace au corps-à-corps</indent>\n• <indent=3%>Grande mobilité</indent>\n• <indent=3%>Peut s'enfouir pour changer de position</indent>",
-  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Peut soigner les grandes créatures et les structures</indent>\n• <indent=3%>Peu efficace au combat</indent>\n• <indent=3%>Durabilité très faible</indent>",
-  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Accélère les unités alliées</indent>\n• <indent=3%>Efficace à courte portée</indent>\n• <indent=3%>Durabilité moyenne</indent>",
-  "Melee Infantry": "Infanterie au corps-à-corps",
-  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>Efficace contre l'infanterie</indent>\n• <indent=3%>Faible durabilité</indent>\n• <indent=3%>Peut bondir sur l'ennemi</indent>",
-  "Tyranid Commander": "Commandant tyranide",
+  "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>Bagarreur très durable</indent>\n• <indent=3%>Bon à toute portée</indent>\n• <indent=3%>Stimule les alliés</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>Bon au corps-à-corps</indent>\n• <indent=3%>Grande mobilité</indent>\n• <indent=3%>Se déplace sous terre</indent>",
+  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Soigne monstres et murs</indent>\n• <indent=3%>Peu efficace au combat</indent>\n• <indent=3%>Durabilité très faible</indent>",
+  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Accélère les unités alliées</indent>\n• <indent=3%>Bon à courte portée</indent>\n• <indent=3%>Durabilité moyenne</indent>",
+  "Melee Infantry": "Infanterie de mêlée",
+  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>Bon contre l'infanterie</indent>\n• <indent=3%>Faible durabilité</indent>\n• <indent=3%>Peut bondir sur l'ennemi</indent>",
+  "Tyranid Commander": "Commandant",
   "Termagants": "Termagants",
   "Hormagaunts": "Hormagaunts",
   "Rippers": "Voraces",
@@ -112,10 +112,10 @@
   "Ravener Alpha": "Rôdeur Alpha",
   "Increase to further unlock the Tyranid arsenal. Biomass comes from what the swarm devours: every enemy model, vehicle, building and commander your units kill. Building Synapse Spires adds more.": "Augmentez-la pour déverrouiller davantage l'arsenal tyranide. La Biomasse provient de ce que l'essaim dévore : chaque membre d'escouade, véhicule, structure et commandant ennemi tué par vos unités. La construction de Flèches synaptiques en rapporte aussi.",
   "Old One Eye": "Vieux Borgne",
-  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>Slow</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>Efficace au corps-à-corps</indent>\n• <indent=3%>Lent</indent>\n• <indent=3%>Durabilité très élevée</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>Slow</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>Bon au corps-à-corps</indent>\n• <indent=3%>Lent</indent>\n• <indent=3%>Durabilité très élevée</indent>",
   "Spore Mines": "Spores Mines",
-  "Melee Monster": "Monstre au corps-à-corps",
-  "• <indent=3%>Tears apart vehicles and monsters in melee</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Déchiquette les véhicules et les monstres au corps-à-corps</indent>\n• <indent=3%>Pas d'attaque à distance</indent>\n• <indent=3%>Durabilité élevée</indent>",
+  "Melee Monster": "Monstre de mêlée",
+  "• <indent=3%>Tears apart big targets</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Broie les gros ennemis</indent>\n• <indent=3%>Pas d'attaque de tir</indent>\n• <indent=3%>Durabilité élevée</indent>",
   "Crushing Claws": "Pinces broyeuses",
   "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>": "• <indent=3%>Très efficace au corps-à-corps contre les véhicules et les monstres</indent>\n• <indent=3%>Remplace l'arme à distance</indent>",
   "Tyranid Warriors": "Guerriers Tyranides",
@@ -267,7 +267,7 @@
   ],
   "bdg_ork_squighut_s1_description": [
    "e940f09f",
-   "• <indent=3%>Déploie des Spores Mines</indent>\n• <indent=3%>Efficace contre les véhicules</indent>\n• <indent=3%>Temps de recharge élevé</indent>"
+   "• <indent=3%>Déploie des Spores Mines</indent>\n• <indent=3%>Bon contre véhicules</indent>\n• <indent=3%>Temps de recharge élevé</indent>"
   ],
   "bdg_ork_workshop_s1_description": [
    "85f82279",
@@ -517,25 +517,157 @@
    "75d37c12",
    "Déploie une unité de Rôdeurs à l'emplacement ciblé."
   ],
+  "unit_ork_alphasquiguniq_default_description": [
+   "5e64b9ec",
+   "• <indent=3%>Bon au corps-à-corps</indent>\n• <indent=3%>Grande mobilité</indent>\n• <indent=3%>Durabilité très élevée</indent>"
+  ],
+  "unit_ork_bbosssquiguniq_bigthumpgun_description": [
+   "2600f9d6",
+   "• <indent=3%>Escarmoucheur mobile</indent>\n• <indent=3%>Bon à toute portée</indent>\n• <indent=3%>Renforce les alliés</indent>"
+  ],
+  "unit_ork_bbosssquiguniq_default_description": [
+   "2600f9d6",
+   "• <indent=3%>Escarmoucheur mobile</indent>\n• <indent=3%>Bon à toute portée</indent>\n• <indent=3%>Renforce les alliés</indent>"
+  ],
   "unit_ork_bbosssquiguniq_kustomshoota_description": [
    "85c0092f",
    "Maître des Essaims"
   ],
+  "unit_ork_bbosssquiguniq_thumpgun_description": [
+   "2600f9d6",
+   "• <indent=3%>Escarmoucheur mobile</indent>\n• <indent=3%>Bon à toute portée</indent>\n• <indent=3%>Renforce les alliés</indent>"
+  ],
+  "unit_ork_bbossuniq_default_description": [
+   "99a9c7db",
+   "• <indent=3%>Brute polyvalente</indent>\n• <indent=3%>Bon au corps-à-corps</indent>\n• <indent=3%>Renforce les alliés</indent>"
+  ],
+  "unit_ork_beastboy_choppa_default_description": [
+   "986d0364",
+   "• <indent=3%>Bon au corps-à-corps</indent>\n• <indent=3%>Bon contre l'infanterie</indent>\n• <indent=3%>Durabilité moyenne</indent>"
+  ],
+  "unit_ork_bombsquig_standard_default_description": [
+   "a66e77da",
+   "• <indent=3%>Explose au contact</indent>\n• <indent=3%>Dégâts de zone</indent>\n• <indent=3%>Grande mobilité</indent>"
+  ],
   "unit_ork_choppaboy_choppa_default_description": [
    "9145f336",
-   "• <indent=3%>Efficace contre l'infanterie</indent>\n• <indent=3%>Faible durabilité</indent>\n• <indent=3%>Gratuit quand la Biomasse est au maximum</indent>"
+   "• <indent=3%>Bon contre l'infanterie</indent>\n• <indent=3%>Faible durabilité</indent>\n• <indent=3%>Gratuit : Biomasse</indent>"
+  ],
+  "unit_ork_choppaboy_choppa_default_role": [
+   "f7486c99",
+   "Infanterie de mêlée"
+  ],
+  "unit_ork_deffdread_bigshoota_default_description": [
+   "5a1164ee",
+   "• <indent=3%>Bon à toute portée</indent>\n• <indent=3%>Bon contre l'infanterie</indent>\n• <indent=3%>Durabilité moyenne</indent>"
+  ],
+  "unit_ork_deffdread_megablasta_description": [
+   "3354d921",
+   "• <indent=3%>Bon à courte portée</indent>\n• <indent=3%>Efficace contre tout</indent>\n• <indent=3%>Durabilité moyenne</indent>"
+  ],
+  "unit_ork_deffdread_rokkit_description": [
+   "4eaa1be8",
+   "• <indent=3%>Efficace à distance</indent>\n• <indent=3%>Bon contre véhicules</indent>\n• <indent=3%>Durabilité moyenne</indent>"
+  ],
+  "unit_ork_deffdread_rokkit_role": [
+   "3f96fde6",
+   "Marcheur anti-char"
+  ],
+  "unit_ork_deffdread_skorcha_description": [
+   "df5ba6ba",
+   "• <indent=3%>Bon à courte portée</indent>\n• <indent=3%>Excelle : infanterie</indent>\n• <indent=3%>Durabilité moyenne</indent>"
+  ],
+  "unit_ork_deffdread_skorcha_role": [
+   "b41da2c0",
+   "Anti-infanterie"
+  ],
+  "unit_ork_deffkopta_rokkit_default_description": [
+   "f5589e10",
+   "• <indent=3%>Efficace à distance</indent>\n• <indent=3%>Bon contre véhicules</indent>\n• <indent=3%>Ignore bien des obstacles</indent>"
+  ],
+  "unit_ork_flashgitz_snazzgun_default_description": [
+   "2f340d1d",
+   "• <indent=3%>Efficace à distance</indent>\n• <indent=3%>Excelle : véhicules</indent>\n• <indent=3%>Faible en mêlée</indent>"
+  ],
+  "unit_ork_flashgitz_snazzgun_default_role": [
+   "f7c288c1",
+   "Infanterie anti-char"
+  ],
+  "unit_ork_gorkanaut_megashoota_default_description": [
+   "1de2fc21",
+   "• <indent=3%>Bon à toute portée</indent>\n• <indent=3%>Excelle contre tout</indent>\n• <indent=3%>Durabilité très élevée</indent>"
+  ],
+  "unit_ork_gretchin_blasta_default_description": [
+   "38f170e1",
+   "• <indent=3%>Peut réparer</indent>\n• <indent=3%>Peu efficace au combat</indent>\n• <indent=3%>Durabilité très faible</indent>"
+  ],
+  "unit_ork_gretchin_knife_default_description": [
+   "38f170e1",
+   "• <indent=3%>Peut réparer</indent>\n• <indent=3%>Peu efficace au combat</indent>\n• <indent=3%>Durabilité très faible</indent>"
   ],
   "unit_ork_gretchin_knife_default_name": [
    "3f041ed7",
    "Voraces"
   ],
+  "unit_ork_gunwagon_kannon_default_description": [
+   "d908c689",
+   "• <indent=3%>Efficace à distance</indent>\n• <indent=3%>Efficace contre tout</indent>\n• <indent=3%>Durabilité élevée</indent>"
+  ],
+  "unit_ork_gunwagon_killkannon_description": [
+   "8bca0371",
+   "• <indent=3%>Efficace à distance</indent>\n• <indent=3%>Excelle : infanterie</indent>\n• <indent=3%>Durabilité élevée</indent>"
+  ],
+  "unit_ork_gunwagon_zzapgun_description": [
+   "4f4f1058",
+   "• <indent=3%>Efficace à distance</indent>\n• <indent=3%>Excelle : véhicules</indent>\n• <indent=3%>Durabilité élevée</indent>"
+  ],
+  "unit_ork_meganob_kustomshoota_default_description": [
+   "0de5c1ba",
+   "• <indent=3%>Bon à toute portée</indent>\n• <indent=3%>Efficace contre tout</indent>\n• <indent=3%>Durabilité élevée</indent>"
+  ],
   "unit_ork_shootaboy_shoota_default_description": [
    "9145f336",
-   "• <indent=3%>Efficace contre l'infanterie</indent>\n• <indent=3%>Faible durabilité</indent>\n• <indent=3%>Gratuit quand la Biomasse est au maximum</indent>"
+   "• <indent=3%>Bon contre l'infanterie</indent>\n• <indent=3%>Faible durabilité</indent>\n• <indent=3%>Gratuit : Biomasse</indent>"
+  ],
+  "unit_ork_squighogboy_standard_default_description": [
+   "7b1a5797",
+   "• <indent=3%>Bon au corps-à-corps</indent>\n• <indent=3%>Grande mobilité</indent>\n• <indent=3%>Peut lancer des explosifs</indent>"
+  ],
+  "unit_ork_squighogboy_standard_default_role": [
+   "f7486c99",
+   "Infanterie de mêlée"
+  ],
+  "unit_ork_stormboy_choppa_default_description": [
+   "497dbcdd",
+   "• <indent=3%>Bon au corps-à-corps</indent>\n• <indent=3%>Bon contre l'infanterie</indent>\n• <indent=3%>Saute les obstacles</indent>"
   ],
   "unit_ork_targetdummy_default_name": [
    "b77dd972",
    "Cadavre de Tyranide"
+  ],
+  "unit_ork_warbossuniq_default_description": [
+   "095650ac",
+   "• <indent=3%>Bagarreur très durable</indent>\n• <indent=3%>Bon à toute portée</indent>\n• <indent=3%>Se téléporte à l'abri</indent>"
+  ],
+  "unit_ork_warbossuniq_kustommegablasta_description": [
+   "095650ac",
+   "• <indent=3%>Bagarreur très durable</indent>\n• <indent=3%>Bon à toute portée</indent>\n• <indent=3%>Se téléporte à l'abri</indent>"
+  ],
+  "unit_ork_warbossuniq_shokkrifle_description": [
+   "095650ac",
+   "• <indent=3%>Bagarreur très durable</indent>\n• <indent=3%>Bon à toute portée</indent>\n• <indent=3%>Se téléporte à l'abri</indent>"
+  ],
+  "unit_ork_warbossuniq_twinbigshoota_description": [
+   "095650ac",
+   "• <indent=3%>Bagarreur très durable</indent>\n• <indent=3%>Bon à toute portée</indent>\n• <indent=3%>Se téléporte à l'abri</indent>"
+  ],
+  "unit_ork_wurrboybase_default_description": [
+   "a190c088",
+   "• <indent=3%>Efficace à distance</indent>\n• <indent=3%>Efficace contre tout</indent>\n• <indent=3%>Attaques psychiques fortes</indent>"
+  ],
+  "unit_ork_wurrboyuniq_default_description": [
+   "a190c088",
+   "• <indent=3%>Efficace à distance</indent>\n• <indent=3%>Efficace contre tout</indent>\n• <indent=3%>Attaques psychiques fortes</indent>"
   ],
   "upg_ork_bbosssquiguniq_battlecry_description": [
    "e6f40b7e",
@@ -639,7 +771,7 @@
   ],
   "upg_ork_warbossuniq_weapon_twin_description": [
    "93a5921f",
-   "• <indent=3%>Améliore les armes par défaut</indent>\n• <indent=3%>Excelle contre l'infanterie</indent>\n\nConfère la capacité :\n• <indent=3%><b>Grêle vivante</b></indent>"
+   "• <indent=3%>Améliore les armes par défaut</indent>\n• <indent=3%>Excelle : infanterie</indent>\n\nConfère la capacité :\n• <indent=3%><b>Grêle vivante</b></indent>"
   ],
   "upg_ork_warbossuniq_weapon_twin_name": [
    "ba35f7b7",

@@ -207,7 +207,7 @@
     "unit_ork_deffdread_megablasta_name": "Carnifex",
     "unit_ork_deffdread_melee_name": "Carnifex",
     "unit_tyr_deffdread_melee_role": "Melee Monster",
-    "unit_tyr_deffdread_melee_description": "• <indent=3%>Tears apart vehicles and monsters in melee</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>",
+    "unit_tyr_deffdread_melee_description": "• <indent=3%>Tears apart big targets</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>",
     "upg_tyr_deffdread_melee_name": "Crushing Claws",
     "upg_tyr_deffdread_melee_description": "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>",
     "unit_ork_deffdread_rokkit_name": "Carnifex",
