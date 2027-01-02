@@ -13,17 +13,17 @@
   "Biomass": "Biomasa",
   "Norn Emissary": "Emisario Norn",
   "Giant Melee Monster": "Monstruo gigante",
-  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Rompe blindajes</indent>\n• <indent=3%>Resistencia muy alta</indent>\n• <indent=3%>Lento, solo de cerca</indent>",
+  "• <indent=3%>Rips armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Rompe blindajes</indent>\n• <indent=3%>Resistencia muy alta</indent>\n• <indent=3%>Lento, solo de cerca</indent>",
   "Monstrous Talons": "Garras monstruosas",
   "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>": "• <indent=3%>Fuerte contra vehículos y monstruos</indent>\n• <indent=3%>Gran perforación de blindaje</indent>\n• <indent=3%>Solo cuerpo a cuerpo</indent>",
   "Singular Purpose": "Propósito singular",
   "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.": "Desgarra al enemigo objetivo, mata a un miembro y restaura salud si estaba vivo. A las máquinas les inflige daño.",
   "Tyrant Guard": "Guardia del Tirano",
-  "Protective Melee Infantry": "Infantería protectora",
+  "Melee Bodyguards": "Infantería protectora",
   "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Protege a los aliados</indent>\n• <indent=3%>Resistencia muy alta</indent>\n• <indent=3%>Lento, solo de cerca</indent>",
   "Tyranid Warriors (Talons)": "Guerreros Tiránidos (garras)",
   "Melee Shock Infantry": "Tropa de asalto",
-  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Bueno: infantería pesada</indent>\n• <indent=3%>Movilidad alta</indent>\n• <indent=3%>Sin ataque a distancia</indent>",
+  "• <indent=3%>Slays heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Bueno: infantería pesada</indent>\n• <indent=3%>Movilidad alta</indent>\n• <indent=3%>Sin ataque a distancia</indent>",
   "Guardian Organism": "Organismo guardián",
   "Tyranids in range take less damage for a duration.": "Los Tiránidos dentro del alcance reciben menos daño durante un tiempo.",
   "Adrenal Surge": "Oleada de adrenalina",
@@ -93,9 +93,9 @@
   "Hardened Broods": "Progenies endurecidas",
   "Genestealers, Raveners and Spore Mines take less damage from vehicles.": "Los Genestealers, los Mantifex y las Esporas Mina reciben menos daño de los vehículos.",
   "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>Luchador muy resistente</indent>\n• <indent=3%>Eficaz a todo alcance</indent>\n• <indent=3%>Azuza a los aliados</indent>",
-  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>Eficaz de cerca</indent>\n• <indent=3%>Movilidad alta</indent>\n• <indent=3%>Viaja bajo tierra</indent>",
-  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Cura monstruos y edificios</indent>\n• <indent=3%>Ineficaz en combate</indent>\n• <indent=3%>Resistencia muy baja</indent>",
-  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Acelera a los aliados</indent>\n• <indent=3%>Eficaz a corta distancia</indent>\n• <indent=3%>Resistencia moderada</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Travels underground</indent>": "• <indent=3%>Eficaz de cerca</indent>\n• <indent=3%>Movilidad alta</indent>\n• <indent=3%>Viaja bajo tierra</indent>",
+  "• <indent=3%>Heals beasts and buildings</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Cura monstruos y edificios</indent>\n• <indent=3%>Ineficaz en combate</indent>\n• <indent=3%>Resistencia muy baja</indent>",
+  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective up close</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Acelera a los aliados</indent>\n• <indent=3%>Eficaz a corta distancia</indent>\n• <indent=3%>Resistencia moderada</indent>",
   "Melee Infantry": "Tropa de choque",
   "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>Bueno: infantería</indent>\n• <indent=3%>Resistencia baja</indent>\n• <indent=3%>Puede saltar sobre el enemigo</indent>",
   "Tyranid Commander": "Comandante",
@@ -116,6 +116,13 @@
   "Spore Mines": "Esporas Mina",
   "Melee Monster": "Monstruo de choque",
   "• <indent=3%>Tears apart big targets</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Destroza lo grande</indent>\n• <indent=3%>Sin ataque a distancia</indent>\n• <indent=3%>Resistencia alta</indent>",
+  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Free at full Biomass</indent>": "• <indent=3%>Bueno: infantería</indent>\n• <indent=3%>Resistencia baja</indent>\n• <indent=3%>Gratis: biomasa llena</indent>",
+  "• <indent=3%>Effective up close</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Eficaz a corta distancia</indent>\n• <indent=3%>Bueno contra todo</indent>\n• <indent=3%>Resistencia moderada</indent>",
+  "• <indent=3%>Effective up close</indent>\n• <indent=3%>Excels versus infantry</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Eficaz a corta distancia</indent>\n• <indent=3%>Demoledor: infantería</indent>\n• <indent=3%>Resistencia moderada</indent>",
+  "• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Excels versus all foes</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>Eficaz a todo alcance</indent>\n• <indent=3%>Demoledor con todo</indent>\n• <indent=3%>Resistencia muy alta</indent>",
+  "• <indent=3%>Effective at range</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Eficaz a distancia</indent>\n• <indent=3%>Bueno contra todo</indent>\n• <indent=3%>Resistencia alta</indent>",
+  "• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Eficaz a todo alcance</indent>\n• <indent=3%>Bueno contra todo</indent>\n• <indent=3%>Resistencia alta</indent>",
+  "• <indent=3%>Effective at range</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>Powerful psychic attacks</indent>": "• <indent=3%>Eficaz a distancia</indent>\n• <indent=3%>Bueno contra todo</indent>\n• <indent=3%>Potentes ataques psíquicos</indent>",
   "Crushing Claws": "Garras aplastadoras",
   "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>": "• <indent=3%>Fuerte cuerpo a cuerpo contra vehículos y monstruos</indent>\n• <indent=3%>Sustituye el arma a distancia</indent>",
   "Tyranid Warriors": "Guerreros Tiránidos",
@@ -561,17 +568,9 @@
    "5a1164ee",
    "• <indent=3%>Eficaz a todo alcance</indent>\n• <indent=3%>Bueno: infantería</indent>\n• <indent=3%>Resistencia moderada</indent>"
   ],
-  "unit_ork_deffdread_megablasta_description": [
-   "3354d921",
-   "• <indent=3%>Eficaz a corta distancia</indent>\n• <indent=3%>Bueno contra todo</indent>\n• <indent=3%>Resistencia moderada</indent>"
-  ],
   "unit_ork_deffdread_rokkit_description": [
    "4eaa1be8",
    "• <indent=3%>Eficaz a distancia</indent>\n• <indent=3%>Bueno: vehículos</indent>\n• <indent=3%>Resistencia moderada</indent>"
-  ],
-  "unit_ork_deffdread_skorcha_description": [
-   "df5ba6ba",
-   "• <indent=3%>Eficaz a corta distancia</indent>\n• <indent=3%>Demoledor: infantería</indent>\n• <indent=3%>Resistencia moderada</indent>"
   ],
   "unit_ork_deffkopta_rokkit_default_description": [
    "f5589e10",
@@ -613,10 +612,6 @@
    "4f4f1058",
    "• <indent=3%>Eficaz a distancia</indent>\n• <indent=3%>Demoledor: vehículos</indent>\n• <indent=3%>Resistencia alta</indent>"
   ],
-  "unit_ork_meganob_kustomshoota_default_description": [
-   "0de5c1ba",
-   "• <indent=3%>Eficaz a todo alcance</indent>\n• <indent=3%>Bueno contra todo</indent>\n• <indent=3%>Resistencia alta</indent>"
-  ],
   "unit_ork_shootaboy_shoota_default_description": [
    "9145f336",
    "• <indent=3%>Bueno: infantería</indent>\n• <indent=3%>Resistencia baja</indent>\n• <indent=3%>Gratis: biomasa llena</indent>"
@@ -652,10 +647,6 @@
   "unit_ork_warbossuniq_twinbigshoota_description": [
    "095650ac",
    "• <indent=3%>Luchador muy resistente</indent>\n• <indent=3%>Eficaz a todo alcance</indent>\n• <indent=3%>Se teletransporta</indent>"
-  ],
-  "unit_ork_wurrboybase_default_description": [
-   "a190c088",
-   "• <indent=3%>Eficaz a distancia</indent>\n• <indent=3%>Bueno contra todo</indent>\n• <indent=3%>Potentes ataques psíquicos</indent>"
   ],
   "unit_ork_wurrboyuniq_default_description": [
    "a190c088",

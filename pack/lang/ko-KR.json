@@ -13,17 +13,17 @@
   "Biomass": "바이오매스",
   "Norn Emissary": "노른 에미서리",
   "Giant Melee Monster": "거대 근접 괴수",
-  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>근접전에서 장갑 파괴</indent>\n• <indent=3%>내구도 매우 높음</indent>\n• <indent=3%>느림, 원거리 공격 없음</indent>",
+  "• <indent=3%>Rips armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>근접전에서 장갑 파괴</indent>\n• <indent=3%>내구도 매우 높음</indent>\n• <indent=3%>느림, 원거리 공격 없음</indent>",
   "Monstrous Talons": "괴수의 발톱",
   "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>": "• <indent=3%>차량과 괴수를 상대로 강함</indent>\n• <indent=3%>장갑 관통 높음</indent>\n• <indent=3%>근접 전용</indent>",
   "Singular Purpose": "단 하나의 목적",
   "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.": "적 대상을 물어뜯어 분대원 하나를 처치하고, 살아있는 대상이면 체력을 회복합니다. 기계에는 대신 피해를 줍니다.",
   "Tyrant Guard": "타이런트 가드",
-  "Protective Melee Infantry": "방호 근접 보병",
+  "Melee Bodyguards": "방호 근접 보병",
   "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>주변 유닛을 보호함</indent>\n• <indent=3%>내구도 매우 높음</indent>\n• <indent=3%>느림, 원거리 공격 없음</indent>",
   "Tyranid Warriors (Talons)": "티라니드 워리어(발톱)",
   "Melee Shock Infantry": "근접 돌격 보병",
-  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>중보병을 상대로 좋음</indent>\n• <indent=3%>높은 기동성</indent>\n• <indent=3%>원거리 공격 없음</indent>",
+  "• <indent=3%>Slays heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>중보병을 상대로 좋음</indent>\n• <indent=3%>높은 기동성</indent>\n• <indent=3%>원거리 공격 없음</indent>",
   "Guardian Organism": "수호 생체",
   "Tyranids in range take less damage for a duration.": "일정 시간 동안 범위 내에 있는 티라니드가 받는 피해량이 감소합니다.",
   "Adrenal Surge": "아드레날린 폭주",
@@ -93,9 +93,9 @@
   "Hardened Broods": "단련된 브루드",
   "Genestealers, Raveners and Spore Mines take less damage from vehicles.": "진스틸러, 레이브너, 스포어 마인이 차량에게 받는 피해량이 감소합니다.",
   "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>튼튼한 싸움꾼</indent>\n• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>동맹 유닛을 독려함</indent>",
-  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>근접전에 효과적임</indent>\n• <indent=3%>높은 기동성</indent>\n• <indent=3%>땅속으로 이동 가능</indent>",
-  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>괴수와 구조물 치유 가능</indent>\n• <indent=3%>전투에서 비효율적임</indent>\n• <indent=3%>내구도 매우 낮음</indent>",
-  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>동맹 유닛을 빠르게 만듦</indent>\n• <indent=3%>근거리에서 효과적임</indent>\n• <indent=3%>내구도 보통</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Travels underground</indent>": "• <indent=3%>근접전에 효과적임</indent>\n• <indent=3%>높은 기동성</indent>\n• <indent=3%>땅속으로 이동 가능</indent>",
+  "• <indent=3%>Heals beasts and buildings</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>괴수와 구조물 치유 가능</indent>\n• <indent=3%>전투에서 비효율적임</indent>\n• <indent=3%>내구도 매우 낮음</indent>",
+  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective up close</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>동맹 유닛을 빠르게 만듦</indent>\n• <indent=3%>근거리에서 효과적임</indent>\n• <indent=3%>내구도 보통</indent>",
   "Melee Infantry": "근접 보병",
   "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>보병을 상대로 좋음</indent>\n• <indent=3%>내구도 낮음</indent>\n• <indent=3%>적에게 도약할 수 있음</indent>",
   "Tyranid Commander": "티라니드 지휘관",
@@ -116,6 +116,13 @@
   "Spore Mines": "스포어 마인",
   "Melee Monster": "근접 괴수",
   "• <indent=3%>Tears apart big targets</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>차량과 괴수를 찢음</indent>\n• <indent=3%>원거리 공격 없음</indent>\n• <indent=3%>내구도 높음</indent>",
+  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Free at full Biomass</indent>": "• <indent=3%>보병을 상대로 좋음</indent>\n• <indent=3%>내구도 낮음</indent>\n• <indent=3%>바이오매스 최대: 무료</indent>",
+  "• <indent=3%>Effective up close</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>근거리에서 효과적임</indent>\n• <indent=3%>모든 대상에 강함</indent>\n• <indent=3%>내구도 보통</indent>",
+  "• <indent=3%>Effective up close</indent>\n• <indent=3%>Excels versus infantry</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>근거리에서 효과적임</indent>\n• <indent=3%>보병에 매우 강함</indent>\n• <indent=3%>내구도 보통</indent>",
+  "• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Excels versus all foes</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>모든 대상에 매우 강함</indent>\n• <indent=3%>내구도 매우 높음</indent>",
+  "• <indent=3%>Effective at range</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>원거리에서 효과적임</indent>\n• <indent=3%>모든 대상에 강함</indent>\n• <indent=3%>내구도 높음</indent>",
+  "• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>모든 대상에 강함</indent>\n• <indent=3%>내구도 높음</indent>",
+  "• <indent=3%>Effective at range</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>Powerful psychic attacks</indent>": "• <indent=3%>원거리에서 효과적임</indent>\n• <indent=3%>모든 대상에 강함</indent>\n• <indent=3%>강력한 사이킥 공격</indent>",
   "Crushing Claws": "크러싱 클로",
   "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>": "• <indent=3%>근접전에서 차량과 괴수를 상대로 강함</indent>\n• <indent=3%>원거리 무기를 대체함</indent>",
   "Tyranid Warriors": "티라니드 워리어",
@@ -541,14 +548,6 @@
    "5a1164ee",
    "• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>보병을 상대로 좋음</indent>\n• <indent=3%>내구도 보통</indent>"
   ],
-  "unit_ork_deffdread_megablasta_description": [
-   "3354d921",
-   "• <indent=3%>근거리에서 효과적임</indent>\n• <indent=3%>모든 대상에 강함</indent>\n• <indent=3%>내구도 보통</indent>"
-  ],
-  "unit_ork_deffdread_skorcha_description": [
-   "df5ba6ba",
-   "• <indent=3%>근거리에서 효과적임</indent>\n• <indent=3%>보병에 매우 강함</indent>\n• <indent=3%>내구도 보통</indent>"
-  ],
   "unit_ork_deffkopta_rokkit_default_description": [
    "f5589e10",
    "• <indent=3%>원거리에서 효과적임</indent>\n• <indent=3%>차량을 상대로 좋음</indent>\n• <indent=3%>장애물 대부분 무시</indent>"
@@ -577,10 +576,6 @@
    "4f4f1058",
    "• <indent=3%>원거리에서 효과적임</indent>\n• <indent=3%>차량에 매우 강함</indent>\n• <indent=3%>내구도 높음</indent>"
   ],
-  "unit_ork_meganob_kustomshoota_default_description": [
-   "0de5c1ba",
-   "• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>모든 대상에 강함</indent>\n• <indent=3%>내구도 높음</indent>"
-  ],
   "unit_ork_shootaboy_shoota_default_description": [
    "9145f336",
    "• <indent=3%>보병을 상대로 좋음</indent>\n• <indent=3%>내구도 낮음</indent>\n• <indent=3%>바이오매스 최대: 무료</indent>"
@@ -608,10 +603,6 @@
   "unit_ork_warbossuniq_twinbigshoota_description": [
    "095650ac",
    "• <indent=3%>튼튼한 싸움꾼</indent>\n• <indent=3%>모든 거리에 효과적</indent>\n• <indent=3%>안전지대로 순간이동</indent>"
-  ],
-  "unit_ork_wurrboybase_default_description": [
-   "a190c088",
-   "• <indent=3%>원거리에서 효과적임</indent>\n• <indent=3%>모든 대상에 강함</indent>\n• <indent=3%>강력한 사이킥 공격</indent>"
   ],
   "unit_ork_wurrboyuniq_default_description": [
    "a190c088",

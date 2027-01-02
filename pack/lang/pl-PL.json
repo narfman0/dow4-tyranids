@@ -13,17 +13,17 @@
   "Biomass": "Biomasa",
   "Norn Emissary": "Emisariusz Norn",
   "Giant Melee Monster": "Gigantyczny Potwór",
-  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Łamie pancerze</indent>\n• <indent=3%>Wielka wytrzymałość</indent>\n• <indent=3%>Powolne, tylko zwarcie</indent>",
+  "• <indent=3%>Rips armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Łamie pancerze</indent>\n• <indent=3%>Wielka wytrzymałość</indent>\n• <indent=3%>Powolne, tylko zwarcie</indent>",
   "Monstrous Talons": "Potworne Szpony",
   "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>": "• <indent=3%>Duża skuteczność przeciwko pojazdom i potworom</indent>\n• <indent=3%>Wysoka penetracja pancerza</indent>\n• <indent=3%>Tylko walka wręcz</indent>",
   "Singular Purpose": "Jedyny Cel",
   "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.": "Rozszarp wrogi cel, zabijając członka jednostki i odzyskując PZ, jeśli był żywy. Maszyny zamiast tego odnoszą obrażenia.",
   "Tyrant Guard": "Gwardia Tyrana",
-  "Protective Melee Infantry": "Piechota Ochronna",
+  "Melee Bodyguards": "Piechota Ochronna",
   "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Chroni sojuszników</indent>\n• <indent=3%>Wielka wytrzymałość</indent>\n• <indent=3%>Powolne, tylko zwarcie</indent>",
   "Tyranid Warriors (Talons)": "Wojownicy Tyranidów (Szpony)",
   "Melee Shock Infantry": "Piechota Uderzeniowa",
-  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Dobre na ciężką piechotę</indent>\n• <indent=3%>Wysoka mobilność</indent>\n• <indent=3%>Brak ostrzału</indent>",
+  "• <indent=3%>Slays heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Dobre na ciężką piechotę</indent>\n• <indent=3%>Wysoka mobilność</indent>\n• <indent=3%>Brak ostrzału</indent>",
   "Guardian Organism": "Organizm Strażniczy",
   "Tyranids in range take less damage for a duration.": "Przez pewien czas Tyranidzi w zasięgu odnoszą mniejsze obrażenia.",
   "Adrenal Surge": "Przypływ Adrenaliny",
@@ -93,9 +93,9 @@
   "Hardened Broods": "Zahartowane Lęgi",
   "Genestealers, Raveners and Spore Mines take less damage from vehicles.": "Genokrady, Żarłacze i Miny Zarodnikowe odnoszą mniejsze obrażenia od pojazdów.",
   "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>Wytrzymały osiłek</indent>\n• <indent=3%>Na każdy dystans</indent>\n• <indent=3%>Popędza sojuszników</indent>",
-  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>Dobre w zwarciu</indent>\n• <indent=3%>Wysoka mobilność</indent>\n• <indent=3%>Kopie tunele</indent>",
-  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Leczy bestie i budowle</indent>\n• <indent=3%>Nieskuteczność w walce</indent>\n• <indent=3%>Znikoma wytrzymałość</indent>",
-  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Przyspiesza sojuszników</indent>\n• <indent=3%>Dobre na krótki zasięg</indent>\n• <indent=3%>Średnia trwałość</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Travels underground</indent>": "• <indent=3%>Dobre w zwarciu</indent>\n• <indent=3%>Wysoka mobilność</indent>\n• <indent=3%>Kopie tunele</indent>",
+  "• <indent=3%>Heals beasts and buildings</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Leczy bestie i budowle</indent>\n• <indent=3%>Nieskuteczność w walce</indent>\n• <indent=3%>Znikoma wytrzymałość</indent>",
+  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective up close</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Przyspiesza sojuszników</indent>\n• <indent=3%>Dobre na krótki zasięg</indent>\n• <indent=3%>Średnia trwałość</indent>",
   "Melee Infantry": "Piechota do zwarcia",
   "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>Dobre na piechotę</indent>\n• <indent=3%>Niska wytrzymałość</indent>\n• <indent=3%>Może skoczyć na wroga</indent>",
   "Tyranid Commander": "Dowódca Tyranidów",
@@ -116,6 +116,13 @@
   "Spore Mines": "Miny Zarodnikowe",
   "Melee Monster": "Potwór do zwarcia",
   "• <indent=3%>Tears apart big targets</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Niszczy duże cele</indent>\n• <indent=3%>Brak ostrzału</indent>\n• <indent=3%>Duża wytrzymałość</indent>",
+  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Free at full Biomass</indent>": "• <indent=3%>Dobre na piechotę</indent>\n• <indent=3%>Niska wytrzymałość</indent>\n• <indent=3%>Gratis: pełna biomasa</indent>",
+  "• <indent=3%>Effective up close</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Dobre na krótki zasięg</indent>\n• <indent=3%>Dobre na każdy cel</indent>\n• <indent=3%>Średnia trwałość</indent>",
+  "• <indent=3%>Effective up close</indent>\n• <indent=3%>Excels versus infantry</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Dobre na krótki zasięg</indent>\n• <indent=3%>Świetne na piechotę</indent>\n• <indent=3%>Średnia trwałość</indent>",
+  "• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Excels versus all foes</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>Na każdy dystans</indent>\n• <indent=3%>Świetne na każdy cel</indent>\n• <indent=3%>Wielka wytrzymałość</indent>",
+  "• <indent=3%>Effective at range</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Dobre na dystans</indent>\n• <indent=3%>Dobre na każdy cel</indent>\n• <indent=3%>Duża wytrzymałość</indent>",
+  "• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Na każdy dystans</indent>\n• <indent=3%>Dobre na każdy cel</indent>\n• <indent=3%>Duża wytrzymałość</indent>",
+  "• <indent=3%>Effective at range</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>Powerful psychic attacks</indent>": "• <indent=3%>Dobre na dystans</indent>\n• <indent=3%>Dobre na każdy cel</indent>\n• <indent=3%>Potężne ataki psioniczne</indent>",
   "Crushing Claws": "Miażdżące Szczypce",
   "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>": "• <indent=3%>Duża skuteczność w walce wręcz przeciwko pojazdom i potworom</indent>\n• <indent=3%>Zastępuje broń dystansową</indent>",
   "Tyranid Warriors": "Wojownicy Tyranidów",
@@ -565,10 +572,6 @@
    "838bc293",
    "Maszyna Krocząca"
   ],
-  "unit_ork_deffdread_megablasta_description": [
-   "3354d921",
-   "• <indent=3%>Dobre na krótki zasięg</indent>\n• <indent=3%>Dobre na każdy cel</indent>\n• <indent=3%>Średnia trwałość</indent>"
-  ],
   "unit_ork_deffdread_megablasta_role": [
    "838bc293",
    "Maszyna Krocząca"
@@ -580,10 +583,6 @@
   "unit_ork_deffdread_rokkit_role": [
    "3f96fde6",
    "Kroczący na pancerz"
-  ],
-  "unit_ork_deffdread_skorcha_description": [
-   "df5ba6ba",
-   "• <indent=3%>Dobre na krótki zasięg</indent>\n• <indent=3%>Świetne na piechotę</indent>\n• <indent=3%>Średnia trwałość</indent>"
   ],
   "unit_ork_deffdread_skorcha_role": [
    "b41da2c0",
@@ -641,10 +640,6 @@
    "4f4f1058",
    "• <indent=3%>Dobre na dystans</indent>\n• <indent=3%>Świetne na pojazdy</indent>\n• <indent=3%>Duża wytrzymałość</indent>"
   ],
-  "unit_ork_meganob_kustomshoota_default_description": [
-   "0de5c1ba",
-   "• <indent=3%>Na każdy dystans</indent>\n• <indent=3%>Dobre na każdy cel</indent>\n• <indent=3%>Duża wytrzymałość</indent>"
-  ],
   "unit_ork_mekboy_standard_default_role": [
    "f1da28f5",
    "Technicy"
@@ -684,10 +679,6 @@
   "unit_ork_warbossuniq_twinbigshoota_description": [
    "095650ac",
    "• <indent=3%>Wytrzymały osiłek</indent>\n• <indent=3%>Na każdy dystans</indent>\n• <indent=3%>Może się teleportować</indent>"
-  ],
-  "unit_ork_wurrboybase_default_description": [
-   "a190c088",
-   "• <indent=3%>Dobre na dystans</indent>\n• <indent=3%>Dobre na każdy cel</indent>\n• <indent=3%>Potężne ataki psioniczne</indent>"
   ],
   "unit_ork_wurrboyuniq_default_description": [
    "a190c088",

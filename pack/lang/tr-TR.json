@@ -13,17 +13,17 @@
   "Biomass": "Biyokütle",
   "Norn Emissary": "Norn Elçisi",
   "Giant Melee Monster": "Dev Yakın Dövüş Canavarı",
-  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Zırhları parçalar</indent>\n• <indent=3%>Çok dayanıklı</indent>\n• <indent=3%>Yavaş, ateş edemez</indent>",
+  "• <indent=3%>Rips armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Zırhları parçalar</indent>\n• <indent=3%>Çok dayanıklı</indent>\n• <indent=3%>Yavaş, ateş edemez</indent>",
   "Monstrous Talons": "Canavarca Pençeler",
   "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>": "• <indent=3%>Araçlara ve canavarlara karşı güçlüdür</indent>\n• <indent=3%>Yüksek zırh delmeye sahiptir</indent>\n• <indent=3%>Yalnızca yakın dövüş</indent>",
   "Singular Purpose": "Tek Amaç",
   "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.": "Hedef düşmanı paralar, bir üyesini öldürür ve hedef canlıysa can yeniler. Makinelere ise hasar verir.",
   "Tyrant Guard": "Tiran Muhafızı",
-  "Protective Melee Infantry": "Koruyucu Piyade",
+  "Melee Bodyguards": "Koruyucu Piyade",
   "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Birimleri korur</indent>\n• <indent=3%>Çok dayanıklı</indent>\n• <indent=3%>Yavaş, ateş edemez</indent>",
   "Tyranid Warriors (Talons)": "Tyranid Savaşçıları (Pençeli)",
   "Melee Shock Infantry": "Şok Piyadesi",
-  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Ağır piyadeye etkili</indent>\n• <indent=3%>Yüksek hareketlilik</indent>\n• <indent=3%>Menzilli saldırısı yok</indent>",
+  "• <indent=3%>Slays heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Ağır piyadeye etkili</indent>\n• <indent=3%>Yüksek hareketlilik</indent>\n• <indent=3%>Menzilli saldırısı yok</indent>",
   "Guardian Organism": "Koruyucu Organizma",
   "Tyranids in range take less damage for a duration.": "Menzildeki Tyranidler bir süreliğine daha az hasar alır.",
   "Adrenal Surge": "Adrenalin Patlaması",
@@ -93,9 +93,9 @@
   "Hardened Broods": "Sertleşmiş Kuluçkalar",
   "Genestealers, Raveners and Spore Mines take less damage from vehicles.": "Gen Hırsızları, Oburlar ve Spor Mayınları araçlardan daha az hasar alır.",
   "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>Dayanıklı dövüşçü</indent>\n• <indent=3%>Her mesafede etkili</indent>\n• <indent=3%>Müttefikleri coşturur</indent>",
-  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>Yakın dövüşte etkili</indent>\n• <indent=3%>Yüksek hareketlilik</indent>\n• <indent=3%>Yer altından ilerler</indent>",
-  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Canavar ve yapı iyileştirir</indent>\n• <indent=3%>Savaşta etkisiz</indent>\n• <indent=3%>Çok düşük dayanıklılık</indent>",
-  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Müttefikleri hızlandırır</indent>\n• <indent=3%>Kısa mesafede etkili</indent>\n• <indent=3%>Orta dayanıklılık</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Travels underground</indent>": "• <indent=3%>Yakın dövüşte etkili</indent>\n• <indent=3%>Yüksek hareketlilik</indent>\n• <indent=3%>Yer altından ilerler</indent>",
+  "• <indent=3%>Heals beasts and buildings</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Canavar ve yapı iyileştirir</indent>\n• <indent=3%>Savaşta etkisiz</indent>\n• <indent=3%>Çok düşük dayanıklılık</indent>",
+  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective up close</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Müttefikleri hızlandırır</indent>\n• <indent=3%>Kısa mesafede etkili</indent>\n• <indent=3%>Orta dayanıklılık</indent>",
   "Melee Infantry": "Yakın Dövüşçüler",
   "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>Piyadeye etkili</indent>\n• <indent=3%>Düşük dayanıklılık</indent>\n• <indent=3%>Düşmanın üzerine sıçrayabilir</indent>",
   "Tyranid Commander": "Tyranid Komutanı",
@@ -116,6 +116,13 @@
   "Spore Mines": "Spor Mayınları",
   "Melee Monster": "Dövüş Canavarı",
   "• <indent=3%>Tears apart big targets</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Araç, canavar parçalar</indent>\n• <indent=3%>Menzilli saldırısı yok</indent>\n• <indent=3%>Yüksek dayanıklılık</indent>",
+  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Free at full Biomass</indent>": "• <indent=3%>Piyadeye etkili</indent>\n• <indent=3%>Düşük dayanıklılık</indent>\n• <indent=3%>Bedava: Biyokütle</indent>",
+  "• <indent=3%>Effective up close</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Kısa mesafede etkili</indent>\n• <indent=3%>Her hedefe etkili</indent>\n• <indent=3%>Orta dayanıklılık</indent>",
+  "• <indent=3%>Effective up close</indent>\n• <indent=3%>Excels versus infantry</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Kısa mesafede etkili</indent>\n• <indent=3%>Piyadeye çok etkili</indent>\n• <indent=3%>Orta dayanıklılık</indent>",
+  "• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Excels versus all foes</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>Her mesafede etkili</indent>\n• <indent=3%>Her hedefe çok etkili</indent>\n• <indent=3%>Çok dayanıklı</indent>",
+  "• <indent=3%>Effective at range</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Uzaktan etkili</indent>\n• <indent=3%>Her hedefe etkili</indent>\n• <indent=3%>Yüksek dayanıklılık</indent>",
+  "• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Her mesafede etkili</indent>\n• <indent=3%>Her hedefe etkili</indent>\n• <indent=3%>Yüksek dayanıklılık</indent>",
+  "• <indent=3%>Effective at range</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>Powerful psychic attacks</indent>": "• <indent=3%>Uzaktan etkili</indent>\n• <indent=3%>Her hedefe etkili</indent>\n• <indent=3%>Güçlü ruhsezi saldırıları yapar</indent>",
   "Crushing Claws": "Ezici Pençeler",
   "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>": "• <indent=3%>Yakın dövüşte araçlara ve canavarlara karşı güçlüdür</indent>\n• <indent=3%>Menzilli silahın yerini alır</indent>",
   "Tyranid Warriors": "Tyranid Savaşçıları",
@@ -561,17 +568,9 @@
    "5a1164ee",
    "• <indent=3%>Her mesafede etkili</indent>\n• <indent=3%>Piyadeye etkili</indent>\n• <indent=3%>Orta dayanıklılık</indent>"
   ],
-  "unit_ork_deffdread_megablasta_description": [
-   "3354d921",
-   "• <indent=3%>Kısa mesafede etkili</indent>\n• <indent=3%>Her hedefe etkili</indent>\n• <indent=3%>Orta dayanıklılık</indent>"
-  ],
   "unit_ork_deffdread_rokkit_description": [
    "4eaa1be8",
    "• <indent=3%>Uzaktan etkili</indent>\n• <indent=3%>Araçlara etkili</indent>\n• <indent=3%>Orta dayanıklılık</indent>"
-  ],
-  "unit_ork_deffdread_skorcha_description": [
-   "df5ba6ba",
-   "• <indent=3%>Kısa mesafede etkili</indent>\n• <indent=3%>Piyadeye çok etkili</indent>\n• <indent=3%>Orta dayanıklılık</indent>"
   ],
   "unit_ork_deffdread_skorcha_role": [
    "b41da2c0",
@@ -613,10 +612,6 @@
    "4f4f1058",
    "• <indent=3%>Uzaktan etkili</indent>\n• <indent=3%>Araçlara çok etkili</indent>\n• <indent=3%>Yüksek dayanıklılık</indent>"
   ],
-  "unit_ork_meganob_kustomshoota_default_description": [
-   "0de5c1ba",
-   "• <indent=3%>Her mesafede etkili</indent>\n• <indent=3%>Her hedefe etkili</indent>\n• <indent=3%>Yüksek dayanıklılık</indent>"
-  ],
   "unit_ork_shootaboy_shoota_default_description": [
    "9145f336",
    "• <indent=3%>Piyadeye etkili</indent>\n• <indent=3%>Düşük dayanıklılık</indent>\n• <indent=3%>Bedava: Biyokütle</indent>"
@@ -652,10 +647,6 @@
   "unit_ork_warbossuniq_twinbigshoota_description": [
    "095650ac",
    "• <indent=3%>Dayanıklı dövüşçü</indent>\n• <indent=3%>Her mesafede etkili</indent>\n• <indent=3%>Güvenli yere ışınlanır</indent>"
-  ],
-  "unit_ork_wurrboybase_default_description": [
-   "a190c088",
-   "• <indent=3%>Uzaktan etkili</indent>\n• <indent=3%>Her hedefe etkili</indent>\n• <indent=3%>Güçlü ruhsezi saldırıları yapar</indent>"
   ],
   "unit_ork_wurrboyuniq_default_description": [
    "a190c088",

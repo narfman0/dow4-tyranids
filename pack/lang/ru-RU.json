@@ -13,17 +13,17 @@
   "Biomass": "Биомасса",
   "Norn Emissary": "Эмиссар Норн",
   "Giant Melee Monster": "Гигантский монстр",
-  "• <indent=3%>Breaks armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Ломает броню вблизи.</indent>\n• <indent=3%>Огромная прочность.</indent>\n• <indent=3%>Медленно, без пальбы.</indent>",
+  "• <indent=3%>Rips armour in melee</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Ломает броню вблизи.</indent>\n• <indent=3%>Огромная прочность.</indent>\n• <indent=3%>Медленно, без пальбы.</indent>",
   "Monstrous Talons": "Чудовищные когти",
   "• <indent=3%>Strong versus vehicles and monsters</indent>\n• <indent=3%>High armour penetration</indent>\n• <indent=3%>Melee only</indent>": "• <indent=3%>Силен против техники и монстров.</indent>\n• <indent=3%>Высокая бронебойность.</indent>\n• <indent=3%>Только ближний бой.</indent>",
   "Singular Purpose": "Единственная цель",
   "Tear into target enemy, killing a member and restoring HP if it was alive. Deals damage to machines instead.": "Терзает указанного врага, убивая бойца и восстанавливая здоровье, если тот был живым. Машинам вместо этого наносит урон.",
   "Tyrant Guard": "Страж тирана",
-  "Protective Melee Infantry": "Пехота-защитники",
+  "Melee Bodyguards": "Пехота-защитники",
   "• <indent=3%>Protects nearby units</indent>\n• <indent=3%>Very high durability</indent>\n• <indent=3%>Slow, no ranged attack</indent>": "• <indent=3%>Защищает союзников.</indent>\n• <indent=3%>Огромная прочность.</indent>\n• <indent=3%>Медленно, без пальбы.</indent>",
   "Tyranid Warriors (Talons)": "Воины тиранидов (когти)",
   "Melee Shock Infantry": "Ударная пехота",
-  "• <indent=3%>Good versus heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Против тяжелой пехоты.</indent>\n• <indent=3%>Высокая мобильность.</indent>\n• <indent=3%>Без стрельбы.</indent>",
+  "• <indent=3%>Slays heavy infantry</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>No ranged attack</indent>": "• <indent=3%>Против тяжелой пехоты.</indent>\n• <indent=3%>Высокая мобильность.</indent>\n• <indent=3%>Без стрельбы.</indent>",
   "Guardian Organism": "Организм-страж",
   "Tyranids in range take less damage for a duration.": "Тираниды в области действия на время получают меньше урона.",
   "Adrenal Surge": "Выброс адреналина",
@@ -93,9 +93,9 @@
   "Hardened Broods": "Закаленные выводки",
   "Genestealers, Raveners and Spore Mines take less damage from vehicles.": "Генокрады, равенеры и споровые мины получают меньше урона от техники.",
   "• <indent=3%>High-durability brawler</indent>\n• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Urges allied units on</indent>": "• <indent=3%>Крепкий боец.</indent>\n• <indent=3%>Любая дистанция.</indent>\n• <indent=3%>Подгоняет союзников.</indent>",
-  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Can burrow to a new place</indent>": "• <indent=3%>Ближний бой.</indent>\n• <indent=3%>Высокая мобильность.</indent>\n• <indent=3%>Ходит под землей.</indent>",
-  "• <indent=3%>Can heal large creatures and structures</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Лечит чудищ и здания.</indent>\n• <indent=3%>Слабость в бою.</indent>\n• <indent=3%>Ничтожная прочность.</indent>",
-  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective at short range</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Ускоряет союзников.</indent>\n• <indent=3%>Бой накоротке.</indent>\n• <indent=3%>Средняя прочность.</indent>",
+  "• <indent=3%>Effective in melee</indent>\n• <indent=3%>High mobility</indent>\n• <indent=3%>Travels underground</indent>": "• <indent=3%>Ближний бой.</indent>\n• <indent=3%>Высокая мобильность.</indent>\n• <indent=3%>Ходит под землей.</indent>",
+  "• <indent=3%>Heals beasts and buildings</indent>\n• <indent=3%>Ineffective in combat</indent>\n• <indent=3%>Very low durability</indent>": "• <indent=3%>Лечит чудищ и здания.</indent>\n• <indent=3%>Слабость в бою.</indent>\n• <indent=3%>Ничтожная прочность.</indent>",
+  "• <indent=3%>Speeds up allied units</indent>\n• <indent=3%>Effective up close</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Ускоряет союзников.</indent>\n• <indent=3%>Бой накоротке.</indent>\n• <indent=3%>Средняя прочность.</indent>",
   "Melee Infantry": "Штурмовая пехота",
   "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Can leap at the enemy</indent>": "• <indent=3%>Против пехоты.</indent>\n• <indent=3%>Низкая прочность.</indent>\n• <indent=3%>Может прыгать на врага.</indent>",
   "Tyranid Commander": "Командир",
@@ -116,6 +116,13 @@
   "Spore Mines": "Споровые мины",
   "Melee Monster": "Монстр-боец",
   "• <indent=3%>Tears apart big targets</indent>\n• <indent=3%>No ranged attack</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Рвет технику, чудищ.</indent>\n• <indent=3%>Без стрельбы.</indent>\n• <indent=3%>Высокая прочность.</indent>",
+  "• <indent=3%>Good versus infantry</indent>\n• <indent=3%>Low durability</indent>\n• <indent=3%>Free at full Biomass</indent>": "• <indent=3%>Против пехоты.</indent>\n• <indent=3%>Низкая прочность.</indent>\n• <indent=3%>Даром: вся биомасса.</indent>",
+  "• <indent=3%>Effective up close</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Бой накоротке.</indent>\n• <indent=3%>Против любых целей.</indent>\n• <indent=3%>Средняя прочность.</indent>",
+  "• <indent=3%>Effective up close</indent>\n• <indent=3%>Excels versus infantry</indent>\n• <indent=3%>Moderate durability</indent>": "• <indent=3%>Бой накоротке.</indent>\n• <indent=3%>Гроза пехоты.</indent>\n• <indent=3%>Средняя прочность.</indent>",
+  "• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Excels versus all foes</indent>\n• <indent=3%>Very high durability</indent>": "• <indent=3%>Любая дистанция.</indent>\n• <indent=3%>Гроза любых целей.</indent>\n• <indent=3%>Огромная прочность.</indent>",
+  "• <indent=3%>Effective at range</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Дальний бой.</indent>\n• <indent=3%>Против любых целей.</indent>\n• <indent=3%>Высокая прочность.</indent>",
+  "• <indent=3%>Effective at all ranges</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>High durability</indent>": "• <indent=3%>Любая дистанция.</indent>\n• <indent=3%>Против любых целей.</indent>\n• <indent=3%>Высокая прочность.</indent>",
+  "• <indent=3%>Effective at range</indent>\n• <indent=3%>Good versus all foes</indent>\n• <indent=3%>Powerful psychic attacks</indent>": "• <indent=3%>Дальний бой.</indent>\n• <indent=3%>Против любых целей.</indent>\n• <indent=3%>Мощные психические атаки.</indent>",
   "Crushing Claws": "Сокрушающие клешни",
   "• <indent=3%>Strong in melee versus vehicles and monsters</indent>\n• <indent=3%>Replaces the ranged weapon</indent>": "• <indent=3%>Силен в ближнем бою против техники и монстров.</indent>\n• <indent=3%>Заменяет стрелковое оружие.</indent>",
   "Tyranid Warriors": "Воины тиранидов",
@@ -569,10 +576,6 @@
    "838bc293",
    "Боевой шагоход"
   ],
-  "unit_ork_deffdread_megablasta_description": [
-   "3354d921",
-   "• <indent=3%>Бой накоротке.</indent>\n• <indent=3%>Против любых целей.</indent>\n• <indent=3%>Средняя прочность.</indent>"
-  ],
   "unit_ork_deffdread_megablasta_role": [
    "838bc293",
    "Боевой шагоход"
@@ -584,10 +587,6 @@
   "unit_ork_deffdread_rokkit_role": [
    "3f96fde6",
    "Против техники"
-  ],
-  "unit_ork_deffdread_skorcha_description": [
-   "df5ba6ba",
-   "• <indent=3%>Бой накоротке.</indent>\n• <indent=3%>Гроза пехоты.</indent>\n• <indent=3%>Средняя прочность.</indent>"
   ],
   "unit_ork_deffdread_skorcha_role": [
    "b41da2c0",
@@ -641,10 +640,6 @@
    "4f4f1058",
    "• <indent=3%>Дальний бой.</indent>\n• <indent=3%>Гроза техники.</indent>\n• <indent=3%>Высокая прочность.</indent>"
   ],
-  "unit_ork_meganob_kustomshoota_default_description": [
-   "0de5c1ba",
-   "• <indent=3%>Любая дистанция.</indent>\n• <indent=3%>Против любых целей.</indent>\n• <indent=3%>Высокая прочность.</indent>"
-  ],
   "unit_ork_mekboy_standard_default_role": [
    "f1da28f5",
    "Инженерная пехота"
@@ -684,10 +679,6 @@
   "unit_ork_warbossuniq_twinbigshoota_description": [
    "095650ac",
    "• <indent=3%>Крепкий боец.</indent>\n• <indent=3%>Любая дистанция.</indent>\n• <indent=3%>Спасение телепортом.</indent>"
-  ],
-  "unit_ork_wurrboybase_default_description": [
-   "a190c088",
-   "• <indent=3%>Дальний бой.</indent>\n• <indent=3%>Против любых целей.</indent>\n• <indent=3%>Мощные психические атаки.</indent>"
   ],
   "unit_ork_wurrboyuniq_default_description": [
    "a190c088",
